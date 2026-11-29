@@ -83,16 +83,60 @@
     "vo": "Every step is a transaction on Sepolia, and every check carries the Telegraph signal it was bought with, so anyone can replay the decision."
   },
   {
+    "id": "n1",
+    "kind": "clip",
+    "clip": "trade-docs.webm",
+    "from": 0,
+    "caption": "Port record · signed documents · Countersign",
+    "vo": "Since then the evidence goes further. The port authority's own arrival record has to agree with the ship's A I S. The buyer signs its goods received note and the supplier its invoice, bound to the deal, and the receipt names the port call that delivered. Countersign, another team, sends a signed shipment report. Takar checks its signature itself, and its hold counts."
+  },
+  {
+    "id": "n2",
+    "kind": "clip",
+    "clip": "trade-v6.webm",
+    "from": 0,
+    "caption": "TakarSettle6 · automatic confirmation",
+    "vo": "On TakarSettle six the buyer's timing is built in. Once the panel records arrival, the buyer has a window to confirm or object. Here the ferry Finlandia arrived at Helsinki, the buyer stayed silent, and the payment released itself, like Alibaba's automatic confirmation."
+  },
+  {
+    "id": "n3",
+    "kind": "clip",
+    "clip": "trade-solana.webm",
+    "from": 0,
+    "caption": "Solana program · 2 of 3 attestors",
+    "vo": "The same decisions are paid on Solana. A program holds the buyer's tokens in its own vault, and pays only the deal's two parties, only amounts that add up, and only with two of three attestors. It refused every shortcut we tried."
+  },
+  {
+    "id": "n4",
+    "kind": "clip",
+    "clip": "trade-verify.webm",
+    "from": 0,
+    "caption": "verify.html · re-decided in the browser",
+    "vo": "None of it asks you to trust Takar. In any browser, every recorded round is decided again from its stored answers, with the same code the tests run, and any Telegraph signal is recomputed from its payload."
+  },
+  {
+    "id": "n5",
+    "kind": "card",
+    "title": "Agents that check before they act",
+    "bullets": [
+      "OpenClaw and Hermes, through one MCP server",
+      "Bank Rossiya: both operators match, payment blocked",
+      "The Fed's 2024 cut: one miner said no, with no source",
+      "The agent held instead of passing it on"
+    ],
+    "vo": "The same check runs inside agents. In OpenClaw or Hermes, an agent asked whether the Fed cut rates in September twenty twenty four got a yes from one operator, and a no with no source from another. It held, instead of telling its user the wrong thing."
+  },
+  {
     "id": "t10",
     "kind": "card",
     "title": "What happened to the money",
     "bullets": [
-      "Case 1: REVIEW → panel with Praman → 1.00 to the supplier",
-      "Case 2: dispute → 3 of 3 → 0.96 / 0.04, bond to the buyer",
-      "Case 3: ship at sea → HOLD, nothing paid",
+      "HOLD, REVIEW → paid, dispute → split, auto-release",
+      "Evidence from AIS, the port, the parties and other teams",
+      "Paid on Sepolia and by a Solana program",
       "No single miner, and no single company, could move it"
     ],
-    "vo": "Three orders. One held, one paid after review, and one split after a dispute, all in test USDC. No single miner's answer, and no single company's key, could move the money."
+    "vo": "Four orders, held, paid after review, split after a dispute, and released on the buyer's silence. Paid on Sepolia and on Solana. No single miner's answer, and no single company's key, could move the money."
   },
   {
     "id": "t11",
