@@ -37,6 +37,8 @@ mcporter call takar.second_opinion --args '{"intent":"EVENT_OUTCOME_RESOLUTION_G
 
 ## The skill: when to verify (#20)
 
+Published on ClawHub, OpenClaw's skill registry: [clawhub.ai/PugarHuda/takar-verify](https://clawhub.ai/PugarHuda/takar-verify) (v0.1.0, imported from this repository on 29 Nov 2026; it becomes installable once ClawHub's automated security checks pass).
+
 [`skills/takar-verify/SKILL.md`](skills/takar-verify/SKILL.md) tells an agent when an answer is consequential
 enough to check, which tool to call, and what to do with each verdict (agree: act; disagree: hold and report
 both; insufficient: unknown, never "no").
