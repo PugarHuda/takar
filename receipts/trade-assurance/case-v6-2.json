@@ -1,0 +1,54 @@
+{
+  "title": "Trade Assurance case: TakarSettle6 deal 2",
+  "contract": "https://sepolia.etherscan.io/address/0x789844606ca3c8693e2cebf2e1b065314f1e8013",
+  "generated_at": "2026-11-29T02:39:41.930Z",
+  "order": "PO-7781: 1,000 stainless fasteners kits at USD 12.40, Tallinn -> Helsinki, delivered (DAP Helsinki West Harbour)",
+  "supplier": "Harju Metal OÜ (illustrative supplier)",
+  "vessel": "FINLANDIA",
+  "port": "Helsinki West Harbour",
+  "invoice": "INV-2026-1107: 1000 units x USD 12.40 = USD 12,400.00",
+  "terms_on_chain": "Pays the supplier when FINLANDIA is berthed at Helsinki West Harbour (two vessel miners on different operators), the invoice reconciles with the PO and goods-received note (two reconcile miners), and the supplier screens clear (two screening miners + Praman). Disagreement = review, not payment. Test USDC, scaled 1:12,400. After arrival is recorded the buyer has 30 minutes to confirm or object; silence releases the payment (automatic confirmation).",
+  "note": "Illustrative order (the supplier is not a real company; test USDC scaled 1:12,400). The ship, the miners, every paid answer and every transaction are real, on Ethereum Sepolia.",
+  "chain_now": {
+    "state": "open",
+    "amount": "1.00",
+    "approvals": 0,
+    "payerDisputed": false,
+    "payeeDisputed": false
+  },
+  "timeline": [
+    {
+      "at": "2026-11-29T02:26:41.728Z",
+      "step": "open",
+      "decision": null,
+      "by": null,
+      "tx": "https://sepolia.etherscan.io/tx/0xc8591378cd8564c300ee186f9a6a70f2dd087ef476b5ab32caea141799ffc368"
+    },
+    {
+      "at": "2026-11-29T02:27:50.737Z",
+      "step": "arrival",
+      "decision": null,
+      "by": null,
+      "tx": "https://sepolia.etherscan.io/tx/0xd7c98205b20a045955a412f79f86c3dbce0215325a9d07c3e41b1db38358e214"
+    },
+    {
+      "at": "2026-11-29T02:35:50.963Z",
+      "step": "sign",
+      "decision": null,
+      "by": null,
+      "tx": null
+    },
+    {
+      "at": "2026-11-29T02:35:52.122Z",
+      "step": "sign",
+      "decision": null,
+      "by": null,
+      "tx": null
+    }
+  ],
+  "rounds": [],
+  "replay": {
+    "rule": "lib/trade.mjs replay(): each round re-decided from the answers it stored",
+    "all_match": true
+  }
+}

@@ -20,15 +20,17 @@ _Illustrative order (the supplier is not a real company; test USDC scaled 1:12,4
 | 2026-11-27 07:36 | sign |  |  |
 | 2026-11-27 07:36 | sign |  |  |
 | 2026-11-27 07:39 | hold |  |  |
+| 2026-11-29 02:32 | review |  |  |
 
 ## Evidence rounds, re-decided
 
 | When (UTC) | Recorded | Replayed | Arrival / Goods / Supplier | Port record | Identity | Signals |
 |---|---|---|---|---|---|---|
-| 2026-11-27 06:54 | review | review ✓ | fail / review / pass | - | - | 5 (5 on the node, 5 hash recomputed) |
-| 2026-11-27 06:54 | review | review ✓ | fail / review / pass | - | - | 6 (6 on the node, 6 hash recomputed) |
-| 2026-11-27 06:55 | hold | hold ✓ | fail / pass / pass | - | - | 6 (6 on the node, 6 hash recomputed) |
-| 2026-11-27 07:31 | review | review ✓ | fail / review / pass | away | unverified | 7 (7 on the node, 7 hash recomputed) |
-| 2026-11-27 07:39 | hold | hold ✓ | fail / pass / pass | away | unverified | 7 (7 on the node, 7 hash recomputed) |
+| 2026-11-27 06:54 | review | review ✓ | fail / review / pass | - | - | 5 |
+| 2026-11-27 06:54 | review | review ✓ | fail / review / pass | - | - | 6 |
+| 2026-11-27 06:55 | hold | hold ✓ | fail / pass / pass | - | - | 6 |
+| 2026-11-27 07:31 | review | review ✓ | fail / review / pass | away | unverified | 7 |
+| 2026-11-27 07:39 | hold | hold ✓ | fail / pass / pass | away | unverified | 7 |
+| 2026-11-29 02:32 | review | review ✓ | fail / review / pass | away | unverified | 7 |
 
 Replay: every round re-decides to what was recorded. Re-run: `node scripts/case-file.mjs --signals`. Each signal: `https://devnode.telegraphprotocol.com/engine/v1/signal/<hash>`.

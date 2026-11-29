@@ -1,0 +1,298 @@
+{
+  "memo_version": 1,
+  "id": "commodities-2026-11-28-68f708ed",
+  "created_at": "2026-11-28T08:17:26.314Z",
+  "pack": "commodities",
+  "mission": "Commodities: cargo and counterparty",
+  "subject": {
+    "name": "Harju Metal OÜ / MEGASTAR",
+    "fields": {
+      "seller": "Harju Metal OÜ",
+      "jurisdiction": "EE",
+      "vessel": "MEGASTAR",
+      "imo": "9773064",
+      "cargo": "1,000 stainless fastener kits",
+      "port": "Helsinki West Harbour",
+      "load-port": "Tallinn",
+      "vessel-source": "https://meri.digitraffic.fi/api/port-call/v1/port-calls?vesselName=MEGASTAR (Portnet; ATA and ATD reported by the port, not the ship's AIS)",
+      "order-packet": "{\"mode\":\"illustrative\",\"purchaseOrder\":{\"id\":\"PO-7781\",\"reference\":\"https://github.com/PugarHuda/takar/blob/main/receipts/countersign/packet-po-7781-deal2.json\",\"sku\":\"FKIT-1000 (illustrative)\",\"quantity\":1000,\"unit\":\"kits\",\"dischargePort\":\"Helsinki West Harbour\",\"dischargeBy\":\"2026-11-30\",\"demoDeadline\":\"2026-11-30T23:59:00Z (for this demo; not in the on-chain terms)\"},\"carrierBooking\":{\"reference\":\"TS-BKG-PO7781 (illustrative)\",\"trailerId\":\"EE-TRL-7781 (illustrative)\",\"vessel\":\"MEGASTAR\",\"imo\":\"9773064\"},\"takarDeal\":{\"dealId\":2,\"contract\":\"0x310275e6D66818E068245326bB9e398822304248\",\"chain\":\"eip155:11155111\"}}"
+    }
+  },
+  "decision": "REVIEW",
+  "decision_label": "HOLD",
+  "reasons": [
+    "The buyer-signed goods-received note records 1,000 kits accepted, but the supplied packet has no Helsinki port-call or discharge evidence linked to PO-7781 (Takar deal 2). Keep payment on hold.",
+    "Not checked (budget): Registry lookup: Harju Metal OÜ (EE)",
+    "Not checked (budget): Sanctions screen: Harju Metal OÜ",
+    "Not checked (budget): Sanctions screen: MEGASTAR",
+    "Not checked (budget): Vessel telemetry: MEGASTAR (IMO 9773064)",
+    "No usable answer: Order matches bill of lading",
+    "No usable answer: Booked container matches discharge record",
+    "No usable answer: Container discharged by payment deadline",
+    "No usable answer: Authoritative order documents",
+    "Only 2 of 11 checks returned a usable answer."
+  ],
+  "payment_conditions": {
+    "basis": "illustrative",
+    "document_decision": "HOLD"
+  },
+  "findings": [
+    {
+      "checkId": "order:port-call-link",
+      "title": "Port discharge linked to deal 2",
+      "why": "Require evidence that the port call carried this shipment before using it in a release decision.",
+      "verdict": "flag",
+      "summary": "The buyer-signed goods-received note records 1,000 kits accepted, but the supplied packet has no Helsinki port-call or discharge evidence linked to PO-7781 (Takar deal 2). Keep payment on hold.",
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": [],
+      "facts": {
+        "po": "PO-7781",
+        "dealId": 2,
+        "invoice": "INV-2026-1107",
+        "acceptedUnits": 1000,
+        "unit": "kits",
+        "portEvidence": "not yet for this order: Takar's rounds on 27 Nov 06:55 and 07:39 UTC found the ship at sea and the port record showing departure 05:17 UTC",
+        "portAuthoritySource": "https://meri.digitraffic.fi/api/port-call/v1/port-calls?vesselName=MEGASTAR (Portnet; ATA and ATD reported by the port, not the ship's AIS)",
+        "exampleCallForEarlierDeal": 3412489
+      },
+      "publicSource": "https://github.com/PugarHuda/takar/blob/main/receipts/countersign/packet-po-7781-deal2.json"
+    },
+    {
+      "checkId": "order:takar-doc-signatures",
+      "title": "Takar invoice and goods-received note signatures",
+      "why": "Match signed documents to the parties, contract, purchase order, and invoice listed in Takar's packet.",
+      "verdict": "clear",
+      "summary": "Both EIP-712 signatures match the wallets listed in the packet, and the signed invoice adds up to USD 12,400.",
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": [],
+      "facts": {
+        "buyer": "0x8Aa8e7aF1758f4239a07D78B523205a3BA08664d",
+        "supplier": "0xf95f01c73b3ce68473B0FF48643367fD5443244e",
+        "dealId": 2,
+        "contract": "0x310275e6D66818E068245326bB9e398822304248",
+        "po": "PO-7781",
+        "invoice": "INV-2026-1107",
+        "units": 1000,
+        "unit": "kits",
+        "unitPriceCents": 1240,
+        "totalCents": 1240000,
+        "acceptedUnits": 1000,
+        "rejectedUnits": 0
+      },
+      "publicSource": "https://github.com/PugarHuda/takar/blob/main/receipts/countersign/packet-po-7781-deal2.json"
+    },
+    {
+      "checkId": "registry:ee:harju-metal-o",
+      "title": "Registry lookup: Harju Metal OÜ (EE)",
+      "why": "Confirms the legal entity exists and is in good standing in EE.",
+      "verdict": "unknown",
+      "summary": "Not bought: run budget of $0.00 reached.",
+      "critical": true,
+      "corroboration": "single",
+      "evidence": [],
+      "skipped": "budget"
+    },
+    {
+      "checkId": "sanctions:seller:harju-metal-o",
+      "title": "Sanctions screen: Harju Metal OÜ",
+      "why": "A sanctioned seller ends the deal. Screened against consolidated sanctions lists.",
+      "verdict": "unknown",
+      "summary": "Not bought: run budget of $0.00 reached.",
+      "critical": true,
+      "corroboration": "single",
+      "evidence": [],
+      "skipped": "budget"
+    },
+    {
+      "checkId": "sanctions:vessel:megastar",
+      "title": "Sanctions screen: MEGASTAR",
+      "why": "A sanctioned vessel ends the deal. Screened against consolidated sanctions lists.",
+      "verdict": "unknown",
+      "summary": "Not bought: run budget of $0.00 reached.",
+      "critical": true,
+      "corroboration": "single",
+      "evidence": [],
+      "skipped": "budget"
+    },
+    {
+      "checkId": "vessel:9773064",
+      "title": "Vessel telemetry: MEGASTAR (IMO 9773064)",
+      "why": "Confirms the named ship exists, is where the seller says, and has no AIS dark periods.",
+      "verdict": "unknown",
+      "summary": "Not bought: run budget of $0.00 reached.",
+      "critical": true,
+      "corroboration": "single",
+      "evidence": [],
+      "skipped": "budget"
+    },
+    {
+      "checkId": "port:helsinki-west-harbour",
+      "title": "Port congestion: Helsinki West Harbour",
+      "why": "Congestion at the discharge port drives delay and demurrage exposure.",
+      "verdict": "unknown",
+      "summary": "Not bought: run budget of $0.00 reached.",
+      "critical": false,
+      "corroboration": "single",
+      "evidence": [],
+      "skipped": "budget"
+    },
+    {
+      "checkId": "order:booking",
+      "title": "Order matches bill of lading",
+      "why": "Reconcile the values in the supplied records for this order.",
+      "verdict": "unknown",
+      "summary": "Missing or invalid order number. Request a corrected bill of lading that identifies this order and its goods.",
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": [],
+      "facts": {
+        "comparisons": [
+          {
+            "field": "Order number",
+            "expected": "PO-7781",
+            "observed": ""
+          },
+          {
+            "field": "Seller registration number",
+            "expected": "",
+            "observed": ""
+          },
+          {
+            "field": "Bill of lading seller",
+            "expected": "",
+            "observed": ""
+          },
+          {
+            "field": "Product SKU",
+            "expected": "FKIT-1000 (ILLUSTRATIVE)",
+            "observed": ""
+          },
+          {
+            "field": "Quantity (kg)",
+            "expected": "",
+            "observed": ""
+          }
+        ],
+        "sources": [
+          "https://github.com/PugarHuda/takar/blob/main/receipts/countersign/packet-po-7781-deal2.json",
+          ""
+        ]
+      }
+    },
+    {
+      "checkId": "order:shipment",
+      "title": "Booked container matches discharge record",
+      "why": "Reconcile the values in the supplied records for this order.",
+      "verdict": "unknown",
+      "summary": "Missing or invalid bill of lading number. Request a terminal discharge record for the container, bill of lading and voyage on this order.",
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": [],
+      "facts": {
+        "comparisons": [
+          {
+            "field": "Bill of lading number",
+            "expected": "",
+            "observed": ""
+          },
+          {
+            "field": "Container number",
+            "expected": "",
+            "observed": ""
+          },
+          {
+            "field": "Booked vessel IMO",
+            "expected": "9773064",
+            "observed": ""
+          },
+          {
+            "field": "Discharge vessel IMO",
+            "expected": "",
+            "observed": ""
+          },
+          {
+            "field": "Booked voyage number",
+            "expected": "",
+            "observed": ""
+          },
+          {
+            "field": "Discharge voyage number",
+            "expected": "",
+            "observed": ""
+          },
+          {
+            "field": "Agreed discharge port",
+            "expected": "HELSINKI WEST HARBOUR",
+            "observed": "HELSINKI WEST HARBOUR"
+          },
+          {
+            "field": "Recorded discharge port",
+            "expected": "HELSINKI WEST HARBOUR",
+            "observed": ""
+          }
+        ],
+        "sources": [
+          "",
+          "",
+          "https://meri.digitraffic.fi/api/port-call/v1/port-calls?vesselName=MEGASTAR (Portnet; ATA and ATD reported by the port, not the ship's AIS)"
+        ]
+      }
+    },
+    {
+      "checkId": "order:deadline",
+      "title": "Container discharged by payment deadline",
+      "why": "The buyer requires discharge of the matched container by the agreed calendar date at the destination port.",
+      "verdict": "unknown",
+      "summary": "Confirm the deadline and provide a valid discharge date for the booked container and voyage.",
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": [],
+      "facts": {
+        "comparisons": [
+          {
+            "field": "Discharge by",
+            "expected": "2026-11-30",
+            "observed": ""
+          }
+        ],
+        "sources": [
+          "https://github.com/PugarHuda/takar/blob/main/receipts/countersign/packet-po-7781-deal2.json",
+          ""
+        ]
+      }
+    },
+    {
+      "checkId": "order:document-origin",
+      "title": "Authoritative order documents",
+      "why": "A document comparison checks consistency. Payment approval requires authenticated originals.",
+      "verdict": "unknown",
+      "summary": "Obtain authenticated originals from the buyer, carrier and terminal before releasing payment.",
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": []
+    }
+  ],
+  "evidence": [],
+  "coverage": {
+    "total": 11,
+    "answered": 2,
+    "unknown": 9,
+    "skipped": 5
+  },
+  "cost": {
+    "total_usd": 0,
+    "paid_calls": 0,
+    "budget_usd": 0,
+    "per_finding_usd": 0
+  },
+  "network": {
+    "node": "https://devnode.telegraphprotocol.com",
+    "chain": "eip155:11155111",
+    "asset": "0xcc194e1a843B658526D0D5C431f670028582Ae17"
+  },
+  "agent": "0x77301A935d97F9c08d1F50829060B0Eb31346d5E",
+  "digest": "0x786b628a2516d06937f317338a4a49e015da7cf4c9ae34a8c0192b708e376098",
+  "signature": "0x419eec1a5e69829e242c580f712bbddc3010c423678542169f443aa719a81081519e8c84a0d9f6ebcbf91677753a93ac448ffbe484634871922bf545549231771b"
+}

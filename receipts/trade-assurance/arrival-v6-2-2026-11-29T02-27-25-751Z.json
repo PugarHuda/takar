@@ -1,0 +1,77 @@
+{
+  "id": 2,
+  "at": "2026-11-29T02:27:25.751Z",
+  "kind": "arrival",
+  "vessel": [
+    {
+      "miner": 8818818,
+      "operator": "0xa0f6dc5e53185691f900397745f08f99f9ffb9e1",
+      "signal": "0xa089bf08c75e45d9b9edaeaffa1d3c8bd9aaf6ccf5dc41046b55bafe8d4e2d5f",
+      "result": {
+        "vessel": "FINLANDIA",
+        "speed_knots": 0,
+        "latitude": 60.14924,
+        "longitude": 24.911967,
+        "course_deg": 53.5,
+        "observed_at": "2026-11-29T02:24:43.762Z"
+      },
+      "fieldStatus": {
+        "vessel": "ok",
+        "speed_knots": "ok",
+        "latitude": "ok",
+        "longitude": "ok",
+        "course_deg": "ok",
+        "observed_at": "ok"
+      },
+      "berth": {
+        "state": "berthed",
+        "km": 0.2,
+        "knots": 0,
+        "ageMin": 3
+      }
+    },
+    {
+      "miner": 70068,
+      "operator": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+      "signal": "0x08008a81aae938948c8a51de344992d05a4eae4b6630bb96922659bf29606b00",
+      "result": {
+        "vessel": "FINLANDIA",
+        "speed_knots": 0,
+        "latitude": 60.14924,
+        "longitude": 24.911967,
+        "course_deg": 53.5,
+        "observed_at": "2026-11-29T02:24:43.762Z"
+      },
+      "fieldStatus": {
+        "vessel": "ok",
+        "speed_knots": "ok",
+        "latitude": "ok",
+        "longitude": "ok",
+        "course_deg": "ok",
+        "observed_at": "ok"
+      },
+      "berth": {
+        "state": "berthed",
+        "km": 0.2,
+        "knots": 0,
+        "ageMin": 3
+      }
+    }
+  ],
+  "oneBroadcast": true,
+  "port": {
+    "source": "https://meri.digitraffic.fi/api/port-call/v1/port-calls?vesselName=FINLANDIA&from=2026-11-26T02:26:57.949Z",
+    "state": "berthed",
+    "ata": "2026-11-28T19:00:00.000Z",
+    "berth": "LJ8",
+    "call": 3403830
+  },
+  "checks": {
+    "ais": "pass",
+    "arrival": "pass"
+  },
+  "signals": [
+    "0xa089bf08c75e45d9b9edaeaffa1d3c8bd9aaf6ccf5dc41046b55bafe8d4e2d5f",
+    "0x08008a81aae938948c8a51de344992d05a4eae4b6630bb96922659bf29606b00"
+  ]
+}

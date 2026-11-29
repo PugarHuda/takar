@@ -1,0 +1,214 @@
+{
+  "id": 2,
+  "at": "2026-11-29T02:32:47.801Z",
+  "ledger": "GRN-5530 for PO-7781 and INV-2026-1107: 1000 units x USD 12.40 = USD 12,400.00, goods received 1000 units in good order",
+  "decision": "review",
+  "why": "checks disagree or are unusable: invoice, countersign",
+  "payout": null,
+  "checks": {
+    "arrival": "fail",
+    "invoice": "review",
+    "sanctions": "pass",
+    "identity": "pass",
+    "documents": "pass",
+    "countersign": "review",
+    "quality": "pass",
+    "late": 0,
+    "ais": "fail"
+  },
+  "vessel": [
+    {
+      "miner": 8818818,
+      "operator": "0xa0f6dc5e53185691f900397745f08f99f9ffb9e1",
+      "signal": "0x4b7db20651c43559bf20e4f7d7de5a57d559f9b98440a2c67f62e7bf25c30d4d",
+      "result": {
+        "vessel": "MEGASTAR",
+        "speed_knots": 0,
+        "latitude": 59.44422,
+        "longitude": 24.770167,
+        "course_deg": 153.3,
+        "observed_at": "2026-11-29T02:28:51.733Z"
+      },
+      "fieldStatus": {
+        "vessel": "ok",
+        "speed_knots": "ok",
+        "latitude": "ok",
+        "longitude": "ok",
+        "course_deg": "ok",
+        "observed_at": "ok"
+      },
+      "berth": {
+        "state": "away",
+        "km": 78.87,
+        "knots": 0,
+        "ageMin": 4
+      }
+    },
+    {
+      "miner": 70068,
+      "operator": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+      "signal": "0xe92eeb36b652bab163d00f127da39b209795c5d68ac76d2d1ea86b7f11fb9a1c",
+      "result": {
+        "vessel": "MEGASTAR",
+        "speed_knots": 0,
+        "latitude": 59.44422,
+        "longitude": 24.770167,
+        "course_deg": 153.3,
+        "observed_at": "2026-11-29T02:28:51.733Z"
+      },
+      "fieldStatus": {
+        "vessel": "ok",
+        "speed_knots": "ok",
+        "latitude": "ok",
+        "longitude": "ok",
+        "course_deg": "ok",
+        "observed_at": "ok"
+      },
+      "berth": {
+        "state": "away",
+        "km": 78.87,
+        "knots": 0,
+        "ageMin": 4
+      }
+    }
+  ],
+  "oneBroadcast": true,
+  "port": {
+    "source": "https://meri.digitraffic.fi/api/port-call/v1/port-calls?vesselName=MEGASTAR&from=2026-11-26T02:32:25.000Z",
+    "state": "away",
+    "lastAtd": "2026-11-28T17:15:00.000Z",
+    "nextEta": "2026-12-14T07:30:00.000Z",
+    "call": 3418327
+  },
+  "invoice": [
+    {
+      "miner": 7455,
+      "operator": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+      "signal": "0x7f0c89fc7f72cbd8ee6f1469a24041bbacd438a9782fdcd8e5f75bba5e3a577b",
+      "result": {
+        "reconciled": null,
+        "discrepancy": null,
+        "explanation": "Conflicting invoice text aliases. Supply one invoice/ledger comparison."
+      },
+      "fieldStatus": {
+        "reconciled": "missing",
+        "discrepancy": "missing",
+        "explanation": "ok"
+      }
+    },
+    {
+      "miner": 6164,
+      "operator": null,
+      "signal": null,
+      "error": "ask INVOICE_LEDGER_RECONCILE_GENERAL -> 404: miner_not_found"
+    }
+  ],
+  "sanctions": {
+    "takar": "agree",
+    "screens": [
+      {
+        "miner": "501",
+        "signal": "0xd07721d520522359849b9c4f085d7fdfc7e241639dd9a34b51504761b6b8f7da",
+        "matched": false
+      },
+      {
+        "miner": "710637",
+        "signal": "0xd0935609a3973cc28dccac064cdeff3c42bbdfcdaeb6181b4082db65039d97f8",
+        "matched": false
+      }
+    ],
+    "praman": {
+      "screened": true,
+      "name": "Harju Metal OÜ (illustrative supplier)",
+      "matched": false,
+      "near_miss": false,
+      "review_required": false,
+      "verdict": "CLEAR",
+      "confidence": 1,
+      "matches": [],
+      "potential_matches": [],
+      "lists": [
+        "US Treasury OFAC SDN",
+        "US Treasury Consolidated Non-SDN (incl. CMIC-EO13959)"
+      ],
+      "match_score": 0,
+      "query_name": "Harju Metal OÜ (illustrative supplier)",
+      "match_found": false,
+      "match_count": 0,
+      "near_miss_count": 0,
+      "sdn_list_size": 20022,
+      "sdn_last_loaded": "2026-11-28T13:46:49.944Z",
+      "sdn_age_hours": 12.8,
+      "sdn_fresh_24h": true,
+      "source": "US Treasury OFAC SDN & Consolidated Non-SDN Lists (treasury.gov/ofac)",
+      "source_url": "https://sanctionssearch.ofac.treas.gov/",
+      "summary": "VERDICT: NO SANCTIONS MATCH (CLEAN COUNTERPARTY). Screening of \"Harju Metal OÜ (illustrative supplier)\" against the US Treasury OFAC SDN list and Consolidated Non-SDN Sanctions List (20022 indexed records) returned zero sanctions matches. Counterparty is clear for standard commercial transaction processing as of 2026-11-29T02:32:25.873Z."
+    },
+    "cachet": {
+      "miner": 804211,
+      "signal": "0x70dfd9b3d2e8863019c502fe51922ef1a93b3c309e42a5770ce3e254b3d248b4",
+      "matched": false,
+      "lists": [
+        "OFAC SDN (2026-11-23)",
+        "US Consolidated Screening List (2026-11-28)",
+        "UK Sanctions List (2026-11-26)",
+        "EU Financial Sanctions (2026-11-27)",
+        "UN Security Council Consolidated List (2026-11-28)"
+      ],
+      "matches": null
+    }
+  },
+  "identity": {
+    "miner": 731005,
+    "signal": "0x6a0b6455282711e9368012626b4b489c7627930e36520c3028c504eb815a6f72",
+    "state": "unverified",
+    "why": "no registered entity found for Harju Metal OÜ"
+  },
+  "documents": {
+    "state": "signed",
+    "grnSigner": "0x8Aa8e7aF1758f4239a07D78B523205a3BA08664d",
+    "invoiceSigner": "0xf95f01c73b3ce68473B0FF48643367fD5443244e",
+    "acceptedUnits": 1000,
+    "invoicedUnits": 1000,
+    "note": "GRN-5530 for PO-7781 and INV-2026-1107: 1000 units x USD 12.40 = USD 12,400.00, goods received 1000 units in good order"
+  },
+  "countersign": {
+    "url": "receipts/countersign/commodities-2026-11-28-68f708ed.json",
+    "state": "hold",
+    "label": "HOLD",
+    "why": "The buyer-signed goods-received note records 1,000 kits accepted, but the supplied packet has no Helsinki port-call or discharge evidence linked to PO-7781 (Takar deal 2). Keep payment on hold.",
+    "reasons": [
+      "The buyer-signed goods-received note records 1,000 kits accepted, but the supplied packet has no Helsinki port-call or discharge evidence linked to PO-7781 (Takar deal 2). Keep payment on hold.",
+      "Not checked (budget): Registry lookup: Harju Metal OÜ (EE)",
+      "Not checked (budget): Sanctions screen: Harju Metal OÜ",
+      "Not checked (budget): Sanctions screen: MEGASTAR",
+      "Not checked (budget): Vessel telemetry: MEGASTAR (IMO 9773064)",
+      "No usable answer: Order matches bill of lading",
+      "No usable answer: Booked container matches discharge record",
+      "No usable answer: Container discharged by payment deadline",
+      "No usable answer: Authoritative order documents",
+      "Only 2 of 11 checks returned a usable answer."
+    ],
+    "memoPo": "PO-7781",
+    "shipment": "HOLD",
+    "id": "commodities-2026-11-28-68f708ed",
+    "valid": true,
+    "digestOk": true,
+    "signerOk": true,
+    "signer": "0x77301A935d97F9c08d1F50829060B0Eb31346d5E",
+    "computed": "0x786b628a2516d06937f317338a4a49e015da7cf4c9ae34a8c0192b708e376098"
+  },
+  "inspection": {
+    "state": "not required"
+  },
+  "reconcile": null,
+  "signals": [
+    "0x4b7db20651c43559bf20e4f7d7de5a57d559f9b98440a2c67f62e7bf25c30d4d",
+    "0xe92eeb36b652bab163d00f127da39b209795c5d68ac76d2d1ea86b7f11fb9a1c",
+    "0x7f0c89fc7f72cbd8ee6f1469a24041bbacd438a9782fdcd8e5f75bba5e3a577b",
+    "0xd07721d520522359849b9c4f085d7fdfc7e241639dd9a34b51504761b6b8f7da",
+    "0xd0935609a3973cc28dccac064cdeff3c42bbdfcdaeb6181b4082db65039d97f8",
+    "0x70dfd9b3d2e8863019c502fe51922ef1a93b3c309e42a5770ce3e254b3d248b4",
+    "0x6a0b6455282711e9368012626b4b489c7627930e36520c3028c504eb815a6f72"
+  ]
+}

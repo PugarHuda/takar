@@ -1,0 +1,21 @@
+{
+  "type": "GoodsReceiptV2",
+  "domain": {
+    "name": "Takar Trade Assurance",
+    "version": "1",
+    "chainId": 11155111,
+    "verifyingContract": "0x789844606ca3c8693E2cEbf2e1B065314F1E8013"
+  },
+  "message": {
+    "dealId": 2,
+    "po": "PO-7781",
+    "invoice": "INV-2026-1107",
+    "acceptedUnits": 1000,
+    "rejectedUnits": 0,
+    "note": "GRN-5602 for PO-7781 and INV-2026-1107: 1000 units x USD 12.40 = USD 12,400.00, goods received 1000 units in good order off Finlandia, Helsinki West Harbour, port call 3403830",
+    "portCallId": 3403830,
+    "receivedAt": 1795919400
+  },
+  "signer": "0x8Aa8e7aF1758f4239a07D78B523205a3BA08664d",
+  "signature": "0x7ddf61be329b7a584714538daa5c6db6d1b2f16d951c169a7656a786b6fadc20715845124725d882a30075cb1890379763b5a71dff982d82a00be6eaeb6f25211c"
+}

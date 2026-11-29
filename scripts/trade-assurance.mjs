@@ -122,6 +122,8 @@ async function evidence(t) {
   const portRecord = calls.calls ? { source: calls.url, ...portCall(calls.calls, port, Date.now()) } : { state: "unknown", why: calls.error };
   const arrival = arrivalWith(ais, portRecord.state);
   const oneBroadcast = sameFix(vessel[0].result, vessel[1].result);
+  // Signed receipts are re-checked against this round's port record: bound to the delivering call, not before it.
+  if (t.docsRaw) t.documents = verifyDocs(t.docsRaw, { ...t.docCtx, port: portRecord.state === "berthed" ? portRecord : null });
   // Identity gates payment only when the buyer's terms ask for a registered entity (requireLei);
   // otherwise it is shown as evidence. The demo suppliers are illustrative, so they are not found.
   const identityCheck = t.requireLei ? (who.state === "verified" ? "pass" : "review") : "pass";
@@ -267,11 +269,14 @@ if (cmd === "deploy") {
   const ledger = arg("ledger", documents.state === "signed" ? documents.note : t.ledger);
   // --countersign <memo id>: Countersign's signed shipment report for this order, verified here
   // (digest and signature recomputed, signer pinned, PO must match the deal's).
-  const memo = arg("countersign");
-  const countersign = memo ? await fetch(memoUrl(memo), { signal: AbortSignal.timeout(20_000) }).then((r) => r.json())
-    .then((m) => ({ url: memoUrl(memo), ...memoVerdict(m, { po: t.order.match(/PO-[\w-]+/)?.[0] }) }))
-    .catch((err) => ({ url: memoUrl(memo), state: "unusable", why: err.message })) : null;
-  const e = await evidence({ ...t, amount: d.amount, ledger, documents, countersign, inspection });
+  // --countersign-file <path>: a memo Countersign sent directly (same checks; the file is kept in receipts/countersign/).
+  const memo = arg("countersign"), memoFile = arg("countersign-file");
+  const po = t.order.match(/PO-[\w-]+/)?.[0];
+  const countersign = memoFile ? { url: memoFile, ...memoVerdict(JSON.parse(readFileSync(memoFile, "utf8")), { po }) }
+    : memo ? await fetch(memoUrl(memo), { signal: AbortSignal.timeout(20_000) }).then((r) => r.json())
+      .then((m) => ({ url: memoUrl(memo), ...memoVerdict(m, { po }) }))
+      .catch((err) => ({ url: memoUrl(memo), state: "unusable", why: err.message })) : null;
+  const e = await evidence({ ...t, amount: d.amount, ledger, documents, countersign, inspection, docsRaw: documents.state === "missing" ? null : docs, docCtx: { contract: s.target, dealId: id, payer: d.payer, payee: d.payee } });
   const round = { id, at: new Date().toISOString(), ledger, ...e };
   mkdirSync(DIR, { recursive: true });
   const file = `${DIR}/deal-${id}-${round.at.replace(/[:.]/g, "-")}.json`;
@@ -333,7 +338,8 @@ if (cmd === "deploy") {
   const units = Number(t.invoice.match(/(\d+) units/)?.[1]), cents = Math.round(Number(t.invoice.match(/USD ([\d.]+)/)?.[1]) * 100);
   if (!po || !inv || !units || !cents) throw new Error("cannot read PO, invoice, units and price from the terms");
   const [w, type, message] = kind === "grn"
-    ? [buyer, "GoodsReceipt", { dealId: id, po, invoice: inv, acceptedUnits: Number(arg("accepted", t.qty?.accepted ?? units)), rejectedUnits: units - Number(arg("accepted", t.qty?.accepted ?? units)), note: arg("note", t.ledger) }]
+    ? (arg("port-call") ? [buyer, "GoodsReceiptV2", { dealId: id, po, invoice: inv, acceptedUnits: Number(arg("accepted", t.qty?.accepted ?? units)), rejectedUnits: units - Number(arg("accepted", t.qty?.accepted ?? units)), note: arg("note", t.ledger), portCallId: Number(arg("port-call")), receivedAt: Math.floor(Date.parse(arg("received-at") ?? new Date().toISOString()) / 1000) }]
+    : [buyer, "GoodsReceipt", { dealId: id, po, invoice: inv, acceptedUnits: Number(arg("accepted", t.qty?.accepted ?? units)), rejectedUnits: units - Number(arg("accepted", t.qty?.accepted ?? units)), note: arg("note", t.ledger) }])
     : kind === "invoice" ? [supplier, "Invoice", { dealId: id, invoice: inv, po, units, unitPriceCents: cents, totalCents: units * cents }]
     : kind === "inspection" ? [process.env.INSPECTOR_KEY ? new ethers.Wallet(process.env.INSPECTOR_KEY) : null, "Inspection", { dealId: id, po, standard: arg("standard", "ISO 2859-1 AQL 2.5"), inspectedUnits: Number(arg("inspected", 125)), passedUnits: Number(arg("passed", arg("inspected", 125))), note: arg("note", "arrival inspection") }] : [];
   if (!w) throw new Error("--doc grn|invoice|inspection (grn needs TAKAR_BUYER_KEY, inspection needs INSPECTOR_KEY)");

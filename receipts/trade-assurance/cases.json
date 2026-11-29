@@ -20,7 +20,7 @@
     "contract": "0x310275e6d66818e068245326bb9e398822304248",
     "id": 2,
     "state": "open",
-    "rounds": 5,
+    "rounds": 6,
     "replay_all_match": true
   },
   {
@@ -36,6 +36,14 @@
     "contract": "0x789844606ca3c8693e2cebf2e1b065314f1e8013",
     "id": 1,
     "state": "settled",
+    "rounds": 0,
+    "replay_all_match": true
+  },
+  {
+    "case": "case-v6-2",
+    "contract": "0x789844606ca3c8693e2cebf2e1b065314f1e8013",
+    "id": 2,
+    "state": "open",
     "rounds": 0,
     "replay_all_match": true
   }
