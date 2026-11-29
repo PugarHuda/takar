@@ -26,7 +26,7 @@ mcp_servers:
 
 ## OpenClaw (mcporter)
 
-Put [`openclaw/mcporter.json`](openclaw/mcporter.json) in mcporter's config (`config/mcporter.json` in the
+mcporter (0.17) needs Node 24 or newer. Put [`openclaw/mcporter.json`](openclaw/mcporter.json) in mcporter's config (`config/mcporter.json` in the
 project, or `~/.mcporter/mcporter.json`), then:
 
 ```bash
