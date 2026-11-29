@@ -112,3 +112,15 @@ cek `status` + `status --v5`; kalau approvals sudah cukup dan `finalizesAt` lewa
 - anjoman: "Takar" (Agents, Live) + "Takar Trade Assurance" (Commerce, in review).
 - X: thread 2126225108406767789. Akun Premium → post berikutnya satu post panjang (setelah video v2).
 - Deal 2 (v4, HOLD): cron 23:47 WIB → kalau sandar, propose PAY dan tunggu second Praman (Praman sudah diberi tahu).
+
+## 10. Update 29 Nov (pagi UTC)
+
+- MEGASTAR **tidak singgah di Helsinki 29 Nov–14 Des** (Portnet). TakarSettle4 deal 2 + TakarSettle6 deal 0 (MEGASTAR) tetap open/HOLD; buyer reclaim setelah GRACE.
+- **Finlandia** (Eckerö, IMO 9214379) dipakai: TakarSettle6 deal 2 → arrival dicatat (AIS + Portnet 3403830) → buyer diam → **auto-release** `0xf3e1cf4f…` → program Solana bayar sama (2/3 attestor).
+- Program Solana non-kustodial `takar_escrow` **9TB4j4rce2Tk2PZy8XVajaZxAsqxCW3hJKqPhroSzD9k** (devnet), keypair program `.solana/takar_escrow-program.json`, attestor = `.solana/escrow.json`, `attestor2`, `attestor3` (kursi mitra). CLI: `node solana/escrow.mjs open|settle|check|status --case vX-N`.
+- Countersign: memo HOLD Anthony untuk PO-7781 di `receipts/countersign/commodities-2026-11-28-68f708ed.json` (`check --countersign-file`). GRN sekarang `GoodsReceiptV2` (`sign --doc grn --port-call N --received-at ISO`). Menunggu Anthony soal paket Finlandia.
+- Cachet (AJ, miner 804211) = screen sanksi ketiga. Miner 6164 (Praman) sekarang `miner_not_found`.
+- API second-opinion publik: escrow payer `0x9cBD…` di-top-up 20 USDC; keeper auto top-up < 2 USDC. Komentar di PR Chrysolite (supplier-detective#1).
+- #19/#20 (OpenClaw & Hermes) diklaim + `integrations/`. Publish npm: workflow `publish-mcp.yml` (Trusted Publishing) — **mas Huda** aktifkan trusted publisher di npmjs.com. Demo Hermes butuh API key LLM.
+- Platform submission S2 belum diumumkan (Samad, 27 Nov) — pantau #announcements.
+- CDP proxy: `scratchpad/pw/cdp-proxy.mjs` (sekali Allow), skrip di `scratchpad/pw/`.
