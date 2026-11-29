@@ -1,6 +1,6 @@
 # Trade Assurance case: TakarSettle6 deal 2
 
-Contract: https://sepolia.etherscan.io/address/0x789844606ca3c8693e2cebf2e1b065314f1e8013 · state now: **open** · escrow 1.00 test USDC
+Contract: https://sepolia.etherscan.io/address/0x789844606ca3c8693e2cebf2e1b065314f1e8013 · state now: **settled** · escrow 1.00 test USDC
 
 **Order:** PO-7781: 1,000 stainless fasteners kits at USD 12.40, Tallinn -> Helsinki, delivered (DAP Helsinki West Harbour)  
 **Supplier:** Harju Metal OÜ (illustrative supplier) · **Ship:** FINLANDIA → Helsinki West Harbour  
@@ -16,6 +16,7 @@ _Illustrative order (the supplier is not a real company; test USDC scaled 1:12,4
 | 2026-11-29 02:27 | arrival |  | [0xd7c98205…](https://sepolia.etherscan.io/tx/0xd7c98205b20a045955a412f79f86c3dbce0215325a9d07c3e41b1db38358e214) |
 | 2026-11-29 02:35 | sign |  |  |
 | 2026-11-29 02:35 | sign |  |  |
+| 2026-11-29 02:58 | release | supplier 1.00, buyer 0.00 | [0xf3e1cf4f…](https://sepolia.etherscan.io/tx/0xf3e1cf4f19144e403b616348ac1ad961e19cbbc79efdee8823295ec4f22c6f22) |
 
 ## Evidence rounds, re-decided
 

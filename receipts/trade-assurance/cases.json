@@ -43,7 +43,7 @@
     "case": "case-v6-2",
     "contract": "0x789844606ca3c8693e2cebf2e1b065314f1e8013",
     "id": 2,
-    "state": "open",
+    "state": "settled",
     "rounds": 0,
     "replay_all_match": true
   }

@@ -1,7 +1,7 @@
 {
   "title": "Trade Assurance case: TakarSettle4 deal 2",
   "contract": "https://sepolia.etherscan.io/address/0x310275e6d66818e068245326bb9e398822304248",
-  "generated_at": "2026-11-29T02:39:41.179Z",
+  "generated_at": "2026-11-29T02:59:58.536Z",
   "order": "PO-7781: 1,000 stainless fasteners kits at USD 12.40, Tallinn -> Helsinki, delivered (DAP Helsinki West Harbour)",
   "supplier": "Harju Metal OÜ (illustrative supplier)",
   "vessel": "MEGASTAR",
@@ -103,7 +103,9 @@
         "0x64808bf466a513cf610ba2e8bea7337219b78297f4782a0e53018674ae58675a",
         "0x736b41cac6124318e5a456d258bac5fcebbf43f2c1b18470d04acea03564ef21",
         "0x78d4eb4db0339ce454dfc909c21ccc47ab592e8ed4f3b0070d96f40c766495c9"
-      ]
+      ],
+      "signalsOnNode": 5,
+      "signalsHashOk": 5
     },
     {
       "at": "2026-11-27T06:54:54.091Z",
@@ -127,7 +129,9 @@
         "0xc9e08dba4f4bc0adb5c8faebc57bd83f8644fbb09eedb59666ecb10f65983cca",
         "0xbd6cf7074428c2b5a3db2fb5579a240e663249bea0fdf720e9eee139abcf6396",
         "0x0c60beb81a1127693a1aabcaa5bde746f49267e230e257acec8cd54820cae3d2"
-      ]
+      ],
+      "signalsOnNode": 6,
+      "signalsHashOk": 6
     },
     {
       "at": "2026-11-27T06:55:16.897Z",
@@ -151,7 +155,9 @@
         "0xa66816f1e66a24c19a30fda9eddf52c610a486c58caaa4ed1c90f8e60f35b892",
         "0x317af9b58938b6a41b331d3580165260a84601b241ad079f445a23a62d846570",
         "0x4f907ed12ae1458642b04f255c4a467b5e871e413d6267db0b0398094d7bd19f"
-      ]
+      ],
+      "signalsOnNode": 6,
+      "signalsHashOk": 6
     },
     {
       "at": "2026-11-27T07:31:11.405Z",
@@ -188,7 +194,9 @@
         "0xc05d3898a0e5f7e71234a98ee6b0a9e607834be09d22c605e53dd7d5595ba1dd",
         "0x55c6d8db8a8c6d7f061017dcfdca88f98d5c166078bfb84ec61c0caebbb810ae",
         "0xf9abae3a19ca498b27cc967e1aa322d98f01da7fd3d607cc77be787a3d41183f"
-      ]
+      ],
+      "signalsOnNode": 7,
+      "signalsHashOk": 7
     },
     {
       "at": "2026-11-27T07:39:14.044Z",
@@ -226,7 +234,9 @@
         "0xf438cc198e070e3c366f3119e275dade89e028ae2c6fe9a044c37043dea6c51d",
         "0xb8e67bdc6a5014d02db203f5bb320930adb9b2a063b1b0c42eded7e623308487",
         "0x9d388864823948804ad2f4d5107ca03ca926a9ab62b8ab512ba18903179525c6"
-      ]
+      ],
+      "signalsOnNode": 7,
+      "signalsHashOk": 7
     },
     {
       "at": "2026-11-29T02:32:47.801Z",
@@ -266,7 +276,9 @@
         "0xd0935609a3973cc28dccac064cdeff3c42bbdfcdaeb6181b4082db65039d97f8",
         "0x70dfd9b3d2e8863019c502fe51922ef1a93b3c309e42a5770ce3e254b3d248b4",
         "0x6a0b6455282711e9368012626b4b489c7627930e36520c3028c504eb815a6f72"
-      ]
+      ],
+      "signalsOnNode": 7,
+      "signalsHashOk": 7
     }
   ],
   "replay": {

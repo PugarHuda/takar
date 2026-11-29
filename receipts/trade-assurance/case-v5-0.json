@@ -1,7 +1,7 @@
 {
   "title": "Trade Assurance case: TakarSettle5 deal 0",
   "contract": "https://sepolia.etherscan.io/address/0xa6d0482cbf29fe43fb644f33f7a020766af4a42b",
-  "generated_at": "2026-11-29T02:39:40.824Z",
+  "generated_at": "2026-11-29T02:59:46.924Z",
   "order": "PO-7790: 1,000 stainless fastener kits at USD 12.40, Tallinn -> Helsinki, paid on goods accepted at the buyer's warehouse",
   "supplier": "Harju Metal OÜ (illustrative supplier)",
   "vessel": "MEGASTAR",
@@ -108,7 +108,9 @@
         "0xbb0495e7d4d778a5cbbff3dbc17250ce58e82090dc4fc04fe31eb682e2d6b096",
         "0x13daa86bc8db164d0a2e7a88f63b539e553488965eb91cf572129a02ea1d9efa",
         "0xd29bf7bbc41e12d17b3a17853947008a5d8227ed75de09ff080ed15446bc8d35"
-      ]
+      ],
+      "signalsOnNode": 6,
+      "signalsHashOk": 6
     },
     {
       "at": "2026-11-23T23:50:34.410Z",
@@ -132,7 +134,9 @@
         "0x3bd84695537c1f0d0dcc5941eb7ebebfd6db581751b45bc2adf5279e8bcd6bd7",
         "0x3b15d8f9e6addd738fddf4ab11410b91f66f93b3ea9cc4390f971dc7478009fd",
         "0x070504401796375d59928f0fab77ba909d00f7a141132493f9f0671e05371c1e"
-      ]
+      ],
+      "signalsOnNode": 6,
+      "signalsHashOk": 6
     }
   ],
   "replay": {
