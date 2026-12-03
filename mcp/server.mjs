@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Takar as an MCP server: ten tools over stdio, no wallet.
+// Takar as an MCP server: eleven tools over stdio, no wallet.
 //
 //   npx -y takar-mcp
 //   node mcp/server.mjs
@@ -146,7 +146,17 @@ const TOOLS = [
       "Verify a Countersign shipment report (another team's signed memo recommending release or hold): recompute its digest, " +
       "recover the EIP-191 signer and compare it with Countersign's pinned agent, and optionally check it is about a given PO. " +
       "Returns release, hold or unusable, the way Takar's escrow uses it (a hold sends a deal to review; a release never pays alone).",
-    inputSchema: { type: "object", required: ["memo"], properties: { memo: { type: "string", description: "Memo id, e.g. commodities-2026-11-23-3435f1fa" }, po: { type: "string", description: "Optional PO number the memo must be about" } } },
+    inputSchema: { type: "object", required: ["memo"], properties: { memo: { type: "string", description: "Memo id, e.g. commodities-2026-11-23-3435f1fa" }, po: { type: "string", description: "Optional PO number the memo must be about" }, deal: { type: "object", description: 'Optional deal the memo must name: { chain: "eip155:11155111", contract: "0x…", dealId: 2 }. One PO can sit in several deals.' } } },
+  },
+  {
+    name: "chain_desk",
+    description:
+      "Takar's chain desks (Telegraph use cases #47, #51, #54), latest run: every figure bought from two miners on different " +
+      "operators and checked against what Takar reads from the chain itself. validators: missed attestations per finalized epoch, " +
+      "their cause and cost, and paid answers that contradicted the beacon chain. stablecoins: supply from the token contracts, " +
+      "reserves, peg, exit depth and a HOLD / WATCH / REDUCE action per coin. settlements: swap routes against Takar's own Uniswap " +
+      "quote and every Sepolia <-> Solana settlement reconciled. audit: of all paid answers, how many were wrong on their own.",
+    inputSchema: { type: "object", required: ["desk"], properties: { desk: { type: "string", enum: ["validators", "stablecoins", "settlements", "audit"] } } },
   },
 ];
 
@@ -248,7 +258,7 @@ const CALLS = {
   async trade_case({ case: c } = {}) {
     const base = `${SITE}/receipts/trade-assurance`;
     if (!c) return { cases: await getJson(`${base}/cases.json`), page: `${SITE}/trade.html` };
-    if (!/^v[45]-\d{1,4}$/.test(String(c))) throw new Error('case must look like "v5-0" or "v4-1"');
+    if (!/^v[4-6]-\d{1,4}$/.test(String(c))) throw new Error('case must look like "v5-0", "v4-1" or "v6-2"');
     return getJson(`${base}/case-${c}.json`);
   },
 
@@ -261,13 +271,21 @@ const CALLS = {
     return { hash: h, on_node: true, recomputed, matches: recomputed.toLowerCase() === h.toLowerCase(), intent: s.payload?.intent_id, miner: s.payload?.miner_slug, paid_by: s.payload?.wallet_address, at: s.payload?.timestamp, request: s.payload?.request, response: s.payload?.response, note: "integrity of the committed payload; the node does not sign" };
   },
 
-  async verify_countersign({ memo, po }) {
+  async verify_countersign({ memo, po, deal }) {
     const id = String(memo ?? "");
     if (!/^[\w.-]{3,120}$/.test(id)) throw new Error("memo must be a Countersign memo id");
     const { memoVerdict, memoUrl } = await lib("countersign");
     const m = await getJson(memoUrl(id));
-    const { computed, ...v } = memoVerdict(m, { po: po ? String(po) : undefined });
+    const d = deal && typeof deal === "object" ? { chain: String(deal.chain ?? ""), contract: String(deal.contract ?? ""), dealId: Number(deal.dealId) } : null;
+    const { computed, ...v } = memoVerdict(m, { po: po ? String(po) : undefined, deal: d });
     return { memo: memoUrl(id), ...v };
+  },
+
+  async chain_desk({ desk }) {
+    const d = String(desk ?? "");
+    if (!["validators", "stablecoins", "settlements", "audit"].includes(d)) throw new Error("desk must be validators, stablecoins, settlements or audit");
+    const r = await getJson(`${SITE}/receipts/desks/${d === "audit" ? "with-without" : `${d}-latest`}.json`);
+    return { ...r, page: `${SITE}/desks.html` };
   },
 
   async miner_report({ id }) {
