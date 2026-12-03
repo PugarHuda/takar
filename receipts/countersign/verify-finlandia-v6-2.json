@@ -1,0 +1,23 @@
+{
+  "title": "Countersign memo for the Finlandia order, verified by Takar",
+  "at": "2026-12-03T15:37:58.233Z",
+  "memo": "receipts/countersign/commodities-2026-12-03-afc3ab53.json",
+  "memo_id": "commodities-2026-12-03-afc3ab53",
+  "checks": {
+    "digest_recomputed": true,
+    "signer": "0x77301A935d97F9c08d1F50829060B0Eb31346d5E",
+    "signer_pinned": true,
+    "po": "PO-7781",
+    "deal_named": "eip155:11155111 / TakarSettle6 0x7898…8013 / deal 2"
+  },
+  "for_takarsettle6_deal2": {
+    "state": "hold",
+    "label": "HOLD",
+    "why": "No usable answer: Independent cargo link"
+  },
+  "same_memo_for_takarsettle4_deal2": {
+    "state": "unusable",
+    "why": "the memo is about deal 2 on 0x789844606ca3c8693E2cEbf2e1B065314F1E8013 (eip155:11155111), not this one"
+  },
+  "note": "TakarSettle6 deal 2 had already auto-released on 29 Nov (0xf3e1cf4f…), so this memo is recorded as evidence, not run into a new round. Had it arrived before release, its HOLD would have sent the deal to review. Countersign holds because the booking and trailer ids in our packet are illustrative; an authenticated carrier or terminal record would close that."
+}

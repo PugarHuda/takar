@@ -268,13 +268,14 @@ if (cmd === "deploy") {
   // A buyer's dispute can come with a new goods-received note; it replaces the ledger for this round.
   const ledger = arg("ledger", documents.state === "signed" ? documents.note : t.ledger);
   // --countersign <memo id>: Countersign's signed shipment report for this order, verified here
-  // (digest and signature recomputed, signer pinned, PO must match the deal's).
+  // (digest and signature recomputed, signer pinned, PO and the named deal (chain, contract, id) must match).
   // --countersign-file <path>: a memo Countersign sent directly (same checks; the file is kept in receipts/countersign/).
   const memo = arg("countersign"), memoFile = arg("countersign-file");
   const po = t.order.match(/PO-[\w-]+/)?.[0];
-  const countersign = memoFile ? { url: memoFile, ...memoVerdict(JSON.parse(readFileSync(memoFile, "utf8")), { po }) }
+  const deal = { chain: `eip155:${(await s.runner.provider.getNetwork()).chainId}`, contract: s.target, dealId: id };
+  const countersign = memoFile ? { url: memoFile, ...memoVerdict(JSON.parse(readFileSync(memoFile, "utf8")), { po, deal }) }
     : memo ? await fetch(memoUrl(memo), { signal: AbortSignal.timeout(20_000) }).then((r) => r.json())
-      .then((m) => ({ url: memoUrl(memo), ...memoVerdict(m, { po }) }))
+      .then((m) => ({ url: memoUrl(memo), ...memoVerdict(m, { po, deal }) }))
       .catch((err) => ({ url: memoUrl(memo), state: "unusable", why: err.message })) : null;
   const e = await evidence({ ...t, amount: d.amount, ledger, documents, countersign, inspection, docsRaw: documents.state === "missing" ? null : docs, docCtx: { contract: s.target, dealId: id, payer: d.payer, payee: d.payee } });
   const round = { id, at: new Date().toISOString(), ledger, ...e };

@@ -1,0 +1,137 @@
+{
+  "memo_version": 1,
+  "id": "commodities-2026-12-03-afc3ab53",
+  "created_at": "2026-12-03T15:21:24.048Z",
+  "pack": "commodities",
+  "mission": "Commodities: cargo and counterparty",
+  "subject": {
+    "name": "Harju Metal OÜ / FINLANDIA",
+    "fields": {
+      "seller": "Harju Metal OÜ",
+      "jurisdiction": "EE",
+      "vessel": "FINLANDIA",
+      "imo": "9214379",
+      "port": "Helsinki West Harbour",
+      "cargo": "1,000 stainless fastener kits",
+      "order-packet": "{\"mode\":\"illustrative\",\"purchaseOrder\":{\"id\":\"PO-7781\",\"reference\":\"https://github.com/PugarHuda/takar/blob/main/receipts/countersign/packet-finlandia-v6-2.json\",\"quantity\":1000},\"invoice\":{\"id\":\"INV-2026-1107\",\"totalCents\":1240000},\"takarDeal\":{\"dealId\":2,\"contract\":\"0x789844606ca3c8693E2cEbf2e1B065314F1E8013\",\"chain\":\"eip155:11155111\"},\"portCallId\":3403830,\"receivedAt\":\"2026-11-29T02:30:00.000Z\"}"
+    }
+  },
+  "decision": "REVIEW",
+  "decision_label": "HOLD",
+  "reasons": [
+    "No usable answer: Independent cargo link"
+  ],
+  "payment_conditions": {
+    "basis": "illustrative",
+    "document_decision": "HOLD"
+  },
+  "findings": [
+    {
+      "checkId": "order:independent-cargo-link",
+      "title": "Independent cargo link",
+      "why": "Confirm that the carrier or terminal assigned this specific shipment to the port call.",
+      "verdict": "unknown",
+      "summary": "The buyer-signed receipt ties the demo goods to Finlandia port call 3403830. The booking and trailer references are illustrative. An authenticated carrier or terminal record linking this shipment to the call is still required for a release recommendation.",
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": [],
+      "facts": {
+        "portCallId": 3403830,
+        "booking": "EL-BKG-PO7781 (illustrative)",
+        "trailer": "EE-TRL-7781 (illustrative)",
+        "supplierIllustrative": true
+      },
+      "publicSource": "https://github.com/PugarHuda/takar/blob/main/receipts/countersign/packet-finlandia-v6-2.json"
+    },
+    {
+      "checkId": "order:takar-doc-signatures",
+      "title": "Takar invoice and GoodsReceiptV2 signatures",
+      "why": "Verify both signatures against the parties and contract recorded on Sepolia.",
+      "verdict": "clear",
+      "summary": "EIP-712 recovers the buyer and supplier wallets registered on TakarSettle6 deal 2. The signed invoice reconciles to USD 12,400 and the buyer records all 1,000 units received.",
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": [],
+      "facts": {
+        "buyer": "0x8Aa8e7aF1758f4239a07D78B523205a3BA08664d",
+        "supplier": "0xf95f01c73b3ce68473B0FF48643367fD5443244e",
+        "contract": "0x789844606ca3c8693E2cEbf2e1B065314F1E8013",
+        "chainId": 11155111,
+        "dealId": 2,
+        "po": "PO-7781",
+        "invoice": "INV-2026-1107",
+        "units": 1000,
+        "acceptedUnits": 1000,
+        "rejectedUnits": 0,
+        "unitPriceCents": 1240,
+        "totalCents": 1240000,
+        "portCallId": 3403830,
+        "receivedAt": "2026-11-29T02:30:00.000Z",
+        "packetBlobSha": "3f54c23d35d992615b265c33bcc3abea7f877339"
+      },
+      "publicSource": "https://github.com/PugarHuda/takar/blob/main/receipts/countersign/packet-finlandia-v6-2.json"
+    },
+    {
+      "checkId": "order:port-call",
+      "title": "Portnet arrival and buyer receipt time",
+      "why": "Match the signed port-call ID and confirm that the receipt time follows the port's recorded arrival.",
+      "verdict": "clear",
+      "summary": "Portnet confirms Finlandia arrived at berth LJ8 in Helsinki West Harbour on November 28 at 19:00 UTC. The buyer-signed receipt time is November 29 at 02:30 UTC.",
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": [],
+      "facts": {
+        "portCallId": 3403830,
+        "customsReference": "0/758919",
+        "imo": 9214379,
+        "berth": "LJ8",
+        "ata": "2026-11-28T19:00:00Z",
+        "ataSource": "Port",
+        "atd": "2026-11-29T06:35:00Z",
+        "receivedAt": "2026-11-29T02:30:00.000Z"
+      },
+      "publicSource": "https://meri.digitraffic.fi/api/port-call/v1/port-calls?vesselName=FINLANDIA&from=2026-11-28T00:00:00Z"
+    },
+    {
+      "checkId": "order:takar-auto-release-history",
+      "title": "Historical Sepolia auto-release",
+      "why": "Record the settlement outcome independently of this retrospective review.",
+      "verdict": "clear",
+      "summary": "TakarSettle6 auto-released 1 test USDC to the supplier for deal 2 on November 29 at 02:58:48 UTC. This Countersign review was performed after settlement.",
+      "critical": false,
+      "corroboration": "not_needed",
+      "evidence": [],
+      "facts": {
+        "contract": "0x789844606ca3c8693E2cEbf2e1B065314F1E8013",
+        "dealId": 2,
+        "open": "https://sepolia.etherscan.io/tx/0xc8591378cd8564c300ee186f9a6a70f2dd087ef476b5ab32caea141799ffc368",
+        "arrival": "https://sepolia.etherscan.io/tx/0xd7c98205b20a045955a412f79f86c3dbce0215325a9d07c3e41b1db38358e214",
+        "autoRelease": "https://sepolia.etherscan.io/tx/0xf3e1cf4f19144e403b616348ac1ad961e19cbbc79efdee8823295ec4f22c6f22",
+        "paidAt": "2026-11-29T02:58:48Z",
+        "testUsdc": 1
+      },
+      "publicSource": "https://sepolia.etherscan.io/tx/0xf3e1cf4f19144e403b616348ac1ad961e19cbbc79efdee8823295ec4f22c6f22"
+    }
+  ],
+  "evidence": [],
+  "coverage": {
+    "total": 4,
+    "answered": 3,
+    "unknown": 1,
+    "skipped": 0
+  },
+  "cost": {
+    "total_usd": 0,
+    "paid_calls": 0,
+    "budget_usd": 0,
+    "per_finding_usd": 0
+  },
+  "network": {
+    "node": "https://devnode.telegraphprotocol.com",
+    "chain": "eip155:11155111",
+    "asset": "0xcc194e1a843B658526D0D5C431f670028582Ae17"
+  },
+  "agent": "0x77301A935d97F9c08d1F50829060B0Eb31346d5E",
+  "digest": "0x99f37382d244afd781fa6dc636e99a858cd797850f098c0405ca7e28c658f60a",
+  "signature": "0x03789cc51c856bd5158c3032de8e35027d23c180a3ea6bde50a78eace08b086a5d891ac64b2e2ebf4b0b75d83d2455a103e10bcfe8e1bf74026518d9b7c5cf631b"
+}
