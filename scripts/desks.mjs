@@ -12,7 +12,7 @@ import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync } fr
 import { ethers } from "ethers";
 import { ask, ranked, NODE } from "../lib/telegraph.mjs";
 import { secondOpinion } from "../lib/second.mjs";
-import { attestationIncident, idealFor, exposure, againstChain, stablecoinRisk, treasury, routeCompare, reconcileLeg, reservesAgree, slippageCurve } from "../lib/desks.mjs";
+import { attestationIncident, idealFor, exposure, againstChain, stablecoinRisk, treasury, routeCompare, reconcileLeg, reservesAgree, slippageCurve, deskAlerts } from "../lib/desks.mjs";
 
 const BEACON = process.env.BEACON ?? "https://ethereum-beacon-api.publicnode.com";
 const MAINNET = new ethers.JsonRpcProvider(process.env.MAINNET_RPC ?? "https://ethereum-rpc.publicnode.com", 1, { staticNetwork: true });
@@ -50,7 +50,26 @@ function save(desk, doc) {
   writeFileSync(f, JSON.stringify(doc, null, 2) + "\n");
   writeFileSync(`receipts/desks/${desk}-latest.json`, JSON.stringify(doc, null, 2) + "\n");
   appendFileSync("receipts/desks/log.jsonl", JSON.stringify({ at: run, desk, file: f, summary: doc.summary }) + "\n");
+  alertsFeed();
   console.log(JSON.stringify(doc.summary, null, 2), "\n->", f);
+}
+
+/** receipts/desks/alerts.xml: an Atom feed of what changed, for any feed reader or chat bot that follows one. */
+function alertsFeed() {
+  const SITE = "https://takar-telegraph.vercel.app";
+  const log = readFileSync("receipts/desks/log.jsonl", "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  const x = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const items = deskAlerts(log).slice(0, 50);
+  writeFileSync("receipts/desks/alerts.xml", `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Takar chain desks: alerts</title>
+  <subtitle>Stablecoin actions that moved, paid answers that contradicted the chain, cross-chain settlements gone inconsistent</subtitle>
+  <link href="${SITE}/desks.html"/><link rel="self" href="${SITE}/receipts/desks/alerts.xml"/>
+  <id>${SITE}/receipts/desks/alerts.xml</id>
+  <updated>${items[0]?.at ?? run}</updated>
+${items.map((a) => `  <entry><title>${x(a.title)}</title><id>${SITE}/${x(a.file)}#${encodeURIComponent(a.title)}</id><updated>${a.at}</updated><link href="${SITE}/${x(a.file)}"/><summary>${x(a.detail)}</summary></entry>`).join("\n")}
+</feed>
+`);
 }
 
 /** ETH in USDC from Uniswap v3 on mainnet, read by Takar (1 ETH in, both fee tiers). */
@@ -288,6 +307,6 @@ async function audit() {
   console.log(JSON.stringify(doc.summary, null, 2), "\n", JSON.stringify(byMiner, null, 2));
 }
 
-const desks = { validators, stablecoins, settlements, audit };
+const desks = { validators, stablecoins, settlements, audit, alerts: alertsFeed };
 if (!desks[cmd]) { console.log("usage: desks.mjs validators|stablecoins|settlements"); process.exit(1); }
 await desks[cmd]();

@@ -1,0 +1,21 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Takar",
+  "description": "The verification layer for Telegraph: never act on one answer. For any intent Takar asks two miners run by different operators (by fee address), compares them field by field, never averages, and checks figures against what it reads from the chain itself. Its verdicts are written to an open EAS record that orders which miners are asked next, and its escrow (Trade Assurance) pays only when that record agrees. Testnet: Ethereum Sepolia, test USDC; Solana devnet.",
+  "image": "https://takar-telegraph.vercel.app/media/og.png",
+  "active": true,
+  "x402Support": true,
+  "supportedTrust": ["reputation"],
+  "services": [
+    { "name": "web", "endpoint": "https://takar-telegraph.vercel.app/", "version": "1" },
+    { "name": "MCP", "endpoint": "npx -y takar-mcp", "version": "2024-11-05" },
+    { "name": "second-opinion", "endpoint": "https://takar-telegraph.vercel.app/api/second-opinion", "version": "1" },
+    { "name": "reputation", "endpoint": "https://takar-telegraph.vercel.app/api/reputation", "version": "1" },
+    { "name": "validators", "endpoint": "https://takar-telegraph.vercel.app/api/validators", "version": "1" },
+    { "name": "desk-alerts", "endpoint": "https://takar-telegraph.vercel.app/receipts/desks/alerts.xml", "version": "1" },
+    { "name": "reputation-record", "endpoint": "https://sepolia.easscan.org/schema/view/0x351bc4ecf778660c8de0d42eb111e758469e1fe5ffc1b993899e399c9c056741", "version": "1" },
+    { "name": "source", "endpoint": "https://github.com/PugarHuda/takar", "version": "1" }
+  ],
+  "operator": "0x39D2bae5EAedA9283535dDC98F1991c81eD5Cd7E",
+  "registrations": []
+}
