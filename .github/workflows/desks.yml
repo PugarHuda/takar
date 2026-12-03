@@ -1,5 +1,5 @@
 name: chain-desks
-# Takar chain desks, continuously: the validator desk every hour (one finalized epoch, two paid checks
+# Takar chain desks on a schedule (GitHub runs schedules best-effort): the validator desk hourly (one finalized epoch, two paid checks
 # against the beacon chain), the stablecoin and settlement desks every six hours. Paid asks come from a
 # dedicated burner wallet with its own Telegraph escrow (secret TAKAR_DESK_KEY, testnet only).
 on:

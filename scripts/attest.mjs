@@ -10,7 +10,7 @@
 // record follows its wallet. Gas only, testnet.
 import { readFileSync, appendFileSync, existsSync, readdirSync } from "node:fs";
 import { ethers } from "ethers";
-import { EAS, SCHEMA_REGISTRY, SCHEMA, fromScorecard, fromFleet, fromScreens, dedupe, readAttestations } from "../lib/reputation.mjs";
+import { EAS, SCHEMA_REGISTRY, SCHEMA, fromScorecard, fromFleet, fromScreens, fromDesks, dedupe, readAttestations } from "../lib/reputation.mjs";
 
 const send = process.argv.includes("--send");
 const provider = new ethers.JsonRpcProvider(process.env.RPC ?? "https://ethereum-sepolia-rpc.publicnode.com", 11155111, { staticNetwork: true });
@@ -52,7 +52,9 @@ if (existsSync("receipts/settlements3.jsonl")) {
 const ledger = readFileSync("receipts/ledger.jsonl", "utf8").trim().split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 // Known-answer tests (scripts/trap-run.mjs) share the scorecard shape.
 const traps = readdirSync("receipts").filter((n) => /^trap-(hard-)?\d{4}-\d{2}-\d{2}\.json$/.test(n)).flatMap((n) => fromScorecard(JSON.parse(readFileSync(`receipts/${n}`, "utf8"))));
-const records = dedupe([...fromScorecard(card), ...traps, ...fromFleet(decisions), ...fromScreens(ledger, TRUTH)], already);
+// Chain desks: each paid answer held against what Takar read from the chain itself.
+const desks = existsSync("receipts/desks/with-without.json") ? fromDesks(JSON.parse(readFileSync("receipts/desks/with-without.json", "utf8"))) : [];
+const records = dedupe([...fromScorecard(card), ...traps, ...fromFleet(decisions), ...fromScreens(ledger, TRUTH), ...desks], already);
 console.log(`${records.length} new records (${already.size} signals already attested)`);
 
 // Miner id -> fee wallet, from the node's public registry.

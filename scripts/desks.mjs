@@ -29,9 +29,15 @@ const getJ = async (url, body) => { const r = await fetch(url, body ? { method: 
 
 let opMap;
 const operatorOf = async () => { if (!opMap) { const l = await fetch(`${NODE}/api/miners`).then((x) => x.json()); opMap = new Map(l.map((x) => [String(x.id), x.fee_address ?? x.wallet_address ?? null])); } return (id) => opMap.get(String(id)) ?? null; };
+// The open EAS record (desk verdicts included) orders who is asked first: a miner the chain caught wrong drops down.
+const repSeen = new Map();
+const reputationOf = (intent) => {
+  if (!repSeen.has(intent)) repSeen.set(intent, fetch(`https://takar-telegraph.vercel.app/api/reputation?intent=${intent}`).then((r) => r.json()).then((j) => j.ranking ?? []).catch(() => []));
+  return repSeen.get(intent);
+};
 /** Two miners on different operators, compared on `field` only. Kept small: what was asked, who answered, the signals. */
 async function two(intent, params, field, unit, maxAsks = 4) {
-  const so = await secondOpinion({ intent, params }, { ask: (a) => ask({ ...a, run, unit }), ranked, operatorOf: await operatorOf(), strictOperators: true, maxAsks: maxAsks + 1, maxUsd: (maxAsks + 1) * 0.01, unit, fields: [field], escalate: true })
+  const so = await secondOpinion({ intent, params }, { ask: (a) => ask({ ...a, run, unit }), ranked, reputation: await reputationOf(intent), operatorOf: await operatorOf(), strictOperators: true, maxAsks: maxAsks + 1, maxUsd: (maxAsks + 1) * 0.01, unit, fields: [field], escalate: true })
     .catch((e) => ({ verdict: "error", why: e.message, answers: [] }));
   return { intent, params, verdict: so.verdict, why: so.why ?? null, costUsd: so.costUsd ?? 0, escalation: so.escalation ?? null,
     answers: so.answers.map((a) => ({ miner: a.miner?.id ?? null, name: a.miner?.name ?? null, usable: a.usable, why: a.why ?? null, value: a.result?.[field] ?? null, signal: a.signal ?? null })) };
@@ -97,9 +103,21 @@ async function stablecoins() {
   const pool = "0x3416cF6C708Da44DB2624D63ea0AAef7113527C6"; // Uniswap v3 USDC/USDT 0.01%, the deepest on-chain exit between the two
   const bal = async (tok, who) => Number(ethers.formatUnits(await new ethers.Contract(T[tok], ERC20, MAINNET).balanceOf(who), 6));
   const exit = { USDC: await bal("USDT", pool), USDT: await bal("USDC", pool), PYUSD: null };
+  // Price read on chain: Chainlink's USD feeds on Ethereum mainnet (answer, its age), not a miner.
+  const FEEDS = { USDC: "0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6", USDT: "0x3E7d1eAB13ad0104d2750B8863b489D65364e32D", PYUSD: "0x8f1dF6D7F2db73eECE86a18b4381F4707b918FB1" };
+  const feed = async (sym) => {
+    const c = new ethers.Contract(FEEDS[sym], ["function latestRoundData() view returns (uint80,int256,uint256,uint256,uint80)", "function decimals() view returns (uint8)"], MAINNET);
+    const [[, ans, , upd], dec] = await Promise.all([c.latestRoundData(), c.decimals()]);
+    return { feed: FEEDS[sym], price: Number(ans) / 10 ** Number(dec), updatedAt: new Date(Number(upd) * 1000).toISOString() };
+  };
+  // All-chain supply: DefiLlama sums each chain's own token contract; Takar reads Ethereum's itself.
+  const llama = await getJ("https://stablecoins.llama.fi/stablecoins").then((d) => d.peggedAssets).catch(() => []);
+  const allChains = (sym) => { const x = llama.find((p) => p.symbol === sym); return x ? { supply: x.circulating?.peggedUSD ?? null, chains: Object.keys(x.chainCirculating ?? {}).length, source: `https://stablecoins.llama.fi/stablecoin/${x.id}` } : null; };
   const coins = [];
   for (const sym of ["USDC", "USDT", "PYUSD"]) {
     const supplyChain = Number(ethers.formatUnits(await new ethers.Contract(T[sym], ERC20, MAINNET).totalSupply(), 6));
+    const oracle = await feed(sym).catch(() => null);
+    const all = allChains(sym);
     const [supply, supplyAll, reserve, price] = [
       await two("TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL", { token: `${sym} on Ethereum (${T[sym]})` }, "total_supply", "desk-stablecoins"),
       await two("TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL", { token: `${sym} total supply across all chains` }, "total_supply", "desk-stablecoins"),
@@ -114,16 +132,16 @@ async function stablecoins() {
     const { agreed: agreedReserve, whole: reserves } = reservesAgree(usableValues(reserve), supplyChain);
     const sources = reserve.answers.filter((a) => a.usable).map((a) => a.miner);
     const reserveWhy = reserves.length < 2 ? `only ${reserves.length} usable reserve figure${reserves.length === 1 ? "" : "s"} (miner ${sources.join(", ") || "none"})` : `the two reserve figures differ by ${((Math.abs(reserves[0] - reserves[1]) / Math.max(...reserves)) * 100).toFixed(2)}%`;
-    const risk = stablecoinRisk({ symbol: sym, supplyChain, supplyAnswers: supplies, reserve: agreedReserve, reserveWhy, pegs: usableValues(price), exitUsd: exit[sym] });
-    coins.push({ symbol: sym, contract: T[sym], supplyChain, allChain, allChainIsEthereum, reserves, agreedReserve, reserveOverEthereumSupply: agreedReserve != null ? agreedReserve / supplyChain : null, risk, asks: { supply, supplyAll, reserve, price } });
+    const risk = stablecoinRisk({ symbol: sym, supplyChain, supplyAll: all?.supply ?? null, supplyAnswers: supplies, reserve: agreedReserve, reserves, reserveWhy, oracle: oracle?.price ?? null, pegs: usableValues(price), exitUsd: exit[sym] });
+    coins.push({ symbol: sym, contract: T[sym], supplyChain, allChains: all, oracle, allChain, allChainIsEthereum, reserves, agreedReserve, reserveOverEthereumSupply: agreedReserve != null ? agreedReserve / supplyChain : null, reserveOverAllChains: agreedReserve != null && all?.supply ? agreedReserve / all.supply : null, risk, asks: { supply, supplyAll, reserve, price } });
   }
   const positions = JSON.parse(arg("positions", '[{"symbol":"USDC","usd":12000000},{"symbol":"USDT","usd":9000000},{"symbol":"PYUSD","usd":4000000}]'));
   const book = treasury(positions, coins.map((c) => c.risk));
   save("stablecoins", {
     title: "Stablecoin treasury: reserves, peg, exit liquidity and actions", run,
-    method: "For each coin Takar reads its Ethereum supply from the token contract and the exit depth of the USDC/USDT 0.01% Uniswap pool, then buys supply, attested reserve and price from two Telegraph miners on different operators. A paid figure that contradicts the chain is reported, not used. Reserves back every chain but Takar reads one, so a reserve below the Ethereum supply alone proves a shortfall (REDUCE); above it proves nothing more, and the page says so. Reserve figures are put in whole units before they are compared (miners answer in whole and in micro-units). REDUCE: reserve below supply or price outside $1 ± 0.5%. WATCH: a check could not be confirmed by two independent sources. HOLD: all confirmed.",
+    method: "For each coin Takar reads its Ethereum supply from the token contract, its price from the Chainlink USD feed on Ethereum, and the exit depth of the USDC/USDT 0.01% Uniswap pool; the supply on all chains comes from DefiLlama, which sums each chain's own token contract. It then buys supply, attested reserve and price from two Telegraph miners on different operators. A paid figure that contradicts the chain is reported, not used. Reserves back every chain, so cover is the agreed reserve over the all-chain supply. Reserve figures are put in whole units before they are compared (miners answer in whole and in micro-units). REDUCE: reserve below the all-chain supply, or the Chainlink or a paid price outside $1 ± 0.5%. WATCH: a check could not be confirmed by two independent sources. HOLD: all confirmed.",
     scenario: "Illustrative treasury (the positions are a scenario; every market figure is live).", positions,
-    summary: { actions: Object.fromEntries(coins.map((c) => [c.symbol, c.risk.action])), reserveOverEthereumSupply: Object.fromEntries(coins.map((c) => [c.symbol, c.reserveOverEthereumSupply == null ? null : +c.reserveOverEthereumSupply.toFixed(4)])), allChainAnsweredWithEthereumFigure: Object.fromEntries(coins.map((c) => [c.symbol, c.allChainIsEthereum])), atRiskUsd: book.atRisk, atRiskShare: book.atRiskShare, reasons: Object.fromEntries(coins.map((c) => [c.symbol, c.risk.reasons])), costUsd: +coins.reduce((s, c) => s + c.asks.supply.costUsd + c.asks.supplyAll.costUsd + c.asks.reserve.costUsd + c.asks.price.costUsd, 0).toFixed(2) },
+    summary: { actions: Object.fromEntries(coins.map((c) => [c.symbol, c.risk.action])), reserveOverEthereumSupply: Object.fromEntries(coins.map((c) => [c.symbol, c.reserveOverEthereumSupply == null ? null : +c.reserveOverEthereumSupply.toFixed(4)])), reserveOverAllChains: Object.fromEntries(coins.map((c) => [c.symbol, c.reserveOverAllChains == null ? null : +c.reserveOverAllChains.toFixed(4)])), chainlink: Object.fromEntries(coins.map((c) => [c.symbol, c.oracle?.price ?? null])), allChainAnsweredWithEthereumFigure: Object.fromEntries(coins.map((c) => [c.symbol, c.allChainIsEthereum])), atRiskUsd: book.atRisk, atRiskShare: book.atRiskShare, reasons: Object.fromEntries(coins.map((c) => [c.symbol, c.risk.reasons])), costUsd: +coins.reduce((s, c) => s + c.asks.supply.costUsd + c.asks.supplyAll.costUsd + c.asks.reserve.costUsd + c.asks.price.costUsd, 0).toFixed(2) },
     book, coins, exitPool: pool,
   });
 }
@@ -213,7 +231,10 @@ async function settlements() {
 async function audit() {
   const log = readFileSync("receipts/desks/log.jsonl", "utf8").trim().split("\n").map((l) => JSON.parse(l));
   const rows = [];
-  const add = (desk, what, a, ok, why) => rows.push({ desk, what, miner: a.miner, signal: a.signal, ok, why });
+  const INTENT = { validator: "VALIDATOR_PERFORMANCE_VERIFY_GENERAL", supply: "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL", route: "OPTIMAL_EXECUTION_ROUTE_GENERAL", depth: "LIQUIDITY_DEPTH_VERIFY_GENERAL" };
+  const TRUTH = { validator: "Ethereum beacon chain (effective balance)", supply: "the token contract's totalSupply on Ethereum", route: "Takar's Uniswap v3 QuoterV2 quote", depth: "the Uniswap v3 pool's token balances" };
+  const kind = (what) => (/^validator/.test(what) ? "validator" : / supply$/.test(what) ? "supply" : /route/.test(what) ? "route" : "depth");
+  const add = (desk, what, a, ok, why) => rows.push({ desk, what, intent: INTENT[kind(what)], truth: TRUTH[kind(what)], miner: a.miner, signal: a.signal, ok, why });
   for (const { desk, file } of log) {
     if (!existsSync(file)) continue;
     const d = JSON.parse(readFileSync(file, "utf8"));
@@ -249,7 +270,7 @@ async function audit() {
     title: "With and without Takar: every paid answer the chain desks bought, checked against the chain",
     run, rule: "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, and asks refused because our own escrow ran dry, are left out.",
     summary: { paidAnswersJudged: judged.length, wrongIfTakenAlone: wrong.length, wrongShare: +(wrong.length / judged.length).toFixed(3), wrongUsedByTakar: 0, why: "Takar acts only on two independent answers that agree, and every figure it shows is checked against its own chain read; a disagreement is reported, never averaged" },
-    byMiner, rows,
+    byMiner, rows: judged, skipped: rows.length - judged.length,
   };
   writeFileSync("receipts/desks/with-without.json", JSON.stringify(doc, null, 2) + "\n");
   console.log(JSON.stringify(doc.summary, null, 2), "\n", JSON.stringify(byMiner, null, 2));

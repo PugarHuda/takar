@@ -1,6 +1,6 @@
 {
   "title": "With and without Takar: every paid answer the chain desks bought, checked against the chain",
-  "run": "2026-12-03T16:27:28.753Z",
+  "run": "2026-12-03T16:57:38.725Z",
   "rule": "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, and asks refused because our own escrow ran dry, are left out.",
   "summary": {
     "paidAnswersJudged": 85,
@@ -54,6 +54,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "5227",
       "signal": "0x2471337258f64956b3d769042687227ea58e66f4c251b8508d3d3acfef3b431a",
       "ok": true,
@@ -62,6 +64,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "3797",
       "signal": "0x0cc11983ea42c233f538ad8293db3d7c266990733f56622e7152ceac5eabbc9f",
       "ok": false,
@@ -70,22 +74,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
-      "miner": "5148",
-      "signal": "0xc4146a6199784971ca1feb6be665b57de48f53b4cc5ac941f135a2faab147b4d",
-      "ok": false,
-      "why": "same operator as another answer"
-    },
-    {
-      "desk": "settlements",
-      "what": "ETH/USDC route",
-      "miner": "5145",
-      "signal": "0x592547fe82b8c13d6083a63a853243887ed9184d34c5fa87f7063c1d9005e959",
-      "ok": false,
-      "why": "same operator as another answer"
-    },
-    {
-      "desk": "settlements",
-      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "3791",
       "signal": "0x3663e4dfa99817d8bce0724b65d3a60dc1087a0a929fefe9762784c7f6cc545e",
       "ok": false,
@@ -94,6 +84,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6204",
       "signal": "0x7489f5acaa0705a49067551af6dd56d48967abaf5348ed0b1cd6d136fd0bef8a",
       "ok": false,
@@ -102,6 +94,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6255",
       "signal": "0xa10055c0f761d274df387f5a4c4d81bfd115742c8b3a90757412d30e77ecd303",
       "ok": true,
@@ -110,6 +104,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6194",
       "signal": "0x0752be7344c839c9567d206661edb29cfe84f95f2d66e1d89371b43135dd7d9b",
       "ok": true,
@@ -118,6 +114,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0xbc74ad7edeec554dba88c6e33ecc1187e54825bfd4bdfb33de5105a588b4cfc5",
       "ok": true,
@@ -126,6 +124,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0x4361a0c188be3390791300a27bffdbef218605cb125e25c00556aaf0c34b1f9e",
       "ok": false,
@@ -134,6 +134,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0x2d0388d68902b0a6e232c20df3254b730591f351e76a6a293b66a85e28d4c5b1",
       "ok": true,
@@ -142,6 +144,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0x3559785efb2b5d732f4207cf1a7a84f83d454dcaed145727881e26be3d9925fc",
       "ok": true,
@@ -150,6 +154,8 @@
     {
       "desk": "validators",
       "what": "validator 50",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0x9aa9b050b9ddf6055521a4b67600de5a38d6687953189eb78f49a54280262b6a",
       "ok": true,
@@ -158,6 +164,8 @@
     {
       "desk": "validators",
       "what": "validator 50",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0xed72c465931aa88cf5117b59c709a1b0156a6dfdea690befc1fcd526bd43f3fe",
       "ok": true,
@@ -166,6 +174,8 @@
     {
       "desk": "validators",
       "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0x7b1649ffd28ae3720e5e0013b038eb982855ed32bb6cc808bef352b12b7d2142",
       "ok": true,
@@ -174,6 +184,8 @@
     {
       "desk": "validators",
       "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0xb86566ee4931318fa71679d382f2e8fd8dea2588907dc72ffd54d58271e37bdd",
       "ok": true,
@@ -182,6 +194,8 @@
     {
       "desk": "stablecoins",
       "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6194",
       "signal": "0xd8f1a7d64111f902e8f23331b5c0a1baa7c3ba1db670ce9721201b1ec1286a2c",
       "ok": true,
@@ -190,6 +204,8 @@
     {
       "desk": "stablecoins",
       "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6229",
       "signal": "0x1ede37812cae154aaab42037b5d1241d71e4fb17e2e6343f68dcdd216c6741a3",
       "ok": true,
@@ -198,6 +214,8 @@
     {
       "desk": "stablecoins",
       "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6194",
       "signal": "0x5297aed258d1b9b53c045cf46ceb19cf74e8788c987797cc436fd7d5981dac3c",
       "ok": true,
@@ -206,6 +224,8 @@
     {
       "desk": "stablecoins",
       "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6229",
       "signal": "0x215dc8f7382f9b83c373f92b006ff1118908e70e6ad45eb365b0a8a167b95257",
       "ok": true,
@@ -214,6 +234,8 @@
     {
       "desk": "stablecoins",
       "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6194",
       "signal": "0xa581e525edc8b2997d2fe43ae99018a510e64486977fdf31fddbbf7ce13d3f59",
       "ok": false,
@@ -222,6 +244,8 @@
     {
       "desk": "stablecoins",
       "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6229",
       "signal": "0x71ab69c75d0fc8c74c32e94d39ae45bead7d6bddf316c261ab711a62ec9dfc27",
       "ok": true,
@@ -230,6 +254,8 @@
     {
       "desk": "stablecoins",
       "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6121",
       "signal": "0xead9af7575c9959c72c8eba58dcd2168d6b93e73fbec44b3cf9ea08be66f28d6",
       "ok": true,
@@ -238,6 +264,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "5227",
       "signal": "0x0ca82534a91b1016f36a4bc7638b2e89da7532a2203db09856bd7f4acd3a0285",
       "ok": true,
@@ -246,6 +274,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "3797",
       "signal": "0x4c21646aae2c0f13384fabfcf6aaa2e7185faad8ff1a28e12cb028188247096c",
       "ok": false,
@@ -254,22 +284,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
-      "miner": "5148",
-      "signal": "0x7c27f2cbfb016a4661bce859304a44e79fb45be6651843de210c75bed0e52c24",
-      "ok": false,
-      "why": "same operator as another answer"
-    },
-    {
-      "desk": "settlements",
-      "what": "ETH/USDC route",
-      "miner": "5145",
-      "signal": "0xe2e910ce0b491edc756ecafbfc1c32ada151a84f62ad3643db4dd9a9a65bea65",
-      "ok": false,
-      "why": "same operator as another answer"
-    },
-    {
-      "desk": "settlements",
-      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "3791",
       "signal": "0xd25104b30739d582b9de2ff87907d8e43ef58b2163e9abc52ee0fd99fb88b740",
       "ok": false,
@@ -278,6 +294,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6204",
       "signal": "0xdb7297df350f6d174898c7a3ab148843c220d31b46f89b3555f6f6ffdb99c533",
       "ok": false,
@@ -286,6 +304,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6255",
       "signal": "0x7e40ed62100261595284a9fde608ecaf4fcceacdd6f1aa1188faf5e3bdc9c310",
       "ok": true,
@@ -294,6 +314,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6194",
       "signal": "0x6c5d51f5c7b992a5f559dc78083a9517f84568bee88dd1f561bcd0b778960b4c",
       "ok": true,
@@ -302,6 +324,8 @@
     {
       "desk": "stablecoins",
       "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6194",
       "signal": "0xb5646f08d0c00f731374a4916b75172ac86ad0826ba7ac3d75fd3363e7b6dd64",
       "ok": true,
@@ -310,6 +334,8 @@
     {
       "desk": "stablecoins",
       "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6229",
       "signal": "0x2e3ccb38ad8766540e7ba134cf4c8a774bbe2c155ccf7a2d24e56e570a7c78df",
       "ok": true,
@@ -318,6 +344,8 @@
     {
       "desk": "stablecoins",
       "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6194",
       "signal": "0xd24598969e285b662dca3536aeb6005d667f96df38fe0637cc19c0477b737e6e",
       "ok": true,
@@ -326,6 +354,8 @@
     {
       "desk": "stablecoins",
       "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6229",
       "signal": "0x0f10a55e9d5db4f03e19487c1c7baf4705d9a3e62db300363f48c7bff64ed250",
       "ok": true,
@@ -334,6 +364,8 @@
     {
       "desk": "stablecoins",
       "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6194",
       "signal": "0x07efa851caeef86766cdc3b32d9180edf3bb96b6999a05d454383fb3937a9497",
       "ok": false,
@@ -342,6 +374,8 @@
     {
       "desk": "stablecoins",
       "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6229",
       "signal": "0x28c086e600da7557f6081ecc43e2fd947bfc4094af52ca89e61ddf0ebee0a208",
       "ok": true,
@@ -350,6 +384,8 @@
     {
       "desk": "stablecoins",
       "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6121",
       "signal": "0xd8fa346313826a42ec9c527f16cd19ca236e6e9875a3b9712d0a7b495e92f544",
       "ok": true,
@@ -358,6 +394,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "5227",
       "signal": "0x7d9b204af29b4dd2ba73b4d896aea010db242be1fbad059eeec9712769907751",
       "ok": true,
@@ -366,6 +404,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "3797",
       "signal": "0x8d6cadabb12ad8027e308984a8d256bf76655f6b10dbf73b3a155c3f59963d10",
       "ok": false,
@@ -374,22 +414,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
-      "miner": "5148",
-      "signal": "0x53557b47c1c733271f99908fabca581c7a61c3cfa8e40b16b34ba22d89c6830c",
-      "ok": false,
-      "why": "same operator as another answer"
-    },
-    {
-      "desk": "settlements",
-      "what": "ETH/USDC route",
-      "miner": "5145",
-      "signal": "0xe332e91cb36f7b9ee84d7aa5999a7d03f2a7a18adef8e127cf2732b661a4177d",
-      "ok": false,
-      "why": "same operator as another answer"
-    },
-    {
-      "desk": "settlements",
-      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "3791",
       "signal": "0x3a784116786f2dfc524bfc7093d5b24ee9ff5fb8390d79b0aefc0fb0aeecc27c",
       "ok": false,
@@ -398,6 +424,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6204",
       "signal": "0x0c62e18070dfab6b47966ff0917c571bb0ddbdc3d62707bd422ba7897376a568",
       "ok": false,
@@ -406,6 +434,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6255",
       "signal": "0x096c3be5dafa22a7ea20cf8445bd0f38416ebc9db71072a35478070364993889",
       "ok": true,
@@ -414,6 +444,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6194",
       "signal": "0x2bd3a039363cff80652da5836ac7b07ea1397090defab1d15a482d4b00e8e269",
       "ok": true,
@@ -422,6 +454,8 @@
     {
       "desk": "stablecoins",
       "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6194",
       "signal": "0x619517143d4d58acec4cdc7b802c365030e38f22cb3b18216c7c7d7405d4a870",
       "ok": true,
@@ -430,6 +464,8 @@
     {
       "desk": "stablecoins",
       "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6229",
       "signal": "0x1da8bf7402ff397861c6ed147c7e10e5d1567d045c358247c17b75c2b28b9ca5",
       "ok": true,
@@ -438,6 +474,8 @@
     {
       "desk": "stablecoins",
       "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6194",
       "signal": "0xd0806f287f250729e48a38fdcdc827a6d70f35e07f8bc42feddb8a0aaa368573",
       "ok": true,
@@ -446,6 +484,8 @@
     {
       "desk": "stablecoins",
       "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6229",
       "signal": "0x7c84cac40db95e6b007c885947c16f84839ac17592986e0a2a056f0a08798a15",
       "ok": true,
@@ -454,6 +494,8 @@
     {
       "desk": "stablecoins",
       "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6194",
       "signal": "0x0a2afdb2435775da64e0a07adf8957cf1e9702c24dc4444fe3b015c7249ee6d3",
       "ok": false,
@@ -462,6 +504,8 @@
     {
       "desk": "stablecoins",
       "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6229",
       "signal": "0x973b8ce40bc2433698ec9f0d23065b2789da2c59ce436e3deb06cfc64f017b2a",
       "ok": true,
@@ -470,6 +514,8 @@
     {
       "desk": "stablecoins",
       "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6121",
       "signal": "0x5d4cb85564b26e77c457809f2951e0edc6cff1885b49cc027d200d43ed77c5f0",
       "ok": true,
@@ -478,6 +524,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "5227",
       "signal": "0x0d1b0581af65061eaa9ddf45cf73f577d490fae2987582dfcdbaa495da1e0eb3",
       "ok": true,
@@ -486,6 +534,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "3797",
       "signal": null,
       "ok": false,
@@ -494,22 +544,8 @@
     {
       "desk": "settlements",
       "what": "ETH/USDC route",
-      "miner": "5148",
-      "signal": "0xad0522782ea44a53267576044a3919f0ab22d864da930769d7ef100b7bf5718d",
-      "ok": false,
-      "why": "same operator as another answer"
-    },
-    {
-      "desk": "settlements",
-      "what": "ETH/USDC route",
-      "miner": "5145",
-      "signal": "0xf54d0f3fd4465765c6f0db080e4d1befab5c158bdcdfed7b1ac51742ea455758",
-      "ok": false,
-      "why": "same operator as another answer"
-    },
-    {
-      "desk": "settlements",
-      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "3791",
       "signal": "0x9f3c42423d2f6be408cdf9622e49967e3f96ecc5b2e5c835832066f9c141e099",
       "ok": false,
@@ -518,6 +554,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6204",
       "signal": "0xc067aef8402fc0ecf8c24ee598a581bd797438ce5b42e150b9b1aa8149662517",
       "ok": false,
@@ -526,6 +564,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6255",
       "signal": "0xd398ef2d94ea13db94813559912ff7672285182ab2f3709740ab4ab48b88958a",
       "ok": true,
@@ -534,6 +574,8 @@
     {
       "desk": "settlements",
       "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6194",
       "signal": "0xafac1e2bc55e0172f545f3158718d4a9bead65504bd463b0ea3d3dbe89c75df7",
       "ok": true,
@@ -542,6 +584,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0x6c5ae0a304e00a07a1da1002740b16596675643a3926555ca7ea8e638fd48c5f",
       "ok": true,
@@ -550,6 +594,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0xfbd2a972bd8b66eefe21a101e50d1d1a7a514926820ef6c479db136f717e5417",
       "ok": false,
@@ -558,6 +604,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0x22b057062f1fd672e8b44c80db6d492c3412614737d3a049dca8fe3bbf27c7c2",
       "ok": true,
@@ -566,6 +614,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0x4ba384000d1b618048ef3e61b69eb8174078b69154c4e4dd06051afcc0f04508",
       "ok": true,
@@ -574,6 +624,8 @@
     {
       "desk": "validators",
       "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0x0ba264b84b250d30e584e539a77bd64d3c6e15898a3e3965a683b4cc4f44c126",
       "ok": true,
@@ -582,6 +634,8 @@
     {
       "desk": "validators",
       "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0x53a8c7fde61bfd26a032349561af247756dac8f3d9b163a8e9bec53b082e2d22",
       "ok": true,
@@ -590,6 +644,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0xaaa21ea8df65293817b4403f2f0dfcc524da99a70f054ed4f793102c95046cd2",
       "ok": true,
@@ -598,6 +654,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0x26d6bfcf68899a5b7a430f5a21db5239e83bda75af072728c30b35deb8372219",
       "ok": false,
@@ -606,6 +664,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0x0522c76973fb9fb40ac59760a94953cda14ed42e55787f00b408da9a6cc0e7a2",
       "ok": true,
@@ -614,6 +674,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0x63d00f76da1121faec939e94b2104121c706bf526ef90c23f08794b6dab6f32c",
       "ok": true,
@@ -622,6 +684,8 @@
     {
       "desk": "validators",
       "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0x8be329a8e270a8ced1e9cf3e00105cb39eb9db9e1428113c925c69215be3fc75",
       "ok": true,
@@ -630,6 +694,8 @@
     {
       "desk": "validators",
       "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0xd65ac5d946c1c63cf7f7411bd7f806f4763d72541a4bed3f40082bacfdb1efd2",
       "ok": true,
@@ -638,6 +704,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0x5488968a0810d3d876710639d586e0bf16ee24996d638c90e4d3b55ddacef84f",
       "ok": false,
@@ -646,6 +714,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6121",
       "signal": "0xb7163420e542113f03b37a154024add9099b2217e6ae13af052fcf62d2eae0a0",
       "ok": false,
@@ -654,6 +724,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0x8da93efb594f91edfb65523e0ca8e20873c9f2336f0822df38320125ab2d3732",
       "ok": true,
@@ -662,6 +734,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6121",
       "signal": "0xc1f5606aa53b5429cbfbf2f5c9c6f53727f221df0050b6f412b0fc6fbc53e773",
       "ok": false,
@@ -670,6 +744,8 @@
     {
       "desk": "validators",
       "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0x74e8f3a85eb0097dc47607a532e24a6ad28a7447b7804d244b057258355ca926",
       "ok": true,
@@ -678,6 +754,8 @@
     {
       "desk": "validators",
       "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6121",
       "signal": "0x9b0edc109fff1d337548160105def3b9c003c19bcf495965c7a9ea71e41ce94c",
       "ok": false,
@@ -686,6 +764,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0xbc0c5ee0f30cfb38c80851efe5db6da6b3f58f7390a8750f4b19304e5d4992a1",
       "ok": false,
@@ -694,6 +774,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6121",
       "signal": "0xcd449f8bceeaaa0eefd8787e1f281079118f42b118979cb0672aa7fbc684f6b4",
       "ok": false,
@@ -702,6 +784,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0xd5e034656155fdc53185668fd84736e2107074bae12ca2f2bae398ed5da777ee",
       "ok": true,
@@ -710,6 +794,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6121",
       "signal": "0xc16b1ccc23c439be6a7d29e642eddd043e92cede34c3c15972e841e5be4abe19",
       "ok": false,
@@ -718,6 +804,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6220",
       "signal": "0xcc5d20dd3d1daa391d4de34eb892081ab03a6f057fc04d2379f621d2043d2ac6",
       "ok": true,
@@ -725,279 +813,9 @@
     },
     {
       "desk": "validators",
-      "what": "validator 1",
-      "miner": "6204",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6121",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6220",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6314",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
       "what": "validator 206",
-      "miner": "6204",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 206",
-      "miner": "6121",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 206",
-      "miner": "6220",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 206",
-      "miner": "6314",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 206",
-      "miner": "6255",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 49",
-      "miner": "6204",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 49",
-      "miner": "6121",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 49",
-      "miner": "6220",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 49",
-      "miner": "6314",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 49",
-      "miner": "6255",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6204",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6121",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6220",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6314",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6255",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 206",
-      "miner": "6204",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 206",
-      "miner": "6121",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 206",
-      "miner": "6220",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 206",
-      "miner": "6314",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 206",
-      "miner": "6255",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 49",
-      "miner": "6204",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 49",
-      "miner": "6121",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 49",
-      "miner": "6220",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 49",
-      "miner": "6314",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 49",
-      "miner": "6255",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6204",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6121",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6220",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6314",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "miner": "6255",
-      "signal": null,
-      "ok": false,
-      "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0xbf5ad2ae3731337f22286fb1bb658785db6334438bab7a39a008e50dc210eab3",
       "ok": false,
@@ -1006,6 +824,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6121",
       "signal": "0x993b6c7e2fc888b53c6ac37542c272f4dc8bf64b23b9c62128020f0fab248d2d",
       "ok": false,
@@ -1014,6 +834,8 @@
     {
       "desk": "validators",
       "what": "validator 206",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6220",
       "signal": "0xfc7f6e2d4f835d59d778f14bd28218bcfe9625d77416cf81e400f715aa8cb2be",
       "ok": true,
@@ -1022,6 +844,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0x4ec02f7daf8c20269bda727a02f49aff0e6c19faba4e8f4f42f31783ecf7478c",
       "ok": true,
@@ -1030,6 +854,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6121",
       "signal": "0x320590b7cc696875f7a57ef7480b5342652c96791f2fc57e84c32ad567a51def",
       "ok": false,
@@ -1038,6 +864,8 @@
     {
       "desk": "validators",
       "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6220",
       "signal": "0x4feb471e73070061e3fcf015327d2b7625d41bba983ac3c7c6f7518eb3947296",
       "ok": true,
@@ -1046,6 +874,8 @@
     {
       "desk": "validators",
       "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6204",
       "signal": "0x17dee98d0a16863d8dd097497a43e34dc62296b8a551e319627d7a06ab619cbf",
       "ok": true,
@@ -1054,6 +884,8 @@
     {
       "desk": "validators",
       "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6121",
       "signal": "0x483232474b98b6ea0d548da3efa042e9c7f3aefea32e57e3dc16d19f829af5f9",
       "ok": false,
@@ -1062,10 +894,13 @@
     {
       "desk": "validators",
       "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6220",
       "signal": "0x9c62d89042411f44952b19b22fad35cfe073569ba9bd7c975a98a0e65c613239",
       "ok": true,
       "why": null
     }
-  ]
+  ],
+  "skipped": 42
 }
