@@ -17,11 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       AGENT_PRIVATE_KEY: ${{ secrets.TAKAR_DESK_KEY }}
+      TAKAR_ALERT_WEBHOOK: ${{ secrets.TAKAR_ALERT_WEBHOOK }} # optional: Discord or Slack incoming webhook for new alerts
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci --omit=dev || npm ci
+      - name: every miner Takar asks by id is still listed by the node
+        run: node scripts/check-miner-ids.mjs || echo "::warning::a miner id Takar asks by is no longer listed (see above)"
       - name: run
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then desks="${{ inputs.desk }}"

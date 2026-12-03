@@ -33,6 +33,8 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: String(err.message).slice(0, 200) });
     }
   }
+  // CDN cache as well: one paid dossier serves every visitor for 6 h, across instances.
+  res.setHeader("Cache-Control", "s-maxage=21600, stale-while-revalidate=86400");
   if (md) {
     res.setHeader("Content-Type", "text/markdown; charset=utf-8");
     res.setHeader("Content-Disposition", `attachment; filename="${k.replace(/[^a-z0-9]+/g, "-")}-dossier.md"`);
