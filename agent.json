@@ -5,17 +5,56 @@
   "image": "https://takar-telegraph.vercel.app/media/og.png",
   "active": true,
   "x402Support": true,
-  "supportedTrust": ["reputation"],
+  "supportedTrust": [
+    "reputation"
+  ],
   "services": [
-    { "name": "web", "endpoint": "https://takar-telegraph.vercel.app/", "version": "1" },
-    { "name": "MCP", "endpoint": "npx -y takar-mcp", "version": "2024-11-05" },
-    { "name": "second-opinion", "endpoint": "https://takar-telegraph.vercel.app/api/second-opinion", "version": "1" },
-    { "name": "reputation", "endpoint": "https://takar-telegraph.vercel.app/api/reputation", "version": "1" },
-    { "name": "validators", "endpoint": "https://takar-telegraph.vercel.app/api/validators", "version": "1" },
-    { "name": "desk-alerts", "endpoint": "https://takar-telegraph.vercel.app/receipts/desks/alerts.xml", "version": "1" },
-    { "name": "reputation-record", "endpoint": "https://sepolia.easscan.org/schema/view/0x351bc4ecf778660c8de0d42eb111e758469e1fe5ffc1b993899e399c9c056741", "version": "1" },
-    { "name": "source", "endpoint": "https://github.com/PugarHuda/takar", "version": "1" }
+    {
+      "name": "web",
+      "endpoint": "https://takar-telegraph.vercel.app/",
+      "version": "1"
+    },
+    {
+      "name": "MCP",
+      "endpoint": "npx -y takar-mcp",
+      "version": "2024-11-05"
+    },
+    {
+      "name": "second-opinion",
+      "endpoint": "https://takar-telegraph.vercel.app/api/second-opinion",
+      "version": "1"
+    },
+    {
+      "name": "reputation",
+      "endpoint": "https://takar-telegraph.vercel.app/api/reputation",
+      "version": "1"
+    },
+    {
+      "name": "validators",
+      "endpoint": "https://takar-telegraph.vercel.app/api/validators",
+      "version": "1"
+    },
+    {
+      "name": "desk-alerts",
+      "endpoint": "https://takar-telegraph.vercel.app/receipts/desks/alerts.xml",
+      "version": "1"
+    },
+    {
+      "name": "reputation-record",
+      "endpoint": "https://sepolia.easscan.org/schema/view/0x351bc4ecf778660c8de0d42eb111e758469e1fe5ffc1b993899e399c9c056741",
+      "version": "1"
+    },
+    {
+      "name": "source",
+      "endpoint": "https://github.com/PugarHuda/takar",
+      "version": "1"
+    }
   ],
   "operator": "0x39D2bae5EAedA9283535dDC98F1991c81eD5Cd7E",
-  "registrations": []
+  "registrations": [
+    {
+      "agentId": 11518,
+      "agentRegistry": "eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+    }
+  ]
 }

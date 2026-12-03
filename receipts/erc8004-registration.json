@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-03T17:41:15.051Z",
+  "registry": "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+  "chain": "eip155:11155111",
+  "agentId": 11518,
+  "agentURI": "https://takar-telegraph.vercel.app/agent.json",
+  "tx": "0x65eb081a5ae48f1a62f597bdbeab9dfd78d39296a823317a7d399d452f203a89",
+  "owner": "0x39D2bae5EAedA9283535dDC98F1991c81eD5Cd7E"
+}
