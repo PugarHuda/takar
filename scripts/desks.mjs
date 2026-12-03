@@ -1,0 +1,212 @@
+// Takar chain desks: three Season II use cases on the same rule as the rest of Takar. Every figure is
+// bought from two Telegraph miners on different operators AND read by Takar from the chain itself,
+// so a confidently wrong paid answer is caught instead of passed on.
+//
+//   node --env-file=.env scripts/desks.mjs validators     #47 missed attestations, causes, exposure (one finalized epoch per run)
+//   node --env-file=.env scripts/desks.mjs stablecoins    #51 reserve cover, peg, exit liquidity, a treasury's actions
+//   node --env-file=.env scripts/desks.mjs settlements    #54 route cost, pool depth, Sepolia <-> Solana settlements reconciled
+//
+// Writes receipts/desks/<desk>-<time>.json and <desk>-latest.json. Mainnet reads are free (public RPC);
+// each Telegraph ask is $0.01 test USDC on Sepolia.
+import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
+import { ethers } from "ethers";
+import { ask, ranked, NODE } from "../lib/telegraph.mjs";
+import { secondOpinion } from "../lib/second.mjs";
+import { attestationIncident, idealFor, exposure, againstChain, stablecoinRisk, treasury, routeCompare, reconcileLeg, reservesAgree } from "../lib/desks.mjs";
+
+const BEACON = process.env.BEACON ?? "https://ethereum-beacon-api.publicnode.com";
+const MAINNET = new ethers.JsonRpcProvider(process.env.MAINNET_RPC ?? "https://ethereum-rpc.publicnode.com", 1, { staticNetwork: true });
+const SEPOLIA = new ethers.JsonRpcProvider(process.env.RPC ?? "https://ethereum-sepolia-rpc.publicnode.com", 11155111, { staticNetwork: true });
+const SEPOLIA2 = new ethers.JsonRpcProvider("https://sepolia.drpc.org", 11155111, { staticNetwork: true }); // fallback for receipts the first node drops
+const SOLANA = "https://api.devnet.solana.com";
+const ERC20 = ["function totalSupply() view returns (uint256)", "function balanceOf(address) view returns (uint256)"];
+const T = { USDC: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", USDT: "0xdAC17F958D2ee523a2206206994597C13D831ec7", PYUSD: "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8", WETH: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2" };
+const QUOTER = "0x61fFE014bA17989E743c5F6cB21bF9697530B21e"; // Uniswap v3 QuoterV2
+const run = new Date().toISOString();
+const [cmd, ...rest] = process.argv.slice(2);
+const arg = (k, d) => { const i = rest.indexOf(`--${k}`); return i >= 0 ? rest[i + 1] : d; };
+const getJ = async (url, body) => { const r = await fetch(url, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {}); if (!r.ok) throw new Error(`${url.slice(0, 80)} -> ${r.status}`); return r.json(); };
+
+let opMap;
+const operatorOf = async () => { if (!opMap) { const l = await fetch(`${NODE}/api/miners`).then((x) => x.json()); opMap = new Map(l.map((x) => [String(x.id), x.fee_address ?? x.wallet_address ?? null])); } return (id) => opMap.get(String(id)) ?? null; };
+/** Two miners on different operators, compared on `field` only. Kept small: what was asked, who answered, the signals. */
+async function two(intent, params, field, unit, maxAsks = 4) {
+  const so = await secondOpinion({ intent, params }, { ask: (a) => ask({ ...a, run, unit }), ranked, operatorOf: await operatorOf(), strictOperators: true, maxAsks, maxUsd: maxAsks * 0.01, unit, fields: [field] })
+    .catch((e) => ({ verdict: "error", why: e.message, answers: [] }));
+  return { intent, params, verdict: so.verdict, why: so.why ?? null, costUsd: so.costUsd ?? 0,
+    answers: so.answers.map((a) => ({ miner: a.miner?.id ?? null, name: a.miner?.name ?? null, usable: a.usable, why: a.why ?? null, value: a.result?.[field] ?? null, signal: a.signal ?? null })) };
+}
+const usableValues = (t) => t.answers.filter((a) => a.usable && a.value != null).map((a) => Number(a.value));
+
+function save(desk, doc) {
+  mkdirSync("receipts/desks", { recursive: true });
+  const f = `receipts/desks/${desk}-${run.replace(/[:.]/g, "-")}.json`;
+  writeFileSync(f, JSON.stringify(doc, null, 2) + "\n");
+  writeFileSync(`receipts/desks/${desk}-latest.json`, JSON.stringify(doc, null, 2) + "\n");
+  appendFileSync("receipts/desks/log.jsonl", JSON.stringify({ at: run, desk, file: f, summary: doc.summary }) + "\n");
+  console.log(JSON.stringify(doc.summary, null, 2), "\n->", f);
+}
+
+/** ETH in USDC from Uniswap v3 on mainnet, read by Takar (1 ETH in, both fee tiers). */
+async function uniQuotes() {
+  const q = new ethers.Contract(QUOTER, ["function quoteExactInputSingle((address tokenIn,address tokenOut,uint256 amountIn,uint24 fee,uint160 sqrtPriceLimitX96)) returns (uint256 amountOut,uint160,uint32,uint256)"], MAINNET);
+  const out = [];
+  for (const fee of [500, 3000]) out.push({ by: `Uniswap v3 ${fee / 1e4}% pool (read by Takar)`, amountOut: Number((await q.quoteExactInputSingle.staticCall({ tokenIn: T.WETH, tokenOut: T.USDC, amountIn: 10n ** 18n, fee, sqrtPriceLimitX96: 0 }))[0]), source: "chain" });
+  return out;
+}
+
+// ---------- #47 ----------
+async function validators() {
+  const from = Number(arg("from", 1)), count = Number(arg("count", 2000));
+  const ids = Array.from({ length: count }, (_, i) => String(from + i));
+  const fin = Number((await getJ(`${BEACON}/eth/v1/beacon/headers/finalized`)).data.header.message.slot);
+  const epoch = Math.floor(fin / 32) - 1; // the newest epoch whose state the public node still serves
+  const vals = (await getJ(`${BEACON}/eth/v1/beacon/states/head/validators`, { ids })).data;
+  const active = vals.filter((v) => /^active/.test(v.status));
+  const rw = (await getJ(`${BEACON}/eth/v1/beacon/rewards/attestations/${epoch}`, active.map((v) => v.index))).data;
+  const byIdx = new Map(rw.total_rewards.map((r) => [String(r.validator_index), r]));
+  const rows = active.map((v) => ({ ...attestationIncident({ index: v.index, status: v.status, slashed: v.validator.slashed }, byIdx.get(v.index) ?? {}, idealFor(rw.ideal_rewards, v.validator.effective_balance) ?? {}),
+    effectiveBalance: v.validator.effective_balance, withdrawal: "0x" + v.validator.withdrawal_credentials.slice(26) }));
+  const incidents = rows.filter((r) => r.cause);
+  const quotes = await uniQuotes();
+  const ethUsd = quotes[0].amountOut / 1e6;
+  const lost = incidents.reduce((s, r) => s + r.shortfallGwei, 0);
+  // Operators in the sample: validators that pay out to the same withdrawal address.
+  const ops = new Map();
+  for (const r of rows) { const o = ops.get(r.withdrawal) ?? { withdrawal: r.withdrawal, validators: 0, incidents: 0, shortfallGwei: 0 }; o.validators++; if (r.cause) { o.incidents++; o.shortfallGwei += r.shortfallGwei; } ops.set(r.withdrawal, o); }
+  const worstOps = [...ops.values()].filter((o) => o.incidents).sort((a, b) => b.shortfallGwei - a.shortfallGwei).slice(0, 10).map((o) => ({ ...o, rate: o.incidents / o.validators, exposure: exposure(o.shortfallGwei, ethUsd) }));
+  // Paid answers about the worst incidents and one healthy control, each checked against the beacon chain.
+  const pick = [...incidents.sort((a, b) => b.shortfallGwei - a.shortfallGwei).slice(0, Number(arg("check", 3))), rows.find((r) => !r.cause)].filter(Boolean);
+  const checks = [];
+  for (const r of pick) {
+    const t = await two("VALIDATOR_PERFORMANCE_VERIFY_GENERAL", { validator_index: Number(r.index) }, "effective_balance", "desk-validators");
+    checks.push({ index: r.index, incident: r.cause, chain: Number(r.effectiveBalance), ...t, vsChain: t.answers.filter((a) => a.usable).map((a) => ({ miner: a.miner, ...againstChain({ v: a.value }, r.effectiveBalance, "v") })) });
+  }
+  const causes = {};
+  for (const r of incidents) causes[r.cause] = (causes[r.cause] ?? 0) + 1;
+  save("validators", {
+    title: "Validator reliability: missed attestations, causes and exposure (Ethereum mainnet)", run, epoch, sample: { from, count, active: active.length, inactive: vals.length - active.length },
+    method: "Takar reads the beacon chain's attestation rewards for one finalized epoch and compares each validator with the ideal reward for its effective balance. Missed votes give the cause; the shortfall is the financial exposure, priced at Takar's own Uniswap v3 quote. Paid Telegraph answers about the same validators are checked against the beacon chain.",
+    ethUsd, summary: { epoch, active: active.length, incidents: incidents.length, rate: incidents.length / active.length, causes, lostEth: lost / 1e9, exposure: exposure(lost, ethUsd), operatorsHit: worstOps.length, paidChecks: checks.map((c) => `${c.index}: ${c.verdict}; ${c.vsChain.map((x) => `${x.miner} ${x.state}`).join(", ")}`), costUsd: +checks.reduce((s, c) => s + c.costUsd, 0).toFixed(2) },
+    operators: worstOps, incidents: incidents.slice(0, 200), checks, beacon: BEACON,
+  });
+}
+
+// ---------- #51 ----------
+async function stablecoins() {
+  const pool = "0x3416cF6C708Da44DB2624D63ea0AAef7113527C6"; // Uniswap v3 USDC/USDT 0.01%, the deepest on-chain exit between the two
+  const bal = async (tok, who) => Number(ethers.formatUnits(await new ethers.Contract(T[tok], ERC20, MAINNET).balanceOf(who), 6));
+  const exit = { USDC: await bal("USDT", pool), USDT: await bal("USDC", pool), PYUSD: null };
+  const coins = [];
+  for (const sym of ["USDC", "USDT", "PYUSD"]) {
+    const supplyChain = Number(ethers.formatUnits(await new ethers.Contract(T[sym], ERC20, MAINNET).totalSupply(), 6));
+    const [supply, supplyAll, reserve, price] = [
+      await two("TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL", { token: `${sym} on Ethereum (${T[sym]})` }, "total_supply", "desk-stablecoins"),
+      await two("TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL", { token: `${sym} total supply across all chains` }, "total_supply", "desk-stablecoins"),
+      await two("ASSET_RESERVE_ATTESTATION_GENERAL", { asset: sym }, "attested_reserve", "desk-stablecoins", 6),
+      await two("CRYPTO_PRICE_USD", { symbol: sym }, "price_usd", "desk-stablecoins"),
+    ];
+    const supplies = usableValues(supply);
+    // Asked for the all-chain supply too; recorded, and flagged when the answer is just the Ethereum figure again.
+    const allChain = usableValues(supplyAll);
+    const allChainIsEthereum = allChain.length > 0 && allChain.every((v) => Math.abs(v / supplyChain - 1) < 0.001);
+    // Units differ by miner (whole vs micro); compared after putting both in whole units, not raw.
+    const { agreed: agreedReserve, whole: reserves } = reservesAgree(usableValues(reserve), supplyChain);
+    const sources = reserve.answers.filter((a) => a.usable).map((a) => a.miner);
+    const reserveWhy = reserves.length < 2 ? `only ${reserves.length} usable reserve figure${reserves.length === 1 ? "" : "s"} (miner ${sources.join(", ") || "none"})` : `the two reserve figures differ by ${((Math.abs(reserves[0] - reserves[1]) / Math.max(...reserves)) * 100).toFixed(2)}%`;
+    const risk = stablecoinRisk({ symbol: sym, supplyChain, supplyAnswers: supplies, reserve: agreedReserve, reserveWhy, pegs: usableValues(price), exitUsd: exit[sym] });
+    coins.push({ symbol: sym, contract: T[sym], supplyChain, allChain, allChainIsEthereum, reserves, agreedReserve, reserveOverEthereumSupply: agreedReserve != null ? agreedReserve / supplyChain : null, risk, asks: { supply, supplyAll, reserve, price } });
+  }
+  const positions = JSON.parse(arg("positions", '[{"symbol":"USDC","usd":12000000},{"symbol":"USDT","usd":9000000},{"symbol":"PYUSD","usd":4000000}]'));
+  const book = treasury(positions, coins.map((c) => c.risk));
+  save("stablecoins", {
+    title: "Stablecoin treasury: reserves, peg, exit liquidity and actions", run,
+    method: "For each coin Takar reads its Ethereum supply from the token contract and the exit depth of the USDC/USDT 0.01% Uniswap pool, then buys supply, attested reserve and price from two Telegraph miners on different operators. A paid figure that contradicts the chain is reported, not used. Reserves back every chain but Takar reads one, so a reserve below the Ethereum supply alone proves a shortfall (REDUCE); above it proves nothing more, and the page says so. Reserve figures are put in whole units before they are compared (miners answer in whole and in micro-units). REDUCE: reserve below supply or price outside $1 ± 0.5%. WATCH: a check could not be confirmed by two independent sources. HOLD: all confirmed.",
+    scenario: "Illustrative treasury (the positions are a scenario; every market figure is live).", positions,
+    summary: { actions: Object.fromEntries(coins.map((c) => [c.symbol, c.risk.action])), reserveOverEthereumSupply: Object.fromEntries(coins.map((c) => [c.symbol, c.reserveOverEthereumSupply == null ? null : +c.reserveOverEthereumSupply.toFixed(4)])), allChainAnsweredWithEthereumFigure: Object.fromEntries(coins.map((c) => [c.symbol, c.allChainIsEthereum])), atRiskUsd: book.atRisk, atRiskShare: book.atRiskShare, reasons: Object.fromEntries(coins.map((c) => [c.symbol, c.risk.reasons])), costUsd: +coins.reduce((s, c) => s + c.asks.supply.costUsd + c.asks.supplyAll.costUsd + c.asks.reserve.costUsd + c.asks.price.costUsd, 0).toFixed(2) },
+    book, coins, exitPool: pool,
+  });
+}
+
+// ---------- #54 ----------
+const CONTRACTS = { 4: "0x310275e6D66818E068245326bB9e398822304248", 5: "0xa6D0482cBF29FE43fB644F33f7a020766AF4A42B", 6: "0x789844606ca3c8693E2cEbf2e1B065314F1E8013" };
+const sepoliaSeen = new Map(); // both Solana mechanisms mirror the same deal: read it once
+const sepoliaSide = (caseId, settleTx) => { if (!sepoliaSeen.has(caseId)) sepoliaSeen.set(caseId, readSepolia(caseId, settleTx)); return sepoliaSeen.get(caseId); };
+async function readSepolia(caseId, settleTx) {
+  const [, v, id] = caseId.match(/^v(\d)-(\d+)$/);
+  const abi = JSON.parse(readFileSync(`onchain/TakarSettle${v}.artifact.json`, "utf8")).abi;
+  const c = new ethers.Contract(CONTRACTS[v], abi, SEPOLIA);
+  const d = await c.deal(Number(id));
+  const state = ["open", "proposed", "settled", "reclaimed"][Number(d.state)];
+  let toSupplier = null, toBuyer = null;
+  if (settleTx) {
+    // The split as the contract emitted it, not as Takar logged it.
+    let rc = null;
+    for (let i = 0; i < 6 && !rc; i++) rc = await (i % 2 ? SEPOLIA2 : SEPOLIA).getTransactionReceipt(settleTx).catch(() => null) ?? (await new Promise((r) => setTimeout(r, 1500)), null);
+    for (const l of rc?.logs ?? []) {
+      if (l.address.toLowerCase() !== CONTRACTS[v].toLowerCase()) continue;
+      const ev = (() => { try { return c.interface.parseLog(l); } catch { return null; } })();
+      if (ev?.name !== "Settled" || Number(ev.args.id) !== Number(id)) continue;
+      if (ev.args.toPayee != null) { toSupplier = String(ev.args.toPayee); toBuyer = String(ev.args.toPayer); }
+      else { const toPayee = ev.args.paidTo.toLowerCase() === d.payee.toLowerCase(); toSupplier = toPayee ? String(ev.args.amount) : "0"; toBuyer = toPayee ? "0" : String(ev.args.amount); }
+    }
+  }
+  return { state, amount: String(d.amount), toSupplier, toBuyer, tx: settleTx ?? null };
+}
+async function solanaTx(sig, owners) {
+  const r = await getJ(SOLANA, { jsonrpc: "2.0", id: 1, method: "getTransaction", params: [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }] });
+  const tx = r.result;
+  if (!tx) return { confirmed: false };
+  const delta = (owner) => {
+    const amt = (arr) => (arr ?? []).filter((b) => b.owner === owner).reduce((s, b) => s + BigInt(b.uiTokenAmount.amount), 0n);
+    return amt(tx.meta.postTokenBalances) - amt(tx.meta.preTokenBalances);
+  };
+  return { confirmed: tx.meta.err == null, slot: tx.slot, toSupplier: delta(owners.supplier), toBuyer: delta(owners.buyer) };
+}
+async function settlements() {
+  // Route: 1 ETH -> USDC on mainnet. Takar's own quotes against the route miners'.
+  const own = await uniQuotes();
+  const route = await two("OPTIMAL_EXECUTION_ROUTE_GENERAL", { pair: "ETH/USDC" }, "amount_out", "desk-settlements", 5);
+  const routes = routeCompare([...own, ...route.answers.filter((a) => a.usable).map((a) => ({ by: `miner ${a.miner} ${a.name ?? ""}`.trim(), amountOut: Number(a.value), source: "telegraph", signal: a.signal }))]);
+  // Depth of the pool that route uses, read by Takar and bought from two miners.
+  const p = "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640"; // Uniswap v3 USDC/WETH 0.05%
+  const ethUsd = own[0].amountOut / 1e6;
+  const depthChain = Number(ethers.formatUnits(await new ethers.Contract(T.USDC, ERC20, MAINNET).balanceOf(p), 6)) + Number(ethers.formatEther(await new ethers.Contract(T.WETH, ERC20, MAINNET).balanceOf(p))) * ethUsd;
+  const depth = await two("LIQUIDITY_DEPTH_VERIFY_GENERAL", { pool: p, chain: "ethereum" }, "liquidity_usd", "desk-settlements");
+  const depthVs = depth.answers.filter((a) => a.usable).map((a) => ({ miner: a.miner, value: Number(a.value), offPct: +((Number(a.value) / depthChain - 1) * 100).toFixed(1) }));
+  // Takar's own cross-chain settlements: Sepolia decides, Solana devnet mirrors. Both read now.
+  const rows = (f) => (existsSync(f) ? readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
+  const spl = rows("receipts/solana/log.jsonl"), prog = rows("receipts/solana/escrow-log.jsonl");
+  const setup = spl.find((r) => r.action === "setup");
+  const owners = { supplier: setup.supplier, buyer: setup.buyer };
+  const tradeLog = rows("receipts/trade-assurance/log.jsonl");
+  const settleTxOf = (caseId) => { const [, v, id] = caseId.match(/^v(\d)-(\d+)$/); return tradeLog.filter((r) => (r.contract ?? CONTRACTS[4]).toLowerCase() === CONTRACTS[v].toLowerCase() && r.id === Number(id) && /^(finalize|release|confirm)$/.test(r.action)).at(-1)?.tx ?? null; };
+  const legs = [];
+  for (const [mech, list] of [["SPL transfer mirror", spl], ["takar_escrow program (2 of 3 attestors)", prog]]) {
+    for (const caseId of [...new Set(list.filter((r) => r.case).map((r) => r.case))]) {
+      const open = list.find((r) => r.case === caseId && /^(lock|open)$/.test(r.action));
+      const st = list.find((r) => r.case === caseId && r.action === "settle");
+      const sepolia = await sepoliaSide(caseId, settleTxOf(caseId));
+      let sol = null;
+      if (st) {
+        const sigs = st.sig ? [st.sig] : Object.values(st.sigs ?? {});
+        const txs = await Promise.all(sigs.map((s) => solanaTx(s, owners)));
+        sol = { confirmed: txs.every((t) => t.confirmed), toSupplier: String(txs.reduce((s, t) => s + (t.toSupplier ?? 0n), 0n)), toBuyer: String(txs.reduce((s, t) => s + (t.toBuyer ?? 0n), 0n)), sepoliaTx: st.sepoliaTx, sigs };
+      }
+      legs.push({ mechanism: mech, ...reconcileLeg({ caseId, sepolia, solanaOpen: !!open, solanaSettle: sol }), sepolia, solana: sol, lock: open?.sig ?? open?.deal ?? null });
+    }
+  }
+  // What Telegraph's cross-chain miners say about one of these settlements (they cover mainnet chains; recorded either way).
+  const xchain = await two("CROSS_CHAIN_STATE_VERIFY_GENERAL", { reference: legs.find((l) => l.state === "complete")?.sepolia.tx ?? "", chains: "11155111" }, "status", "desk-settlements", 3);
+  const count = (s) => legs.filter((l) => l.state === s).length;
+  save("settlements", {
+    title: "Cross-chain settlement: route cost, pool depth, and every Sepolia <-> Solana settlement reconciled", run,
+    method: "Route: Takar quotes 1 ETH -> USDC on Uniswap v3 itself and ranks the route miners' answers against it. Depth: Takar reads the pool's balances and compares the depth miners' figures. Settlements: for every Takar Trade Assurance case mirrored on Solana devnet, Takar reads the split from the Sepolia contract's Settled event and the token movements from the Solana transactions, and calls each complete, incomplete or inconsistent.",
+    summary: { bestRoute: routes[0]?.by, routes: routes.map((r) => `${r.by}: ${(r.amountOut / 1e6).toFixed(2)} USDC${r.behindBps ? ` (${r.behindBps} bps behind)` : ""}`), unusableRouteAnswers: route.answers.filter((a) => !a.usable).map((a) => `${a.miner}: ${a.why}`), poolDepthChainUsd: Math.round(depthChain), poolDepthMiners: depthVs, legs: { complete: count("complete"), incomplete: count("incomplete"), inconsistent: count("inconsistent"), unverified: count("unverified") }, crossChainMiners: xchain.verdict, costUsd: +(route.costUsd + depth.costUsd + xchain.costUsd).toFixed(2) },
+    routes, route, depth: { pool: p, chainUsd: depthChain, ask: depth, vs: depthVs }, legs, xchain,
+  });
+}
+
+const desks = { validators, stablecoins, settlements };
+if (!desks[cmd]) { console.log("usage: desks.mjs validators|stablecoins|settlements"); process.exit(1); }
+await desks[cmd]();

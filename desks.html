@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takar chain desks: validators, stablecoin treasury, cross-chain settlement</title>
+<meta name="description" content="Three Telegraph use cases on Takar's rule: every paid answer from two miners on different operators, checked against the chain Takar reads itself.">
+<style>
+:root { --paper:#EEF1EF; --sheet:#F8FAF9; --ink:#17222B; --muted:#55656F; --rule:#D3DDE2; --link:#1F5C8A; --ok:#1E6B3A; --warn:#8A5A00; --bad:#A3261B; }
+@media (prefers-color-scheme: dark) { :root { --paper:#121A1F; --sheet:#1B252B; --ink:#E3EAEE; --muted:#9AABB5; --rule:#2C3A42; --link:#7FB6E0; --ok:#6CCB8E; --warn:#E7B755; --bad:#F08A7E; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 1rem/1.55 "Atkinson Hyperlegible", system-ui, sans-serif; }
+a { color:var(--link); }
+main { max-width:1040px; margin:0 auto; padding:8px 16px 56px; }
+section { background:var(--sheet); border:1px solid var(--rule); padding:18px; margin:18px 0; }
+h2 { margin:0 0 4px; font:700 1.5rem "Barlow Semi Condensed", system-ui, sans-serif; }
+h3 { margin:18px 0 6px; font-size:1.02rem; }
+p, li { color:var(--muted); }
+.lead { font-size:1.08rem; color:var(--ink); max-width:72ch; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin:12px 0; }
+.kpi { border:1px solid var(--rule); border-radius:10px; padding:10px 12px; }
+.kpi b { display:block; font:700 1.5rem "Barlow Semi Condensed", system-ui, sans-serif; color:var(--ink); font-variant-numeric:tabular-nums; }
+.kpi span { font-size:.86rem; color:var(--muted); }
+.wrap { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; font-variant-numeric:tabular-nums; }
+th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--rule); vertical-align:top; }
+th { font-weight:700; color:var(--ink); }
+td.n { text-align:right; white-space:nowrap; }
+.tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:.8rem; font-weight:700; border:1px solid currentColor; }
+.ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+code { font-size:.85em; word-break:break-all; }
+.catch { border-left:4px solid var(--bad); padding:8px 12px; margin:10px 0; background:color-mix(in srgb, var(--bad) 7%, transparent); color:var(--ink); }
+.small { font-size:.86rem; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>:root { --bar-max: 1040px; --bar-pad: 16px; }</style>
+</head>
+<body class="plain">
+<div class="sitebar">
+  <a class="brand" href="./" aria-label="Takar home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="currentColor"/><rect x="4" y="16" width="18" height="4" rx="1" fill="#C9962B"/><rect x="11.5" y="5" width="3" height="11" style="fill:var(--paper)"/></svg>Takar</a>
+  <nav aria-label="Main"><a href="board.html">Board</a><a href="trade.html">Trade Assurance</a><a href="desks.html" aria-current="page">Chain desks</a><a href="goldrush.html">Gold Rush dossiers</a><a href="network.html">Network check</a><a href="videos.html">Videos</a><a href="https://github.com/PugarHuda/takar">GitHub</a></nav>
+</div>
+<main>
+  <h1>Chain desks</h1>
+  <p class="lead">Three jobs a staking desk, a treasury and a settlement team pay for, done on Takar's rule: every figure is bought from two Telegraph miners run by different operators <em>and</em> read by Takar from the chain itself. A paid answer that contradicts the chain is shown and not used.</p>
+  <p class="small">Live mainnet data (beacon chain, Ethereum, Uniswap v3), Telegraph answers paid in test USDC on Sepolia, settlements on Sepolia and Solana devnet. Positions in the treasury scenario are illustrative; every market figure is real. Raw files: <a href="receipts/desks/log.jsonl">receipts/desks/</a> · code: <a href="https://github.com/PugarHuda/takar/blob/main/scripts/desks.mjs">scripts/desks.mjs</a>, rules: <a href="https://github.com/PugarHuda/takar/blob/main/lib/desks.mjs">lib/desks.mjs</a> (tested offline).</p>
+
+  <section id="validators" aria-labelledby="v-h"><h2 id="v-h">#47 Validator reliability</h2><div id="v">Loading…</div></section>
+  <section id="stablecoins" aria-labelledby="s-h"><h2 id="s-h">#51 Stablecoin treasury</h2><div id="s">Loading…</div></section>
+  <section id="settlements" aria-labelledby="x-h"><h2 id="x-h">#54 Cross-chain settlement</h2><div id="x">Loading…</div></section>
+</main>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const J = (p) => fetch(p, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null));
+const n = (x, d = 0) => (x == null || !Number.isFinite(+x) ? "–" : (+x).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }));
+const usd = (x, d = 0) => (x == null ? "–" : "$" + n(x, d));
+const short = (h) => (h ? `${h.slice(0, 10)}…` : "");
+const sig = (h) => (h ? `<code title="${esc(h)}">${esc(short(h))}</code>` : "");
+const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+const tag = (t) => `<span class="tag ${/HOLD|complete|matches|agree/.test(t) ? "ok" : /REDUCE|inconsistent|contradicts/.test(t) ? "bad" : "warn"}">${esc(t)}</span>`;
+const sep = (tx) => `<a href="https://sepolia.etherscan.io/tx/${esc(tx)}">${esc(short(tx))}</a>`;
+const sol = (s) => `<a href="https://explorer.solana.com/tx/${esc(s)}?cluster=devnet">${esc(short(s))}</a>`;
+const answers = (t, fmt = (v) => esc(v)) => t.answers.map((a) => `${esc(a.miner)}${a.name ? ` <span class="small">${esc(a.name.slice(0, 32))}</span>` : ""}: ${a.usable ? fmt(a.value) : `<span class="small">${esc(a.why ?? "unusable")}</span>`} ${sig(a.signal)}`).join("<br>");
+
+async function validators() {
+  const v = await J("receipts/desks/validators-latest.json"), log = ((await fetch("receipts/desks/log.jsonl", { cache: "no-store" }).then((r) => r.text()).catch(() => "")) || "").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  const runs = log.filter((r) => r.desk === "validators");
+  const files = await Promise.all(runs.map((r) => J(r.file)));
+  const catches = files.filter(Boolean).flatMap((f) => f.checks.flatMap((c) => c.vsChain.filter((x) => x.state === "contradicts chain").map((x) => ({ epoch: f.epoch, index: c.index, miner: x.miner, name: c.answers.find((a) => a.miner === x.miner)?.name, value: x.value, chain: x.chain, signal: c.answers.find((a) => a.miner === x.miner)?.signal }))));
+  const seen = new Set(), uniq = catches.filter((c) => !seen.has(c.index + c.miner) && seen.add(c.index + c.miner));
+  const s = v.summary;
+  document.getElementById("v").innerHTML = `
+  <p>${esc(v.method)}</p>
+  <div class="kpis">${kpi(n(s.active), `active validators checked (indices ${v.sample.from}–${v.sample.from + v.sample.count - 1}; ${n(v.sample.inactive)} already exited)`)}${kpi(`${n(s.incidents)} <span class="small">(${n(s.rate * 100, 1)}%)</span>`, `missed attestations in epoch ${n(s.epoch)}`)}${kpi(`${n(s.lostEth, 6)} ETH`, `lost this epoch (${usd(s.exposure.epochUsd, 2)})`)}${kpi(usd(s.exposure.yearUsd), "a year if it persists (at Takar's own Uniswap price, " + usd(v.ethUsd, 2) + "/ETH)")}</div>
+  <h3>Causes this epoch</h3><p>${Object.entries(s.causes).map(([k, c]) => `${esc(k)}: <b>${c}</b>`).join(" · ") || "none"}</p>
+  ${uniq.map((c) => `<div class="catch"><b>Caught:</b> miner ${esc(c.miner)} (${esc(c.name ?? "")}) answered validator ${esc(c.index)}'s effective balance as <b>${n(c.value / 1e9)} ETH</b>; the beacon chain says <b>${n(c.chain / 1e9)} ETH</b>${c.chain > 32e9 ? " (a consolidated, compounding validator: the 32 ETH figure looks like a pre-Pectra default)" : ""}. The other miner matched the chain, so the answer was not used. Signal ${sig(c.signal)}, epoch ${n(c.epoch)}.</div>`).join("")}
+  <h3>Every snapshot (one finalized epoch per run)</h3>
+  <div class="wrap"><table><thead><tr><th>Run (UTC)</th><th>Epoch</th><th class="n">Incidents</th><th class="n">Rate</th><th class="n">Lost (ETH)</th><th>Paid checks vs beacon chain</th></tr></thead><tbody>
+  ${files.filter(Boolean).map((f) => `<tr><td><a href="${esc(runs.find((r) => r.at === f.run)?.file ?? "")}">${esc(f.run.slice(0, 16).replace("T", " "))}</a></td><td>${n(f.epoch)}</td><td class="n">${n(f.summary.incidents)}</td><td class="n">${n(f.summary.rate * 100, 1)}%</td><td class="n">${n(f.summary.lostEth, 6)}</td><td class="small">${f.summary.paidChecks.map(esc).join("<br>")}</td></tr>`).join("")}
+  </tbody></table></div>
+  <h3>Operators hit hardest (validators sharing a withdrawal address)</h3>
+  <div class="wrap"><table><thead><tr><th>Withdrawal address</th><th class="n">Validators</th><th class="n">Missed</th><th class="n">Per day if it persists</th></tr></thead><tbody>
+  ${v.operators.map((o) => `<tr><td><a href="https://etherscan.io/address/${esc(o.withdrawal)}"><code>${esc(o.withdrawal)}</code></a></td><td class="n">${o.validators}</td><td class="n">${o.incidents}</td><td class="n">${n(o.exposure.dayEth, 4)} ETH · ${usd(o.exposure.dayUsd)}</td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="small">Why one epoch at a time: the public beacon node keeps only recent states, so Takar snapshots each finalized epoch as it lands. The shortfall is the ideal reward for the validator's effective balance minus what it earned (penalties included).</p>`;
+}
+
+async function stablecoins() {
+  const d = await J("receipts/desks/stablecoins-latest.json");
+  document.getElementById("s").innerHTML = `
+  <p>${esc(d.method)}</p>
+  <div class="kpis">${d.coins.map((c) => kpi(tag(c.risk.action), `${esc(c.symbol)}: ${c.risk.reasons.length ? esc(c.risk.reasons.join("; ")) : "reserve agreed and above the Ethereum supply, peg held by two prices"}`)).join("")}${kpi(usd(d.book.atRisk), `of the ${usd(d.book.total)} scenario not cleared to HOLD (${n(d.book.atRiskShare * 100)}%)`)}</div>
+  <div class="wrap"><table><thead><tr><th>Coin</th><th>Ethereum supply (read by Takar)</th><th>Paid supply answers</th><th>"Across all chains"</th><th>Reserve answers</th><th>Price answers</th></tr></thead><tbody>
+  ${d.coins.map((c) => `<tr><td><b>${esc(c.symbol)}</b><br><a class="small" href="https://etherscan.io/token/${esc(c.contract)}">contract</a></td><td class="n">${n(c.supplyChain)}</td><td class="small">${answers(c.asks.supply, (x) => n(x))}</td><td class="small">${answers(c.asks.supplyAll, (x) => n(x))}${c.allChainIsEthereum ? `<br><b class="warn">answered with the Ethereum figure again</b>` : ""}</td><td class="small">${answers(c.asks.reserve, (x) => n(x))}${c.agreedReserve != null ? `<br>agreed (whole units): <b>${n(c.agreedReserve)}</b> = ${n(c.reserveOverEthereumSupply, 2)}× the Ethereum supply` : ""}</td><td class="small">${answers(c.asks.price, (x) => "$" + esc(x))}</td></tr>`).join("")}
+  </tbody></table></div>
+  <h3>Treasury scenario: what to do with each position</h3>
+  <div class="wrap"><table><thead><tr><th>Position</th><th class="n">USD</th><th>Action</th><th>Why</th><th class="n">Exit through the USDC/USDT pool</th></tr></thead><tbody>
+  ${d.book.rows.map((r) => `<tr><td>${esc(r.symbol)}</td><td class="n">${usd(r.usd)}</td><td>${tag(r.action)}</td><td class="small">${esc(r.reasons.join("; ") || "all checks confirmed")}</td><td class="n">${r.exitShare == null ? "no pool checked" : n(r.exitShare * 100) + "% of the position"}</td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="small">${esc(d.scenario)} Exit capacity is the other side's balance in the Uniswap v3 USDC/USDT 0.01% pool (<a href="https://etherscan.io/address/${esc(d.exitPool)}">pool</a>), read by Takar: an upper bound for leaving on-chain when issuer redemption is not available. Run ${esc(d.run)}.</p>`;
+}
+
+async function settlements() {
+  const d = await J("receipts/desks/settlements-latest.json");
+  const s = d.summary;
+  document.getElementById("x").innerHTML = `
+  <p>${esc(d.method)}</p>
+  <div class="kpis">${kpi(`${s.legs.complete} / ${d.legs.length}`, "settlements complete on both chains")}${kpi(s.legs.incomplete, "incomplete (locked, waiting on the Sepolia decision)")}${kpi(s.legs.inconsistent, "inconsistent")}${kpi(usd(s.poolDepthChainUsd), "USDC/WETH 0.05% pool depth, read by Takar")}</div>
+  <h3>Route: sell 1 ETH for USDC on Ethereum</h3>
+  <div class="wrap"><table><thead><tr><th>Quote</th><th class="n">USDC out</th><th class="n">Behind best</th><th>Signal</th></tr></thead><tbody>
+  ${d.routes.map((r) => `<tr><td>${esc(r.by)}</td><td class="n">${n(r.amountOut / 1e6, 2)}</td><td class="n">${r.behindBps ? n(r.behindBps, 1) + " bps" : "best"}</td><td>${sig(r.signal)}</td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="small">Route miners set aside: ${esc(s.unusableRouteAnswers.join("; ") || "none")}.</p>
+  <h3>Pool depth: miners against the chain</h3>
+  <p>${s.poolDepthMiners.map((m) => `miner ${esc(m.miner)}: ${usd(m.value)} (${m.offPct > 0 ? "+" : ""}${m.offPct}% vs chain)`).join(" · ")}</p>
+  <h3>Takar's own cross-chain settlements, reconciled</h3>
+  <div class="wrap"><table><thead><tr><th>Case</th><th>Solana mechanism</th><th>State</th><th>Sepolia (Settled event)</th><th>Solana (token movements)</th><th>Why</th></tr></thead><tbody>
+  ${d.legs.map((l) => `<tr><td><a href="receipts/trade-assurance/case-${esc(l.caseId)}.md">${esc(l.caseId)}</a></td><td class="small">${esc(l.mechanism)}</td><td>${tag(l.state)}</td><td class="small">${esc(l.sepolia.state)}${l.sepolia.toSupplier != null ? `: supplier ${n(l.sepolia.toSupplier / 1e6, 2)}, buyer ${n(l.sepolia.toBuyer / 1e6, 2)}` : ""}${l.sepolia.tx ? "<br>" + sep(l.sepolia.tx) : ""}</td><td class="small">${l.solana ? `supplier ${n(l.solana.toSupplier / 1e6, 2)}, buyer ${n(l.solana.toBuyer / 1e6, 2)}<br>${l.solana.sigs.map(sol).join(" ")}` : "locked, not paid"}</td><td class="small">${esc(l.why)}</td></tr>`).join("")}
+  </tbody></table></div>
+  <h3>What Telegraph's cross-chain miners said about the same settlement</h3>
+  <p class="small">${answers(d.xchain)}<br>They cover mainnet bridges, not a Sepolia decision mirrored on Solana devnet, so Takar reads both chains itself. Run ${esc(d.run)}.</p>`;
+}
+for (const f of [validators, stablecoins, settlements]) f().catch((e) => { console.error(e); });
+</script>
+</body>
+</html>
