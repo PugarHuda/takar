@@ -24,7 +24,10 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci --omit=dev || npm ci
       - name: every miner Takar asks by id is still listed by the node
-        run: node scripts/check-miner-ids.mjs || echo "::warning::a miner id Takar asks by is no longer listed (see above)"
+        # Fails the step (red in the run, a message on the webhook) without stopping the desks,
+        # which ask by rank and do not depend on these ids.
+        continue-on-error: true
+        run: node scripts/check-miner-ids.mjs
       - name: run
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then desks="${{ inputs.desk }}"

@@ -30,7 +30,7 @@ import { secondOpinion } from "../lib/second.mjs";
 import { pramanTool } from "../lib/praman.mjs";
 import { existsSync } from "node:fs";
 import { memoVerdict, memoUrl } from "../lib/countersign.mjs";
-import { berth, pair, decide, payable, portCall, arrivalWith, sameFix, lateBy, latePayout, identity, verifyDocs, verifyInspection, sanctionsVerdict, DOC_TYPES, docDomain } from "../lib/trade.mjs";
+import { berth, pair, decide, payable, portCall, arrivalWith, sameFix, lateBy, latePayout, identity, gleifIdentity, combineIdentity, verifyDocs, verifyInspection, sanctionsVerdict, DOC_TYPES, docDomain } from "../lib/trade.mjs";
 
 const provider = new ethers.JsonRpcProvider(process.env.RPC ?? "https://ethereum-sepolia-rpc.publicnode.com", 11155111, { staticNetwork: true });
 const r1 = new ethers.Wallet(process.env.AGENT_PRIVATE_KEY, provider); // proposes, pays for the evidence
@@ -85,6 +85,12 @@ async function rawOf(signal) {
   const r = await fetch(`${NODE}/engine/v1/signal/${signal}`, { signal: AbortSignal.timeout(15_000) }).catch(() => null);
   return r?.ok ? (await r.json()).payload?.response ?? {} : {};
 }
+/** GLEIF's public LEI register (free, no key): the second identity source next to the miner. */
+async function gleif(name) {
+  const r = await fetch(`https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=${encodeURIComponent(name)}&page[size]=20`, { signal: AbortSignal.timeout(15_000) }).catch(() => null);
+  if (!r?.ok) return null;
+  return ((await r.json()).data ?? []).map((d) => ({ lei: d.id, name: d.attributes.entity.legalName.name, country: d.attributes.entity.legalAddress?.country ?? null, status: d.attributes.entity.status, registration: d.attributes.registration.status }));
+}
 const supplierName = (s) => String(s ?? "").replace(/\(.*?\)/g, "").trim();
 const docFile = (id, kind) => `${DIR}/doc-v${VER}-${id}-${kind}.json`;
 const loadDocs = (id) => Object.fromEntries(["grn", "invoice", "inspection"].filter((k) => existsSync(docFile(id, k))).map((k) => [k, JSON.parse(readFileSync(docFile(id, k), "utf8"))]));
@@ -115,7 +121,8 @@ async function evidence(t) {
     portCalls(t.vessel).catch((e) => ({ error: e.message, calls: null })),
     ask({ intent: "B2B_IDENTITY_ENRICHMENT_GENERAL", params: { company: supplierName(t.supplier) }, minerId: IDENTITY_MINER, unit: "trade-assurance", purpose: "trade-assurance identity" })
       .then(async (r) => ({ miner: IDENTITY_MINER, signal: r.signal_hash ?? null, ...identity(await rawOf(r.signal_hash), t.supplier) }))
-      .catch((e) => ({ miner: IDENTITY_MINER, signal: null, state: "unverified", why: e.message.slice(0, 160) })),
+      .catch((e) => ({ miner: IDENTITY_MINER, signal: null, state: "unverified", why: e.message.slice(0, 160) }))
+      .then(async (m) => { const g = await gleif(supplierName(t.supplier)); return combineIdentity(m, g ? gleifIdentity(g, t.supplier) : { source: "GLEIF", state: "unverified", why: "GLEIF unreachable" }); }),
   ]);
   for (const v of vessel) v.berth = v.result ? berth(v.result, port, Date.now(), t.vessel) : { state: "unusable", why: v.error };
   const ais = pair(vessel[0].berth.state, vessel[1].berth.state, "berthed", "away");

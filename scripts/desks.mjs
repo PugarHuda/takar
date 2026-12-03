@@ -22,6 +22,7 @@ const SOLANA = "https://api.devnet.solana.com";
 const ERC20 = ["function totalSupply() view returns (uint256)", "function balanceOf(address) view returns (uint256)"];
 const T = { USDC: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", USDT: "0xdAC17F958D2ee523a2206206994597C13D831ec7", PYUSD: "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8", WETH: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2" };
 const QUOTER = "0x61fFE014bA17989E743c5F6cB21bF9697530B21e"; // Uniswap v3 QuoterV2
+const CURVE_TRICRYPTO = "0x7F86Bf177Dd4F3494b841a37e810A34dD56c829B"; // Curve tricryptoUSDC (USDC, WBTC, WETH), checked via coins() on 3 Dec
 const run = new Date().toISOString();
 const [cmd, ...rest] = process.argv.slice(2);
 const arg = (k, d) => { const i = rest.indexOf(`--${k}`); return i >= 0 ? rest[i + 1] : d; };
@@ -93,8 +94,11 @@ async function uniCurve() {
   const rows = [];
   for (const size of [1, 10, 100, 1000]) for (const fee of [500, 3000]) {
     const out = await q.quoteExactInputSingle.staticCall({ tokenIn: T.WETH, tokenOut: T.USDC, amountIn: BigInt(size) * 10n ** 18n, fee, sqrtPriceLimitX96: 0 }).then((r) => Number(r[0]) / 1e6).catch(() => 0);
-    rows.push({ size, pool: `${fee / 1e4}%`, out });
+    rows.push({ size, pool: `Uniswap v3 ${fee / 1e4}%`, out });
   }
+  // A second venue: Curve's tricrypto USDC/WBTC/WETH pool (coins 0 USDC, 2 WETH), so "best" is across DEXes.
+  const curve = new ethers.Contract(CURVE_TRICRYPTO, ["function get_dy(uint256,uint256,uint256) view returns (uint256)"], MAINNET);
+  for (const size of [1, 10, 100, 1000]) rows.push({ size, pool: "Curve tricrypto", out: await curve.get_dy(2, 0, BigInt(size) * 10n ** 18n).then((r) => Number(r) / 1e6).catch(() => 0) });
   return slippageCurve(rows);
 }
 

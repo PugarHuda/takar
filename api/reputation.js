@@ -3,7 +3,7 @@
 // Which miner to ask: Telegraph miners for an intent, ranked by the open EAS
 // record of how their answers held up (Wilson lower bound of accuracy; honest
 // abstentions are coverage, not error). Free, read-only.
-import { readAttestations, rank } from "../lib/reputation.mjs";
+import { readAttestations, rank, attesterWeights } from "../lib/reputation.mjs";
 import { SCHEMA_UID } from "./second-opinion.js";
 
 let cache = { at: 0, atts: [] };
@@ -25,8 +25,9 @@ export default async function handler(req, res) {
       schema: `https://sepolia.easscan.org/schema/view/${SCHEMA_UID}`,
       attestations: cache.atts.length,
       intents,
-      ranking: intent ? rank(cache.atts, { intent, attesters: attester ? [attester] : undefined, halfLifeDays }) : undefined,
-      how_to_add_evidence: "Attest to the schema on Ethereum Sepolia with (intent, minerId, signal, verdict 1 right / 2 wrong / 3 unusable / 4 wrong place / 5 abstained, truthSource). Readers can filter by attester; add &halfLife=<days> to weigh recent verdicts more.",
+      attester_weights: attesterWeights(cache.atts), // agreement with other attesters on shared signals; absent = no overlap yet
+      ranking: intent ? rank(cache.atts, { intent, attesters: attester ? [attester] : undefined, halfLifeDays, weights: req.query?.weighted ? attesterWeights(cache.atts) : undefined }) : undefined,
+      how_to_add_evidence: "Attest to the schema on Ethereum Sepolia with (intent, minerId, signal, verdict 1 right / 2 wrong / 3 unusable / 4 wrong place / 5 abstained, truthSource). Readers can filter by attester; add &halfLife=<days> to weigh recent verdicts more, &weighted=1 to weigh attesters by their agreement with others.",
     });
   } catch (err) {
     return res.status(503).json({ error: String(err.message).slice(0, 200) });

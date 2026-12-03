@@ -19,6 +19,7 @@ const USED = [
 ];
 
 let bad = 0;
+const missed = [];
 const listed = new Map();
 for (const [id, intent, who] of USED) {
   if (!listed.has(intent)) {
@@ -27,7 +28,12 @@ for (const [id, intent, who] of USED) {
   }
   const ids = listed.get(intent);
   const ok = ids?.has(String(id));
-  if (!ok) bad++;
+  if (!ok) { bad++; missed.push(`${id} ${who} on ${intent}`); }
   console.log(`${ok ? "ok  " : "MISS"} ${id} ${who} on ${intent}${ok ? ` (${ids.get(String(id))})` : ids ? "" : " (intent not readable)"}`);
+}
+// Tell a person, not just the CI log: the same webhook the desk alerts use.
+if (bad && process.env.TAKAR_ALERT_WEBHOOK) {
+  const text = [`**Takar: ${bad} miner id(s) no longer listed by the node**`, ...missed, "Asks by these ids will fail until they are updated."].join("\n");
+  await fetch(process.env.TAKAR_ALERT_WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: text, text }), signal: AbortSignal.timeout(15_000) }).catch((e) => console.log("webhook failed:", e.message));
 }
 process.exit(bad ? 1 : 0);
