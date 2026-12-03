@@ -15,18 +15,21 @@ const PAD = 0.8; // must match index.jsx
 
 if (process.argv[2] === "desks") {
   // One clip per section of desks.html, panned from its heading to its end over the scene's length.
-  const scenes = JSON.parse(readFileSync("src-desk-scenes.json", "utf8")).filter((s) => s.clip);
+  const all = JSON.parse(readFileSync("src-desk-scenes.json", "utf8"));
+  const scenes = all.filter((s) => s.clip);
   const b = await chromium.launch({ executablePath: CHROME, headless: true });
   mkdirSync("rec", { recursive: true });
   for (const s of scenes) {
     const id = s.clip.replace(/^desk-|\.webm$/g, "");
     const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: "rec", size: { width: 1280, height: 720 } } });
+    const t0 = Date.now();
     const p = await ctx.newPage();
     const ms = (s.voSec + PAD + 1.5) * 1000;
     await p.goto("https://takar-telegraph.vercel.app/desks.html", { waitUntil: "networkidle" });
     await p.waitForTimeout(2000);
     const [top, bottom] = await p.$eval("#" + id, (e) => { const r = e.getBoundingClientRect(); return [r.top + scrollY - 20, r.bottom + scrollY - innerHeight]; });
     await p.evaluate((y) => scrollTo(0, y), top);
+    s.from = +((Date.now() - t0) / 1000).toFixed(2); // the clip starts here: loading the page is not part of the scene
     await p.waitForTimeout(1500);
     await p.evaluate(([a, z, d]) => new Promise((done) => {
       const t0 = performance.now();
@@ -39,6 +42,7 @@ if (process.argv[2] === "desks") {
     console.log(s.clip, (ms / 1000).toFixed(1), "s");
   }
   await b.close();
+  writeFileSync("src-desk-scenes.json", JSON.stringify(all, null, 2) + "\n");
 }
 
 if (process.argv[2] === "vo") {

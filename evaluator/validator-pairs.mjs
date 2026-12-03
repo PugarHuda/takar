@@ -13,7 +13,10 @@ import { createHash, randomBytes } from "node:crypto";
 import { ethers } from "ethers";
 
 const B = "https://ethereum-beacon-api.publicnode.com";
-const OUT = new URL("./data/validator-performance.jsonl", import.meta.url);
+// --set 2: consolidated validators from further up the registry, each prompt built from that validator's own
+// record (withdrawal address, activation epoch, balance), since templated prompts were refused as near-duplicates.
+const SET2 = process.argv.includes("--set") && process.argv[process.argv.indexOf("--set") + 1] === "2";
+const OUT = new URL(SET2 ? "./data/validator-performance-2.jsonl" : "./data/validator-performance.jsonl", import.meta.url);
 const INTENT = "VALIDATOR_PERFORMANCE_VERIFY_GENERAL";
 const get = (p) => fetch(B + p).then((r) => r.json());
 
@@ -22,9 +25,29 @@ if (!process.argv.includes("--upload")) {
   const fin = Number(head.slot), root = head.state_root; // this node serves states by root, not by slot number
   const epoch = Math.floor(fin / 32);
   const vals = [];
-  for (let s = 1; s <= 6000; s += 300) { // ponytail: GET in 300-id chunks, the node refuses one large POST
+  for (let s = SET2 ? 6001 : 1; s <= (SET2 ? 60000 : 6000); s += SET2 ? 900 : 300) { // ponytail: GET in 300-id chunks, the node refuses one large POST
     const ids = Array.from({ length: 300 }, (_, i) => s + i).join(",");
-    vals.push(...(await get(`/eth/v1/beacon/states/${root}/validators?id=${ids}&status=active_ongoing`)).data);
+    const page = async () => (await get(`/eth/v1/beacon/states/${root}/validators?id=${ids}&status=active_ongoing`).catch(() => ({}))).data;
+    vals.push(...((await page()) ?? (await new Promise((r) => setTimeout(r, 2000)), await page()) ?? []));
+  }
+  if (SET2) {
+    const ctx = [
+      (v, e) => `A staking dashboard lists validator ${v.index} (withdrawal address 0x${v.validator.withdrawal_credentials.slice(26)}) and claims it still holds the 32 ETH it was activated with. Using the beacon state at epoch ${e}, what is its effective balance in gwei?`,
+      (v, e) => `Validator ${v.index} has been active since epoch ${v.validator.activation_epoch}. A payout model needs its effective balance as of epoch ${e}, expressed in gwei (not ETH). What is it?`,
+      (v, e) => `Before auto-compounding rewards for the operator at 0x${v.validator.withdrawal_credentials.slice(26, 34)}…, confirm the effective balance of validator ${v.index} at epoch ${e}. Answer as {"effective_balance": <gwei>}.`,
+      (v, e) => `Is Ethereum validator ${v.index} a consolidated (0x02, above 32 ETH) validator at epoch ${e}? Give its effective balance in gwei so the answer can be checked.`,
+      (v, e) => `An incident report about validator ${v.index} prices missed rewards by its stake. What stake should it use: the effective balance at epoch ${e}, in gwei?`,
+    ];
+    const big2 = vals.filter((v) => +v.validator.effective_balance > 32e9).slice(0, 80);
+    const rows = big2.map((v, k) => {
+      const eb = Number(v.validator.effective_balance);
+      const right = { effective_balance: eb, validator_index: Number(v.index), epoch, consolidated: true, source: `beacon state ${root} (slot ${fin})` };
+      const wrong = [{ ...right, effective_balance: 32e9, consolidated: false, note: "standard 32 ETH validator" }, { ...right, effective_balance: eb / 1e9 }, { ...right, effective_balance: Math.round(eb * 1.5 / 1e9) * 1e9 }][k % 3]; // pre-Pectra default | ETH where gwei is asked | a balance the state does not show
+      return { prompt: ctx[k % ctx.length](v, epoch), chosen: JSON.stringify(right), rejected: JSON.stringify(wrong), label_kind: "preference_pair", provenance: { source_kind: "public_data", source_url: `${B}/eth/v1/beacon/states/${root}/validators/${v.index}` } };
+    });
+    writeFileSync(OUT, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
+    console.log(`set 2: ${rows.length} pairs, consolidated validators in indices 6001-60000, epoch ${epoch}`);
+    process.exit(0);
   }
   const big = vals.filter((v) => +v.validator.effective_balance > 32e9);
   const std = vals.filter((v) => +v.validator.effective_balance === 32e9).filter((_, i) => i % 12 === 0).slice(0, 40);

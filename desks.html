@@ -46,14 +46,28 @@ code { font-size:.85em; word-break:break-all; }
 <main>
   <h1>Chain desks</h1>
   <p class="lead">Three jobs a staking desk, a treasury and a settlement team pay for, done on Takar's rule: every figure is bought from two Telegraph miners run by different operators <em>and</em> read by Takar from the chain itself. A paid answer that contradicts the chain is shown and not used.</p>
-  <p class="small">Live mainnet data (beacon chain, Ethereum, Uniswap v3), Telegraph answers paid in test USDC on Sepolia, settlements on Sepolia and Solana devnet. Positions in the treasury scenario are illustrative; every market figure is real. Raw files: <a href="receipts/desks/log.jsonl">receipts/desks/</a> · code: <a href="https://github.com/PugarHuda/takar/blob/main/scripts/desks.mjs">scripts/desks.mjs</a>, rules: <a href="https://github.com/PugarHuda/takar/blob/main/lib/desks.mjs">lib/desks.mjs</a> (tested offline). Walkthrough (1:31): <a href="media/takar-desks.mp4">video</a>.</p>
+  <p class="small">Live mainnet data (beacon chain, Ethereum, Uniswap v3), Telegraph answers paid in test USDC on Sepolia, settlements on Sepolia and Solana devnet. Positions in the treasury scenario are illustrative; every market figure is real. Raw files: <a href="receipts/desks/log.jsonl">receipts/desks/</a> · code: <a href="https://github.com/PugarHuda/takar/blob/main/scripts/desks.mjs">scripts/desks.mjs</a>, rules: <a href="https://github.com/PugarHuda/takar/blob/main/lib/desks.mjs">lib/desks.mjs</a> (tested offline). Walkthrough (1:37): <a href="media/takar-desks.mp4">video</a>.</p>
 
   <section id="audit" aria-labelledby="a-h"><h2 id="a-h">With and without Takar</h2><div id="a">Loading…</div></section>
-  <section id="validators" aria-labelledby="v-h"><h2 id="v-h">#47 Validator reliability</h2><div id="v">Loading…</div></section>
+  <section id="validators" aria-labelledby="v-h"><h2 id="v-h">#47 Validator reliability</h2>
+    <form id="vq" class="small" style="margin:8px 0 14px"><label for="vq-ids"><b>Check your own validators</b> (free, live from the beacon chain, same rules):</label><br>
+      <input id="vq-ids" name="ids" inputmode="numeric" placeholder="206, 1000, 4242" style="font:inherit;padding:6px 8px;width:min(340px,100%);border:1px solid var(--rule);border-radius:6px"> <button style="font:inherit;padding:6px 12px">Check</button>
+      <span class="small">or <code>GET /api/validators?ids=…</code>, or the MCP tool <code>chain_desk</code> with <code>validators</code></span></form>
+    <div id="vq-out" aria-live="polite"></div><div id="v">Loading…</div></section>
   <section id="stablecoins" aria-labelledby="s-h"><h2 id="s-h">#51 Stablecoin treasury</h2><div id="s">Loading…</div></section>
   <section id="settlements" aria-labelledby="x-h"><h2 id="x-h">#54 Cross-chain settlement</h2><div id="x">Loading…</div></section>
 </main>
 <script>
+document.getElementById("vq").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const out = document.getElementById("vq-out"), ids = document.getElementById("vq-ids").value.replace(/s+/g, "");
+  out.textContent = "Reading the beacon chain…";
+  try {
+    const r = await fetch("api/validators?ids=" + encodeURIComponent(ids)), j = await r.json();
+    if (!r.ok) throw new Error(j.error);
+    out.innerHTML = `<div class="wrap"><table><thead><tr><th>Validator</th><th>Status</th><th class="n">Effective balance</th><th>Epoch ${n(j.epoch)}</th><th class="n">Lost per day if it persists</th></tr></thead><tbody>${j.validators.map((v) => `<tr><td><a href="https://beaconcha.in/validator/${v.index}">${v.index}</a></td><td>${esc(v.status)}</td><td class="n">${n(v.effectiveBalanceEth, 0)} ETH${v.consolidated ? " <span class=small>(consolidated)</span>" : ""}</td><td>${v.cause ? `<b class="warn">${esc(v.cause)}</b>` : "all votes earned"}</td><td class="n">${v.perDayEthIfItPersists ? n(v.perDayEthIfItPersists, 5) + " ETH" : "–"}</td></tr>`).join("")}</tbody></table></div>${j.unknown.length ? `<p class="small">No such validator: ${j.unknown.map(esc).join(", ")}</p>` : ""}`;
+  } catch (err) { out.textContent = "Could not check: " + err.message; }
+});
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const J = (p) => fetch(p, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null));
 const n = (x, d = 0) => (x == null || !Number.isFinite(+x) ? "–" : (+x).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }));
@@ -80,7 +94,7 @@ async function validators() {
   ${uniq.map((c) => `<div class="catch"><b>Caught:</b> miner ${esc(c.miner)} (${esc(c.name ?? "")}) answered validator ${esc(c.index)}'s effective balance as <b>${c.value * 1e9 === c.chain ? `${n(c.value)} (in ETH, where the schema asks for gwei)` : `${n(c.value / 1e9)} ETH`}</b>; the beacon chain says <b>${n(c.chain / 1e9)} ETH</b>${c.value * 1e9 !== c.chain && c.chain > 32e9 ? " (a consolidated, compounding validator: the 32 ETH figure looks like a pre-Pectra default)" : ""}. Takar used the beacon chain's figure, not this answer. Signal ${sig(c.signal)}, epoch ${n(c.epoch)}.</div>`).join("")}
   <h3>Every snapshot (one finalized epoch per run)</h3>
   <div class="wrap"><table><thead><tr><th>Run (UTC)</th><th>Epoch</th><th class="n">Incidents</th><th class="n">Rate</th><th class="n">Lost (ETH)</th><th>Paid checks vs beacon chain</th></tr></thead><tbody>
-  ${files.filter(Boolean).map((f) => `<tr><td><a href="${esc(runs.find((r) => r.at === f.run)?.file ?? "")}">${esc(f.run.slice(0, 16).replace("T", " "))}</a></td><td>${n(f.epoch)}</td><td class="n">${n(f.summary.incidents)}</td><td class="n">${n(f.summary.rate * 100, 1)}%</td><td class="n">${n(f.summary.lostEth, 6)}</td><td class="small">${f.summary.paidChecks.map(esc).join("<br>")}</td></tr>`).join("")}
+  ${files.filter(Boolean).map((f) => `<tr><td><a href="${esc(runs.find((r) => r.at === f.run)?.file ?? "")}">${esc(f.run.slice(0, 16).replace("T", " "))}</a></td><td>${n(f.epoch)}</td><td class="n">${n(f.summary.incidents)}</td><td class="n" style="white-space:nowrap"><span aria-hidden="true" style="display:inline-block;vertical-align:middle;height:8px;border-radius:2px;background:#C9962B;width:${Math.round(f.summary.rate * 1500)}px;margin-right:6px"></span>${n(f.summary.rate * 100, 1)}%</td><td class="n">${n(f.summary.lostEth, 6)}</td><td class="small">${f.summary.paidChecks.map(esc).join("<br>")}</td></tr>`).join("")}
   </tbody></table></div>
   <h3>Operators hit hardest (validators sharing a withdrawal address)</h3>
   <div class="wrap"><table><thead><tr><th>Withdrawal address</th><th class="n">Validators</th><th class="n">Missed</th><th class="n">Per day if it persists</th></tr></thead><tbody>
@@ -114,6 +128,7 @@ async function settlements() {
   <div class="wrap"><table><thead><tr><th>Quote</th><th class="n">USDC out</th><th class="n">Behind best</th><th>Signal</th></tr></thead><tbody>
   ${d.routes.map((r) => `<tr><td>${esc(r.by)}</td><td class="n">${n(r.amountOut / 1e6, 2)}</td><td class="n">${r.behindBps ? n(r.behindBps, 1) + " bps" : "best"}</td><td>${sig(r.signal)}</td></tr>`).join("")}
   </tbody></table></div>
+  ${d.curve?.length ? `<h3>What size costs (read by Takar, Uniswap v3 QuoterV2)</h3><div class="wrap"><table><thead><tr><th class="n">ETH in</th><th>Best pool</th><th class="n">USDC out</th><th class="n">Per ETH</th><th class="n">Slippage vs 1 ETH</th></tr></thead><tbody>${d.curve.map((c) => `<tr><td class="n">${n(c.size)}</td><td>${esc(c.pool)}</td><td class="n">${n(c.out, 0)}</td><td class="n">${n(c.perUnit, 2)}</td><td class="n">${n(c.slippageBps, 1)} bps</td></tr>`).join("")}</tbody></table></div><p class="small">A route quoted for 1 ETH says little about a treasury-sized order${(() => { const k = d.curve.find((c) => c.pool !== d.curve[0].pool); return k ? `: the ${esc(d.curve[0].pool)} pool pays most for small orders, the ${esc(k.pool)} pool from ${n(k.size)} ETH` : ""; })()}.</p>` : ""}
   <p class="small">Route miners set aside: ${esc(s.unusableRouteAnswers.join("; ") || "none")}.</p>
   <h3>Pool depth: miners against the chain</h3>
   <p>${s.poolDepthMiners.map((m) => `miner ${esc(m.miner)}: ${usd(m.value)} (${m.offPct > 0 ? "+" : ""}${m.offPct}% vs chain)`).join(" · ")}</p>

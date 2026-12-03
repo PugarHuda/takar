@@ -12,12 +12,12 @@ import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync } fr
 import { ethers } from "ethers";
 import { ask, ranked, NODE } from "../lib/telegraph.mjs";
 import { secondOpinion } from "../lib/second.mjs";
-import { attestationIncident, idealFor, exposure, againstChain, stablecoinRisk, treasury, routeCompare, reconcileLeg, reservesAgree } from "../lib/desks.mjs";
+import { attestationIncident, idealFor, exposure, againstChain, stablecoinRisk, treasury, routeCompare, reconcileLeg, reservesAgree, slippageCurve } from "../lib/desks.mjs";
 
 const BEACON = process.env.BEACON ?? "https://ethereum-beacon-api.publicnode.com";
 const MAINNET = new ethers.JsonRpcProvider(process.env.MAINNET_RPC ?? "https://ethereum-rpc.publicnode.com", 1, { staticNetwork: true });
 const SEPOLIA = new ethers.JsonRpcProvider(process.env.RPC ?? "https://ethereum-sepolia-rpc.publicnode.com", 11155111, { staticNetwork: true });
-const SEPOLIA2 = new ethers.JsonRpcProvider("https://sepolia.drpc.org", 11155111, { staticNetwork: true }); // fallback for receipts the first node drops
+const SEPOLIA2 = new ethers.JsonRpcProvider(process.env.RPC2 ?? "https://sepolia.gateway.tenderly.co", 11155111, { staticNetwork: true }); // publicnode prunes old receipts (returns null); Tenderly keeps them
 const SOLANA = "https://api.devnet.solana.com";
 const ERC20 = ["function totalSupply() view returns (uint256)", "function balanceOf(address) view returns (uint256)"];
 const T = { USDC: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", USDT: "0xdAC17F958D2ee523a2206206994597C13D831ec7", PYUSD: "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8", WETH: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2" };
@@ -59,6 +59,17 @@ async function uniQuotes() {
   const out = [];
   for (const fee of [500, 3000]) out.push({ by: `Uniswap v3 ${fee / 1e4}% pool (read by Takar)`, amountOut: Number((await q.quoteExactInputSingle.staticCall({ tokenIn: T.WETH, tokenOut: T.USDC, amountIn: 10n ** 18n, fee, sqrtPriceLimitX96: 0 }))[0]), source: "chain" });
   return out;
+}
+
+/** The same swap at 1, 10, 100 and 1,000 ETH in both pools: what size costs, from QuoterV2 (free reads). */
+async function uniCurve() {
+  const q = new ethers.Contract(QUOTER, ["function quoteExactInputSingle((address tokenIn,address tokenOut,uint256 amountIn,uint24 fee,uint160 sqrtPriceLimitX96)) returns (uint256 amountOut,uint160,uint32,uint256)"], MAINNET);
+  const rows = [];
+  for (const size of [1, 10, 100, 1000]) for (const fee of [500, 3000]) {
+    const out = await q.quoteExactInputSingle.staticCall({ tokenIn: T.WETH, tokenOut: T.USDC, amountIn: BigInt(size) * 10n ** 18n, fee, sqrtPriceLimitX96: 0 }).then((r) => Number(r[0]) / 1e6).catch(() => 0);
+    rows.push({ size, pool: `${fee / 1e4}%`, out });
+  }
+  return slippageCurve(rows);
 }
 
 // ---------- #47 ----------
@@ -184,6 +195,7 @@ async function solanaTx(sig, owners) {
 async function settlements() {
   // Route: 1 ETH -> USDC on mainnet. Takar's own quotes against the route miners'.
   const own = await uniQuotes();
+  const curve = await uniCurve();
   const route = await two("OPTIMAL_EXECUTION_ROUTE_GENERAL", { pair: "ETH/USDC" }, "amount_out", "desk-settlements", 5);
   const routes = routeCompare([...own, ...route.answers.filter((a) => a.usable).map((a) => ({ by: `miner ${a.miner} ${a.name ?? ""}`.trim(), amountOut: Number(a.value), source: "telegraph", signal: a.signal }))]);
   // Depth of the pool that route uses, read by Takar and bought from two miners.
@@ -221,7 +233,7 @@ async function settlements() {
     title: "Cross-chain settlement: route cost, pool depth, and every Sepolia <-> Solana settlement reconciled", run,
     method: "Route: Takar quotes 1 ETH -> USDC on Uniswap v3 itself and ranks the route miners' answers against it. Depth: Takar reads the pool's balances and compares the depth miners' figures. Settlements: for every Takar Trade Assurance case mirrored on Solana devnet, Takar reads the split from the Sepolia contract's Settled event and the token movements from the Solana transactions, and calls each complete, incomplete or inconsistent.",
     summary: { bestRoute: routes[0]?.by, routes: routes.map((r) => `${r.by}: ${(r.amountOut / 1e6).toFixed(2)} USDC${r.behindBps ? ` (${r.behindBps} bps behind)` : ""}`), unusableRouteAnswers: route.answers.filter((a) => !a.usable).map((a) => `${a.miner}: ${a.why}`), poolDepthChainUsd: Math.round(depthChain), poolDepthMiners: depthVs, legs: { complete: count("complete"), incomplete: count("incomplete"), inconsistent: count("inconsistent"), unverified: count("unverified") }, crossChainMiners: xchain.verdict, costUsd: +(route.costUsd + depth.costUsd + xchain.costUsd).toFixed(2) },
-    routes, route, depth: { pool: p, chainUsd: depthChain, ask: depth, vs: depthVs }, legs, xchain,
+    routes, curve, route, depth: { pool: p, chainUsd: depthChain, ask: depth, vs: depthVs }, legs, xchain,
   });
 }
 

@@ -155,8 +155,9 @@ const TOOLS = [
       "operators and checked against what Takar reads from the chain itself. validators: missed attestations per finalized epoch, " +
       "their cause and cost, and paid answers that contradicted the beacon chain. stablecoins: supply from the token contracts, " +
       "reserves, peg, exit depth and a HOLD / WATCH / REDUCE action per coin. settlements: swap routes against Takar's own Uniswap " +
-      "quote and every Sepolia <-> Solana settlement reconciled. audit: of all paid answers, how many were wrong on their own.",
-    inputSchema: { type: "object", required: ["desk"], properties: { desk: { type: "string", enum: ["validators", "stablecoins", "settlements", "audit"] } } },
+      "quote and every Sepolia <-> Solana settlement reconciled. audit: of all paid answers, how many were wrong on their own. " +
+      "With desk=validators and `ids`, checks your own validators live from the beacon chain instead (free, same rules).",
+    inputSchema: { type: "object", required: ["desk"], properties: { desk: { type: "string", enum: ["validators", "stablecoins", "settlements", "audit"] }, ids: { type: "string", description: "Optional, desk=validators only: up to 50 validator indices, comma separated, checked live" } } },
   },
 ];
 
@@ -281,9 +282,14 @@ const CALLS = {
     return { memo: memoUrl(id), ...v };
   },
 
-  async chain_desk({ desk }) {
+  async chain_desk({ desk, ids }) {
     const d = String(desk ?? "");
     if (!["validators", "stablecoins", "settlements", "audit"].includes(d)) throw new Error("desk must be validators, stablecoins, settlements or audit");
+    if (ids != null && d === "validators") {
+      const list = String(ids).replace(/s+/g, "");
+      if (!/^d{1,8}(,d{1,8}){0,49}$/.test(list)) throw new Error("ids: up to 50 validator indices, comma separated");
+      return getJson(`${SITE}/api/validators?ids=${list}`);
+    }
     const r = await getJson(`${SITE}/receipts/desks/${d === "audit" ? "with-without" : `${d}-latest`}.json`);
     return { ...r, page: `${SITE}/desks.html` };
   },
