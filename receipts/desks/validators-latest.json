@@ -1,6 +1,6 @@
 {
   "title": "Validator reliability: missed attestations, causes and exposure (Ethereum mainnet)",
-  "run": "2026-12-03T16:14:06.243Z",
+  "run": "2026-12-03T16:16:01.394Z",
   "epoch": 493461,
   "sample": {
     "from": 1,
@@ -9,7 +9,7 @@
     "inactive": 977
   },
   "method": "Takar reads the beacon chain's attestation rewards for one finalized epoch and compares each validator with the ideal reward for its effective balance. Missed votes give the cause; the shortfall is the financial exposure, priced at Takar's own Uniswap v3 quote. Paid Telegraph answers about the same validators are checked against the beacon chain.",
-  "ethUsd": 1611.474121,
+  "ethUsd": 1616.834873,
   "summary": {
     "epoch": 493461,
     "active": 1023,
@@ -23,9 +23,9 @@
       "epochEth": 0.000513488,
       "dayEth": 0.11553479999999999,
       "yearEth": 42.170201999999996,
-      "epochUsd": 0.8274726234440479,
-      "dayUsd": 186.18134027491078,
-      "yearUsd": 67956.18920034243
+      "epochUsd": 0.830225305267024,
+      "dayUsd": 186.8006936850804,
+      "yearUsd": 68182.25319505433
     },
     "operatorsHit": 10,
     "paidChecks": [
@@ -46,9 +46,9 @@
         "epochEth": 0.000139613,
         "dayEth": 0.031412925,
         "yearEth": 11.465717625,
-        "epochUsd": 0.22498273645517297,
-        "dayUsd": 50.621115702413924,
-        "yearUsd": 18476.707231381082
+        "epochUsd": 0.22573116712414898,
+        "dayUsd": 50.78951260293353,
+        "yearUsd": 18538.172100070737
       }
     },
     {
@@ -61,9 +61,9 @@
         "epochEth": 0.000042678,
         "dayEth": 0.00960255,
         "yearEth": 3.5049307499999998,
-        "epochUsd": 0.068774492536038,
-        "dayUsd": 15.47426082060855,
-        "yearUsd": 5648.1051995221205
+        "epochUsd": 0.069003278709894,
+        "dayUsd": 15.52573770972615,
+        "yearUsd": 5666.8942640500445
       }
     },
     {
@@ -76,9 +76,9 @@
         "epochEth": 0.000042678,
         "dayEth": 0.00960255,
         "yearEth": 3.5049307499999998,
-        "epochUsd": 0.068774492536038,
-        "dayUsd": 15.47426082060855,
-        "yearUsd": 5648.1051995221205
+        "epochUsd": 0.069003278709894,
+        "dayUsd": 15.52573770972615,
+        "yearUsd": 5666.8942640500445
       }
     },
     {
@@ -91,9 +91,9 @@
         "epochEth": 0.000042678,
         "dayEth": 0.00960255,
         "yearEth": 3.5049307499999998,
-        "epochUsd": 0.068774492536038,
-        "dayUsd": 15.47426082060855,
-        "yearUsd": 5648.1051995221205
+        "epochUsd": 0.069003278709894,
+        "dayUsd": 15.52573770972615,
+        "yearUsd": 5666.8942640500445
       }
     },
     {
@@ -106,9 +106,9 @@
         "epochEth": 0.000014226,
         "dayEth": 0.0032008500000000003,
         "yearEth": 1.1683102500000002,
-        "epochUsd": 0.022924830845346002,
-        "dayUsd": 5.158086940202851,
-        "yearUsd": 1882.7017331740406
+        "epochUsd": 0.023001092903298,
+        "dayUsd": 5.17524590324205,
+        "yearUsd": 1888.9647546833487
       }
     },
     {
@@ -121,9 +121,9 @@
         "epochEth": 0.000014226,
         "dayEth": 0.0032008500000000003,
         "yearEth": 1.1683102500000002,
-        "epochUsd": 0.022924830845346002,
-        "dayUsd": 5.158086940202851,
-        "yearUsd": 1882.7017331740406
+        "epochUsd": 0.023001092903298,
+        "dayUsd": 5.17524590324205,
+        "yearUsd": 1888.9647546833487
       }
     },
     {
@@ -136,9 +136,9 @@
         "epochEth": 0.000014226,
         "dayEth": 0.0032008500000000003,
         "yearEth": 1.1683102500000002,
-        "epochUsd": 0.022924830845346002,
-        "dayUsd": 5.158086940202851,
-        "yearUsd": 1882.7017331740406
+        "epochUsd": 0.023001092903298,
+        "dayUsd": 5.17524590324205,
+        "yearUsd": 1888.9647546833487
       }
     },
     {
@@ -151,9 +151,9 @@
         "epochEth": 0.000014226,
         "dayEth": 0.0032008500000000003,
         "yearEth": 1.1683102500000002,
-        "epochUsd": 0.022924830845346002,
-        "dayUsd": 5.158086940202851,
-        "yearUsd": 1882.7017331740406
+        "epochUsd": 0.023001092903298,
+        "dayUsd": 5.17524590324205,
+        "yearUsd": 1888.9647546833487
       }
     },
     {
@@ -166,9 +166,9 @@
         "epochEth": 0.000014226,
         "dayEth": 0.0032008500000000003,
         "yearEth": 1.1683102500000002,
-        "epochUsd": 0.022924830845346002,
-        "dayUsd": 5.158086940202851,
-        "yearUsd": 1882.7017331740406
+        "epochUsd": 0.023001092903298,
+        "dayUsd": 5.17524590324205,
+        "yearUsd": 1888.9647546833487
       }
     },
     {
@@ -181,9 +181,9 @@
         "epochEth": 0.000014226,
         "dayEth": 0.0032008500000000003,
         "yearEth": 1.1683102500000002,
-        "epochUsd": 0.022924830845346002,
-        "dayUsd": 5.158086940202851,
-        "yearUsd": 1882.7017331740406
+        "epochUsd": 0.023001092903298,
+        "dayUsd": 5.17524590324205,
+        "yearUsd": 1888.9647546833487
       }
     }
   ],
@@ -571,7 +571,7 @@
           "miner": "6204",
           "name": "chainsight-oracle",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -579,7 +579,7 @@
           "miner": "6121",
           "name": "txlens",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -587,7 +587,7 @@
           "miner": "6220",
           "name": "verireceipt",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -595,7 +595,7 @@
           "miner": "6314",
           "name": "praman-compliance-miner",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -603,7 +603,7 @@
           "miner": "6255",
           "name": "a1-preflight",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         }
@@ -627,7 +627,7 @@
           "miner": "6204",
           "name": "chainsight-oracle",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -635,7 +635,7 @@
           "miner": "6121",
           "name": "txlens",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -643,7 +643,7 @@
           "miner": "6220",
           "name": "verireceipt",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -651,7 +651,7 @@
           "miner": "6314",
           "name": "praman-compliance-miner",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -659,7 +659,7 @@
           "miner": "6255",
           "name": "a1-preflight",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         }
@@ -683,7 +683,7 @@
           "miner": "6204",
           "name": "chainsight-oracle",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -691,7 +691,7 @@
           "miner": "6121",
           "name": "txlens",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -699,7 +699,7 @@
           "miner": "6220",
           "name": "verireceipt",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -707,7 +707,7 @@
           "miner": "6314",
           "name": "praman-compliance-miner",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         },
@@ -715,7 +715,7 @@
           "miner": "6255",
           "name": "a1-preflight",
           "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x39D2bae5EAedA9283535dDC98",
           "value": null,
           "signal": null
         }
