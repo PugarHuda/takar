@@ -71,7 +71,8 @@ ${items.map((a) => `  <entry><title>${x(a.title)}</title><id>${SITE}/${x(a.file)
 </feed>
 `);
   // Push as well as pull: this run's alerts to a Discord or Slack incoming webhook, if one is set.
-  const hook = process.env.TAKAR_ALERT_WEBHOOK, fresh = items.filter((a) => a.at === run);
+  // The latest desk run's alerts (so `desks.mjs alerts` re-sends them, and nothing older is repeated).
+  const hook = process.env.TAKAR_ALERT_WEBHOOK, fresh = items.filter((a) => a.at === log.at(-1)?.at);
   if (!hook || !fresh.length) return;
   const text = fresh.map((a) => `**${a.title}**\n${a.detail}\n<${SITE}/${a.file}>`).join("\n\n").slice(0, 1900);
   return fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: text, text }), signal: AbortSignal.timeout(15_000) })

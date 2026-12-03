@@ -12,6 +12,7 @@
 :root { --paper:#EEF1EF; --sheet:#F8FAF9; --ink:#17222B; --muted:#55656F; --rule:#8FA6B5; --rule-soft:#D3DDE2; --accent:#9A6A00; --bad:#B33A2E; --link:#1F5C8A; }
 @media (prefers-color-scheme: dark) { :root { --paper:#121A1F; --sheet:#1B252B; --ink:#E3EAEE; --muted:#9AABB5; --rule:#4F6573; --rule-soft:#2C3A42; --accent:#E0B341; --bad:#E3705F; --link:#7FB6E0; } }
 * { box-sizing: border-box; }
+@media (max-width:700px) { table { display:block; max-width:100%; overflow-x:auto; } } code { overflow-wrap:anywhere; }
 body { margin:0; background:var(--paper); color:var(--ink); font:400 1rem/1.55 "Atkinson Hyperlegible", system-ui, sans-serif; }
 a { color:var(--link); text-underline-offset:2px; }
 .wrap { max-width:980px; margin:0 auto; padding:0 16px 48px; }
@@ -61,7 +62,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const docEl = document.getElementById("doc"), dl = document.getElementById("dl");
 // marked renders the dossier's own Markdown; raw HTML in it is escaped first.
 const render = (md) => {
-  docEl.innerHTML = marked.parse(esc(md).replace(/&gt;/g, ">"));
+  docEl.innerHTML = marked.parse(esc(md).replace(/&gt;/g, ">").replace(/^(#{1,5}) /gm, "#$1 ")); // one h1 per page: the dossier's headings sit under it
   // Links come from miners' records: only http(s) and relative links survive.
   docEl.querySelectorAll("a").forEach((a) => { if (!/^(https?:|\/|[a-z0-9#])/i.test(a.getAttribute("href") ?? "") || /^(javascript|data|vbscript):/i.test(a.getAttribute("href") ?? "")) a.removeAttribute("href"); a.rel = "noopener"; });
 };
