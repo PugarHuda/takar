@@ -1,0 +1,131 @@
+{
+  "title": "Order packet for Countersign: release-path test, Finlandia (Takar Trade Assurance, TakarSettle6 deal 2)",
+  "prepared_at": "2026-12-03T15:00:00Z",
+  "note": "Fields marked illustrative are not real-world records: the order and the supplier are a demo, the amount is test USDC scaled 1:12,400. The ship, its identifiers, the port authority's record, the Telegraph checks, the contract, the wallets and the signatures are real.",
+  "takar_deal": {
+    "contract": "0x789844606ca3c8693E2cEbf2e1B065314F1E8013",
+    "contract_name": "TakarSettle6 (Sourcify exact match)",
+    "chain": "eip155:11155111",
+    "deal_id": 2,
+    "buyer_wallet": "0x8Aa8e7aF1758f4239a07D78B523205a3BA08664d",
+    "supplier_wallet": "0xf95f01c73b3ce68473B0FF48643367fD5443244e",
+    "state": "settled: arrival recorded, buyer silent through its 30-minute window, payment released automatically",
+    "timeline": {
+      "open": "https://sepolia.etherscan.io/tx/0xc8591378cd8564c300ee186f9a6a70f2dd087ef476b5ab32caea141799ffc368",
+      "arrival_recorded": "https://sepolia.etherscan.io/tx/0xd7c98205b20a045955a412f79f86c3dbce0215325a9d07c3e41b1db38358e214",
+      "auto_release": "https://sepolia.etherscan.io/tx/0xf3e1cf4f19144e403b616348ac1ad961e19cbbc79efdee8823295ec4f22c6f22"
+    },
+    "case_file": "https://takar-telegraph.vercel.app/receipts/trade-assurance/case-v6-2.md"
+  },
+  "purchase_order": {
+    "id": "PO-7781",
+    "illustrative": true,
+    "reused_from": "TakarSettle4 deal 2. The Finlandia order kept PO-7781 / INV-2026-1107 instead of new numbers; the deal id and the contract (verifyingContract in the signed documents) tell the two orders apart. MEGASTAR has no Helsinki calls until 14 Dec, so the same goods were delivered on Finlandia.",
+    "sku": "FKIT-1000 (illustrative)",
+    "description": "1,000 stainless fastener kits",
+    "quantity": 1000,
+    "unit": "kits",
+    "unit_price_usd": 12.4,
+    "incoterm": "DAP Helsinki West Harbour",
+    "delivery_deadline": "2026-11-30T23:59:00Z (for this demo; not in the on-chain terms)"
+  },
+  "supplier": {
+    "legal_name": "Harju Metal OÜ",
+    "jurisdiction": "EE",
+    "registration_number": null,
+    "illustrative": true
+  },
+  "invoice": {
+    "id": "INV-2026-1107",
+    "total_usd": 12400,
+    "units": 1000,
+    "unit": "kits"
+  },
+  "carrier": {
+    "operator": "Eckerö Line Ab Oy (the ship's agent in Portnet)",
+    "vessel": "FINLANDIA",
+    "imo": "9214379",
+    "mmsi": "230628000",
+    "call_sign": "OJPP",
+    "route": "Tallinn (EETLL) → Helsinki West Harbour (FIHEL, area LS, berth LJ8)",
+    "booking_reference": "EL-BKG-PO7781 (illustrative)",
+    "trailer_id": "EE-TRL-7781 (illustrative)"
+  },
+  "arrival_evidence": {
+    "port_call_id": 3403830,
+    "port_authority_source": "https://meri.digitraffic.fi/api/port-call/v1/port-calls?vesselName=FINLANDIA&from=2026-11-28T00:00:00Z",
+    "customs_reference": "0/758919",
+    "arrival_with_cargo": true,
+    "prev_port": "EETLL",
+    "ata": "2026-11-28T19:00:00Z",
+    "ata_source": "Port",
+    "atd": "2026-11-29T06:35:00Z",
+    "berth": "LJ8 Jätkän laituripaikka 8",
+    "ais_at_recording": {
+      "observed_at": "2026-11-29T02:24:43Z",
+      "position": [
+        60.14924,
+        24.911967
+      ],
+      "speed_knots": 0,
+      "miners": [
+        {
+          "miner": 8818818,
+          "signal": "0xa089bf08c75e45d9b9edaeaffa1d3c8bd9aaf6ccf5dc41046b55bafe8d4e2d5f"
+        },
+        {
+          "miner": 70068,
+          "signal": "0x08008a81aae938948c8a51de344992d05a4eae4b6630bb96922659bf29606b00"
+        }
+      ],
+      "note": "both relays carry the same broadcast, so AIS counts once; the port's own ATA is the second source"
+    },
+    "takar_arrival_receipt": "https://takar-telegraph.vercel.app/receipts/trade-assurance/arrival-v6-2-2026-11-29T02-27-25-751Z.json",
+    "link_to_shipment": "Real: port call 3403830 and its customs reference. Illustrative: the booking and trailer above, which tie the call to PO-7781. The buyer's receipt signs the port call id itself (below)."
+  },
+  "signed_documents": {
+    "domain": {
+      "name": "Takar Trade Assurance",
+      "version": "1",
+      "chainId": 11155111,
+      "verifyingContract": "0x789844606ca3c8693E2cEbf2e1B065314F1E8013"
+    },
+    "goods_received_note": {
+      "type": "GoodsReceiptV2",
+      "signer": "0x8Aa8e7aF1758f4239a07D78B523205a3BA08664d",
+      "message": {
+        "dealId": 2,
+        "po": "PO-7781",
+        "invoice": "INV-2026-1107",
+        "acceptedUnits": 1000,
+        "rejectedUnits": 0,
+        "note": "GRN-5602 for PO-7781 and INV-2026-1107: 1000 units x USD 12.40 = USD 12,400.00, goods received 1000 units in good order off Finlandia, Helsinki West Harbour, port call 3403830",
+        "portCallId": 3403830,
+        "receivedAt": 1795919400
+      },
+      "receivedAt_iso": "2026-11-29T02:30:00Z (after the port's ATA 2026-11-28T19:00Z; Takar refuses a receipt that predates it)",
+      "signature": "0x7ddf61be329b7a584714538daa5c6db6d1b2f16d951c169a7656a786b6fadc20715845124725d882a30075cb1890379763b5a71dff982d82a00be6eaeb6f25211c"
+    },
+    "supplier_invoice": {
+      "type": "Invoice",
+      "signer": "0xf95f01c73b3ce68473B0FF48643367fD5443244e",
+      "message": {
+        "dealId": 2,
+        "invoice": "INV-2026-1107",
+        "po": "PO-7781",
+        "units": 1000,
+        "unitPriceCents": 1240,
+        "totalCents": 1240000
+      },
+      "signature": "0x2f434c1784f89f28614d2d64e83969076d18d69239686840b7a71ae61835bbd1339be4faea5d416ff78e6410ae4657b84bc82ed93302a22904c04e5071bac0671c"
+    },
+    "verify_with": "ethers.verifyTypedData(domain, types, message, signature); types in lib/trade.mjs DOC_TYPES"
+  },
+  "po_7781_review_round": {
+    "what": "Countersign's signed HOLD memo for PO-7781, verified by Takar (digest recomputed, signer 0x7730…6d5E pinned, PO matched) and used as an input to TakarSettle4 deal 2; the round went to REVIEW",
+    "case_file": "https://takar-telegraph.vercel.app/receipts/trade-assurance/case-v4-2.md",
+    "memo": "https://github.com/PugarHuda/takar/blob/main/receipts/countersign/commodities-2026-11-28-68f708ed.json",
+    "round_receipt": "https://takar-telegraph.vercel.app/receipts/trade-assurance/deal-2-2026-11-29T02-32-47-801Z.json",
+    "page": "https://takar-telegraph.vercel.app/trade.html"
+  }
+}
