@@ -78,7 +78,7 @@ Takar offers that check once, for any intent and any app:
 | Public record of every call | [feed schema](https://sepolia.easscan.org/schema/view/0xe0bad453487eee9668996b592e5cc85d5945dd5e07125f20feec4cf65b224513), `GET /api/feed` | Each second opinion is an EAS attestation as it happens: intent, both miners and signals, verdict, the fields that differed, the caller's self-declared `client`. Usage and disagreements are counted from the chain, not our logs. |
 | For miner operators | `GET /api/miner?id=<id or slug>` (`&format=svg` for a README badge) | Why a miner scored what it scored: per-epoch scores and failure reasons, spot checks, status, its paid record, and a flag on every 0 that came with no reason (bounties#225). |
 | Drop-in for agents (no limit if you pay) | `npx -y takar-mcp` with `TAKAR_PAYER_KEY` set runs the same rules locally on your own Telegraph escrow (takar-mcp 0.7.0 on npm). Otherwise [`openapi.json`](https://takar-telegraph.vercel.app/openapi.json), `npx -y takar-mcp` (eleven tools, among them `second_opinion`, `chain_desk`, `trade_case`, `verify_countersign`, `miner_reputation`), and a [Minds Bazaar Skill](https://hellominds.ai) ("Takar Second Opinion") | An HTTP tool for Minds and any agent framework. |
-| Meta-miner | Takar Outcome (20261117) | When its own sources cannot settle a past event, it answers only if two other miners agree. It never asks itself. |
+| Meta-miner | Takar Outcome (6114, YAML id 20261117 until the node retired those on 2 Dec) | When its own sources cannot settle a past event, it answers only if two other miners agree. It never asks itself. |
 
 Watch it (1:38): [takar-telegraph.vercel.app/videos.html](https://takar-telegraph.vercel.app/videos.html). Try it: the board's "A second opinion for any Telegraph intent" box, or
 
@@ -228,7 +228,7 @@ TakarSettle4 (0x2A615f7D3E52e9Ee68AB8CaaE3385bcbACCB2aBd) adds escalation: once 
 
 ## Miner: Takar Outcome
 
-- Endpoint: `POST https://takar-outcome.vercel.app/api/resolve {"event": "..."}`. Registration YAML: `miner/takar-outcome.yaml`. Node id 20261117.
+- Endpoint: `POST https://takar-outcome.vercel.app/api/resolve {"event": "..."}`. Registration YAML: `miner/takar-outcome.yaml`. Node id 6114 (registration id; the YAML id 20261117 was retired on 2 Dec).
 - It uses four sources, in order:
   - **A settled Polymarket market.** An exact title match (ignoring a trailing "Resolution" or "Resolve this market"), or a dated fixture matched by slug, date and full event title. The market must be closed, with a final price of 0.99 or more.
   - **A published data series, for price and rate thresholds (since 22 Nov).** Bitcoin and Ether (Coinbase), S&P 500, WTI and Brent *spot*, US gasoline and US unemployment, from FRED, read by code with no model (`lib/numeric.mjs`). It does not take a deadline with no start date, a conditional, "again", a comparison with another series, oil without the word "spot" (futures can sit far from spot: Brent spot reached 138 in April 2026 while futures stayed under 100), or a window that was already past its threshold on day one. Within the series' margin of the threshold it answers `unresolved` (3% for crypto, 10% for "never crossed", since a daily close hides intraday wicks). FRED refuses data-centre IPs, so a GitHub Action copies FRED's own CSVs into `data/series/` daily and the miner reads that copy; an outage is answered `unresolved` with the reason.

@@ -1,5 +1,5 @@
-// GET /api/miner?id=20261117            -> why a Telegraph miner scored what it scored
-// GET /api/miner?id=20261117&format=svg -> a README badge
+// GET /api/miner?id=6114            -> why a Telegraph miner scored what it scored
+// GET /api/miner?id=6114&format=svg -> a README badge
 //
 // The scorer's own numbers (anjoman explorer), spot checks and node status, next to the
 // open EAS record of how the miner's paid answers held up. Free, read-only.

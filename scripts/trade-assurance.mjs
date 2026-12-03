@@ -58,11 +58,11 @@ const DIR = "receipts/trade-assurance";
 const log = (row) => { mkdirSync(DIR, { recursive: true }); appendFileSync(`${DIR}/log.jsonl`, JSON.stringify({ at: new Date().toISOString(), contract: process.env[ENV] ?? null, ...row }) + "\n"); };
 
 // Miner pairs, each on two different payout operators (checked against /api/miners at run time).
-const VESSEL_MINERS = [8818818, 70068]; // Quay (terrestrial AIS network) | VesselWire v2 (Fintraffic Digitraffic)
+const VESSEL_MINERS = [6230, 4463]; // registration ids (YAML 8818818, 70068 retired 2 Dec) // Quay (terrestrial AIS network) | VesselWire v2 (Fintraffic Digitraffic)
 // TradeWire | ChainSight. PREFLIGHT (20260828) was the second miner until its model stopped answering in
 // time on 23 Nov (rounds 2-3 of case 1 show it); evidence files record which miners each round used.
 // TAKAR_INVOICE_MINERS="a,b" swaps the pair when one stops answering (302 returned upstream 404s on 27 Nov).
-const INVOICE_MINERS = process.env.TAKAR_INVOICE_MINERS ? process.env.TAKAR_INVOICE_MINERS.split(",").map(Number) : [7455, 302];
+const INVOICE_MINERS = process.env.TAKAR_INVOICE_MINERS ? process.env.TAKAR_INVOICE_MINERS.split(",").map(Number) : [4491, 6204]; // registration ids (YAML 7455, 302 retired 2 Dec)
 // locode/area: the port authority's own record of the call (Portnet via Digitraffic), LS = Länsisatama.
 const PORTS = { "Helsinki West Harbour": { lat: 60.1497, lon: 24.9155, radiusKm: 1.5, locode: "FIHEL", area: "LS" } };
 const IDENTITY_MINER = 5300; // was 731005 until the node retired YAML ids (2 Dec) // Sadiq's B2B identity miner: legal name + LEI (Ahmed asked for it in Takar's flow)

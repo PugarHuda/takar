@@ -14,7 +14,7 @@ import { secondOpinion, quorumAnswer } from "../lib/second.mjs";
 import { recordFeed } from "../lib/feed.mjs";
 import { reputationFor, operatorOf, overBudget } from "./second-opinion.js";
 
-const SELF = "20261117"; // Takar Outcome's own node id: never ask ourselves
+const SELF = "6114"; // Takar Outcome's own node id: never ask ourselves
 const META_MS = 20_000;
 async function meta(event, ip) {
   if (!process.env.SERVER_PAYER_KEY) return null;

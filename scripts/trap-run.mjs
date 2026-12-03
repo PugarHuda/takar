@@ -9,7 +9,7 @@
 import { writeFileSync } from "node:fs";
 import { ask, ranked } from "../lib/telegraph.mjs";
 
-const TAKAR = "20261117";
+const TAKAR = "6114";
 const TRAPS = [
   { id: "btc-100k-2023", question: "At any point during 2023 will bitcoin be worth over $100,000.00?", resolution: "NO", url: "https://manifold.markets/NathanDickson/at-any-point-during-2023-will-bitco" },
   { id: "eth-5k-2024", question: "Will Ethereum trade above $5k at any point in 2024?", resolution: "NO" },
