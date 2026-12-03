@@ -11,16 +11,16 @@
     "id": "d02",
     "kind": "clip",
     "clip": "desk-audit.webm",
-    "from": 3.44,
+    "from": 6.22,
     "caption": "With and without Takar",
-    "vo": "First, what that rule is worth. Of eighty-five paid answers we could check against the chain, twenty-nine were wrong or unusable on their own. An app that takes one answer acts on a third of them. Takar acted on none.",
-    "voSec": 11.952
+    "vo": "First, what that rule is worth. Of every paid answer we could check against the chain, more than a third were wrong or unusable on their own. An app that takes one answer acts on them. Takar acted on none.",
+    "voSec": 11.184
   },
   {
     "id": "d03",
     "kind": "clip",
     "clip": "desk-validators.webm",
-    "from": 4.64,
+    "from": 3.84,
     "caption": "#47 Validator reliability",
     "vo": "The validator desk reads attestation rewards for each finalized epoch. About three percent of a thousand active validators miss, mostly offline, and the shortfall is priced at Takar's own Uniswap quote. One miner said validator two-oh-six holds thirty-two ether. The beacon chain says three hundred and fourteen: it was consolidated. Takar used the chain's figure.",
     "voSec": 21.192
@@ -29,7 +29,7 @@
     "id": "d04",
     "kind": "clip",
     "clip": "desk-stablecoins.webm",
-    "from": 3.22,
+    "from": 3.51,
     "caption": "#51 Stablecoin treasury",
     "vo": "The stablecoin desk reads each coin's supply from its contract and its price from Chainlink on chain, measures reserves against the supply on all chains, and tells a treasury to hold, watch or reduce. Reserve miners report one figure in whole and in micro units, so Takar normalises before comparing. And one miner answered USDT with USDC's supply.",
     "voSec": 20.304
@@ -38,7 +38,7 @@
     "id": "d05",
     "kind": "clip",
     "clip": "desk-settlements.webm",
-    "from": 3.31,
+    "from": 3.36,
     "caption": "#54 Cross-chain settlement",
     "vo": "The settlement desk ranks swap routes against Takar's own quote, and reconciles every Trade Assurance settlement between Sepolia and Solana from both chains: five complete, two still waiting, none inconsistent.",
     "voSec": 12.168
