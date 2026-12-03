@@ -121,7 +121,15 @@ document.getElementById("any").addEventListener("submit", async (ev) => {
   try {
     const url = `api/dossier?mine=${encodeURIComponent(mine)}&format=md`;
     const r = await fetch(url);
-    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error ?? r.status);
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      if (j.candidates?.length) { // a district name: let the user pick one of its recorded sites
+        docEl.innerHTML = `<p>${esc(j.error)}:</p><p>${j.candidates.map((c) => `<button type="button" class="pick" data-n="${esc(c)}">${esc(c)}</button>`).join(" ")}</p>`;
+        docEl.querySelectorAll("button.pick").forEach((b) => b.onclick = () => { document.getElementById("mine").value = b.dataset.n; ev.target.requestSubmit(); });
+        return;
+      }
+      throw new Error(j.error ?? r.status);
+    }
     render(await r.text());
     dl.innerHTML = `Download: <a href="${esc(url)}">Markdown</a> · <a href="api/dossier?mine=${encodeURIComponent(mine)}">JSON</a>`;
     document.querySelectorAll("nav.mines button").forEach((b) => b.setAttribute("aria-pressed", "false"));

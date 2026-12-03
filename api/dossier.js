@@ -30,6 +30,11 @@ export default async function handler(req, res) {
       out = process.env.TAKAR_SIGNING_KEY ? { ...g.doc, attestation: signDoc(g.doc, process.env.TAKAR_SIGNING_KEY) } : g.doc;
       cache.set(k, { at: Date.now(), out });
     } catch (err) {
+      // A district name (e.g. Charters Towers) matches several recorded sites: offer them instead of failing.
+      const names = [...String(err.message).matchAll(/\\?"name\\?":\\?"([^"\\]+)/g)].map((m) => m[1]);
+      if (/ambiguous_site/.test(err.message) && names.length) {
+        return res.status(409).json({ error: `"${mine}" matches several recorded sites; pick one`, candidates: [...new Set(names)].slice(0, 12) });
+      }
       return res.status(502).json({ error: String(err.message).slice(0, 200) });
     }
   }
