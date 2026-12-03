@@ -1,0 +1,58 @@
+[
+  {
+    "id": "d01",
+    "kind": "title",
+    "title": "Takar chain desks",
+    "subtitle": "Validators · stablecoin treasury · cross-chain settlement",
+    "vo": "These are Takar's chain desks, for use cases forty-seven, fifty-one and fifty-four. Same rule as everywhere in Takar: every figure comes from two Telegraph miners on different operators, and is checked against the chain Takar reads itself.",
+    "voSec": 13.416
+  },
+  {
+    "id": "d02",
+    "kind": "clip",
+    "clip": "desk-audit.webm",
+    "from": 0,
+    "caption": "With and without Takar",
+    "vo": "First, what that rule is worth. Of eighty-five paid answers we could check against the chain, twenty-nine were wrong or unusable on their own. An app that takes one answer acts on a third of them. Takar acted on none.",
+    "voSec": 11.952
+  },
+  {
+    "id": "d03",
+    "kind": "clip",
+    "clip": "desk-validators.webm",
+    "from": 0,
+    "caption": "#47 Validator reliability",
+    "vo": "The validator desk reads attestation rewards for each finalized epoch. About three percent of a thousand active validators miss, mostly offline, and the shortfall is priced at Takar's own Uniswap quote. One miner said validator two-oh-six holds thirty-two ether. The beacon chain says three hundred and fourteen: it was consolidated. Takar used the chain's figure.",
+    "voSec": 21.192
+  },
+  {
+    "id": "d04",
+    "kind": "clip",
+    "clip": "desk-stablecoins.webm",
+    "from": 0,
+    "caption": "#51 Stablecoin treasury",
+    "vo": "The stablecoin desk reads each coin's supply from its contract, checks reserves, peg and exit depth, and tells a treasury to hold, watch or reduce. Reserve miners report the same figure in whole and in micro units, so Takar normalises before comparing. And one miner answered USDT with USDC's supply.",
+    "voSec": 18.24
+  },
+  {
+    "id": "d05",
+    "kind": "clip",
+    "clip": "desk-settlements.webm",
+    "from": 0,
+    "caption": "#54 Cross-chain settlement",
+    "vo": "The settlement desk ranks swap routes against Takar's own quote, and reconciles every Trade Assurance settlement between Sepolia and Solana from both chains: five complete, two still waiting, none inconsistent.",
+    "voSec": 12.168
+  },
+  {
+    "id": "d06",
+    "kind": "card",
+    "title": "Runs on its own, reported upstream",
+    "bullets": [
+      "Every hour from GitHub Actions, its own testnet wallet",
+      "Wrong answers reported: telegraphprotocol/bounties #252–255",
+      "takar-telegraph.vercel.app/desks.html"
+    ],
+    "vo": "The desks run every hour on their own, and every wrong answer they caught has been reported upstream, so the miners can fix it. Takar: never act on one answer.",
+    "voSec": 8.784
+  }
+]

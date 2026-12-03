@@ -1,5 +1,6 @@
 // Trade Assurance video: voice-over + clip recording.
-//   node make-trade.mjs vo     -> public/vo/<id>.mp3 via edge-tts, writes src-trade-scenes.json with voSec
+//   node make-trade.mjs vo [trade|desk] -> public/vo/<id>.mp3 via edge-tts, writes src-<set>-scenes.json with voSec
+//   node make-trade.mjs desks  -> records public/desk-*.webm, one pan per section of desks.html (Desks composition)
 //   node make-trade.mjs clips  -> records public/trade-*.webm from the live page, each as long as its scene
 // Then: npx remotion render src/index.jsx Trade out/trade.mp4 --codec h264
 import { execFileSync } from "node:child_process";
@@ -12,14 +13,43 @@ const TX = "https://eth-sepolia.blockscout.com/tx/0x78876aca83f2827a587d7dadafe1
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const PAD = 0.8; // must match index.jsx
 
+if (process.argv[2] === "desks") {
+  // One clip per section of desks.html, panned from its heading to its end over the scene's length.
+  const scenes = JSON.parse(readFileSync("src-desk-scenes.json", "utf8")).filter((s) => s.clip);
+  const b = await chromium.launch({ executablePath: CHROME, headless: true });
+  mkdirSync("rec", { recursive: true });
+  for (const s of scenes) {
+    const id = s.clip.replace(/^desk-|\.webm$/g, "");
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: "rec", size: { width: 1280, height: 720 } } });
+    const p = await ctx.newPage();
+    const ms = (s.voSec + PAD + 1.5) * 1000;
+    await p.goto("https://takar-telegraph.vercel.app/desks.html", { waitUntil: "networkidle" });
+    await p.waitForTimeout(2000);
+    const [top, bottom] = await p.$eval("#" + id, (e) => { const r = e.getBoundingClientRect(); return [r.top + scrollY - 20, r.bottom + scrollY - innerHeight]; });
+    await p.evaluate((y) => scrollTo(0, y), top);
+    await p.waitForTimeout(1500);
+    await p.evaluate(([a, z, d]) => new Promise((done) => {
+      const t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / d); scrollTo(0, a + (z - a) * (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2)); k < 1 ? requestAnimationFrame(step) : done(); };
+      requestAnimationFrame(step);
+    }), [top, Math.max(top, bottom), ms - 3000]);
+    await p.waitForTimeout(1500);
+    const v = p.video(); await ctx.close();
+    renameSync(await v.path(), "public/" + s.clip);
+    console.log(s.clip, (ms / 1000).toFixed(1), "s");
+  }
+  await b.close();
+}
+
 if (process.argv[2] === "vo") {
-  const scenes = JSON.parse(readFileSync("trade-scenes.json", "utf8"));
+  const set = process.argv[3] || "trade";
+  const scenes = JSON.parse(readFileSync(`${set}-scenes.json`, "utf8"));
   for (const s of scenes) {
     execFileSync("python", ["-m", "edge_tts", "-v", VOICE, "--rate=+4%", "-t", s.vo, "--write-media", `public/vo/${s.id}.mp3`]);
     s.voSec = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", `public/vo/${s.id}.mp3`]).toString().trim());
     console.log(s.id, s.voSec.toFixed(1), "s");
   }
-  writeFileSync("src-trade-scenes.json", JSON.stringify(scenes, null, 2) + "\n");
+  writeFileSync(`src-${set}-scenes.json`, JSON.stringify(scenes, null, 2) + "\n");
   console.log("total", scenes.reduce((a, s) => a + s.voSec + PAD, 0).toFixed(0), "s");
 }
 

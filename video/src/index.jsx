@@ -2,6 +2,7 @@ import React from "react";
 import { registerRoot, Composition, AbsoluteFill, Sequence, OffthreadVideo, Audio, staticFile, useCurrentFrame, interpolate, spring, useVideoConfig } from "remotion";
 import scenes from "../src-scenes.json";
 import tradeScenes from "../src-trade-scenes.json";
+import deskScenes from "../src-desk-scenes.json";
 
 const FPS = 30;
 const PAD = 0.8; // seconds of air after each voice line
@@ -89,5 +90,6 @@ registerRoot(() => (
   <>
     <Composition id="Takar" component={Takar} defaultProps={{ scenes }} durationInFrames={total(scenes)} fps={FPS} width={1920} height={1080} />
     <Composition id="Trade" component={Takar} defaultProps={{ scenes: tradeScenes }} durationInFrames={total(tradeScenes)} fps={FPS} width={1920} height={1080} />
+    <Composition id="Desks" component={Takar} defaultProps={{ scenes: deskScenes }} durationInFrames={total(deskScenes)} fps={FPS} width={1920} height={1080} />
   </>
 ));
