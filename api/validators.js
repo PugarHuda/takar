@@ -16,8 +16,10 @@ const get = async (p, body) => {
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Content-Type", "application/json");
-  const ids = [...new Set(String(req.query?.ids ?? "").split(",").map((s) => s.trim()).filter(Boolean))];
-  if (!ids.length || ids.length > 50 || !ids.every((i) => /^\d{1,8}$/.test(i))) return res.status(400).json({ error: "ids: 1 to 50 validator indices, comma separated" });
+  const raw = String(req.query?.ids ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (!raw.every((i) => /^\d{1,8}$/.test(i))) return res.status(400).json({ error: "ids: 1 to 50 validator indices, comma separated" });
+  const ids = [...new Set(raw.map((i) => String(Number(i))))]; // "007" is validator 7, as the beacon names it
+  if (!ids.length || ids.length > 50) return res.status(400).json({ error: "ids: 1 to 50 validator indices, comma separated" });
   try {
     const head = (await get("/eth/v1/beacon/headers/finalized")).data.header.message;
     const epoch = Math.floor(Number(head.slot) / 32) - 1; // the newest epoch whose rewards the public node still serves

@@ -30,6 +30,7 @@ call(9, "tools/call", { name: "verify_signal", arguments: { hash: "0xe65167ca4a3
 call(10, "tools/call", { name: "verify_countersign", arguments: { memo: "commodities-2026-11-23-3435f1fa", po: "PO-7781" } });
 call(11, "tools/call", { name: "chain_desk", arguments: { desk: "audit" } });
 call(12, "tools/call", { name: "chain_desk", arguments: { desk: "../secrets" } });
+call(13, "tools/call", { name: "chain_desk", arguments: { desk: "validators", ids: "206, 6" } });
 child.stdin.end();
 await new Promise((r) => child.on("exit", r));
 const by = Object.fromEntries(frames.map((f) => [f.id, f]));
@@ -45,4 +46,5 @@ assert.equal(JSON.parse(by[9].result.content[0].text).matches, true, "a signal h
 assert.equal(JSON.parse(by[10].result.content[0].text).state, "unusable", "a valid memo about another order cannot decide this one");
 assert.equal(JSON.parse(by[11].result.content[0].text).summary.wrongUsedByTakar, 0, "the audit: no wrong answer reached a decision");
 assert.equal(by[12].result.isError, true, "only the four desks are served");
-console.log("takar-mcp: 16 checks ok (4 offline, 12 live)");
+assert.equal(JSON.parse(by[13].result.content[0].text).validators.length, 2, "ids with spaces check two validators live");
+console.log("takar-mcp: 17 checks ok (4 offline, 13 live)");

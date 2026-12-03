@@ -61,7 +61,7 @@ code { font-size:.85em; word-break:break-all; }
 <script>
 document.getElementById("vq").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const out = document.getElementById("vq-out"), ids = document.getElementById("vq-ids").value.replace(/s+/g, "");
+  const out = document.getElementById("vq-out"), ids = document.getElementById("vq-ids").value.replace(/\s+/g, "");
   out.textContent = "Reading the beacon chain…";
   try {
     const r = await fetch("api/validators?ids=" + encodeURIComponent(ids)), j = await r.json();

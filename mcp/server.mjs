@@ -286,8 +286,8 @@ const CALLS = {
     const d = String(desk ?? "");
     if (!["validators", "stablecoins", "settlements", "audit"].includes(d)) throw new Error("desk must be validators, stablecoins, settlements or audit");
     if (ids != null && d === "validators") {
-      const list = String(ids).replace(/s+/g, "");
-      if (!/^d{1,8}(,d{1,8}){0,49}$/.test(list)) throw new Error("ids: up to 50 validator indices, comma separated");
+      const list = String(ids).replace(/\s+/g, "");
+      if (!/^\d{1,8}(,\d{1,8}){0,49}$/.test(list)) throw new Error("ids: up to 50 validator indices, comma separated");
       return getJson(`${SITE}/api/validators?ids=${list}`);
     }
     const r = await getJson(`${SITE}/receipts/desks/${d === "audit" ? "with-without" : `${d}-latest`}.json`);
