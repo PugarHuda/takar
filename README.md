@@ -16,7 +16,7 @@ Built for Telegraph Hackathon Season II, which pays cash prizes. One repo covers
 | Takar Settle v2, conditional escrow and drought cover (two-miner quorum, NASA POWER check, dispute window) | Apps, **Missions 14** Web3 & DeFi and **06** Resources & Agriculture | `onchain/`, `scripts/settle.mjs` |
 | Takar Outcome miner | Miners, EVENT_OUTCOME_RESOLUTION_GENERAL | `api/resolve.js`, `lib/outcome.mjs` |
 | Takar Outcome evaluator (rejected by the network, kept as a negative result) | Evaluators, EVENT_OUTCOME_RESOLUTION | [`evaluator/`](evaluator/README.md) |
-| takar-mcp | MCP, three tools with no key or wallet | [`mcp/`](mcp/README.md), `npx -y takar-mcp` |
+| takar-mcp | MCP on npm (takar-mcp 0.7.0), eleven tools, no key or wallet needed to start | [`mcp/`](mcp/README.md), `npx -y takar-mcp` |
 
 Reviewers: start at [JUDGE.md](JUDGE.md), which opens with what each app does **with and without** a second opinion.
 

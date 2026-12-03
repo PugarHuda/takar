@@ -1,6 +1,6 @@
 # takar-mcp
 
-Three tools for any MCP client (Claude Desktop, Claude Code, Cursor, and so on).
+Eleven tools for any MCP client (Claude Desktop, Claude Code, Cursor, and so on).
 There are no dependencies, no API key and no wallet.
 
 ```json
