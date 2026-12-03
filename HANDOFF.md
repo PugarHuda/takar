@@ -124,3 +124,9 @@ cek `status` + `status --v5`; kalau approvals sudah cukup dan `finalizesAt` lewa
 - #19/#20 (OpenClaw & Hermes) diklaim + `integrations/`. Publish npm: workflow `publish-mcp.yml` (Trusted Publishing) — **mas Huda** aktifkan trusted publisher di npmjs.com. Demo Hermes butuh API key LLM.
 - Platform submission S2 belum diumumkan (Samad, 27 Nov) — pantau #announcements.
 - CDP proxy: `scratchpad/pw/cdp-proxy.mjs` (sekali Allow), skrip di `scratchpad/pw/`.
+
+## 11. Update 3 Des (deadline S2 diperpanjang ke 3 Des 23:59 UTC; form submit dibuka di anjoman SETELAH deadline)
+
+- **Chain desks** (#47 / #51 / #54, ditag Ahmed): `scripts/desks.mjs validators|stablecoins|settlements`, aturan di `lib/desks.mjs` (+ `desks.test.mjs`, 23 cek), halaman `desks.html`, receipts `receipts/desks/`. Validators = satu epoch finalized per run (node beacon publik tidak simpan state lama), jalankan ulang untuk menambah snapshot.
+- Temuan: ChainSight 6204 jawab 32 ETH untuk validator 206 (314 ETH, konsolidasi); reserve miner beda unit (whole vs micro); pertanyaan supply "all chains" dijawab angka Ethereum; tsup-circle 4126 jawab USDT dengan angka USDC; 5 settlement Sepolia↔Solana complete, 2 incomplete (v6-0 MEGASTAR).
+- Discord 3 Des: Anthony dapat paket Finlandia (`receipts/countersign/packet-finlandia-v6-2.json`), tunggu memo signed-nya → verifikasi dengan `check --countersign-file`. AJ dapat hash lengkap Cachet. IMPRINT dibalas. Klaim #47/#51/#54 di #hackathon + update di thread Takar. Duong.D (Naysayer) belum balas.
