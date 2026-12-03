@@ -31,9 +31,9 @@ let opMap;
 const operatorOf = async () => { if (!opMap) { const l = await fetch(`${NODE}/api/miners`).then((x) => x.json()); opMap = new Map(l.map((x) => [String(x.id), x.fee_address ?? x.wallet_address ?? null])); } return (id) => opMap.get(String(id)) ?? null; };
 /** Two miners on different operators, compared on `field` only. Kept small: what was asked, who answered, the signals. */
 async function two(intent, params, field, unit, maxAsks = 4) {
-  const so = await secondOpinion({ intent, params }, { ask: (a) => ask({ ...a, run, unit }), ranked, operatorOf: await operatorOf(), strictOperators: true, maxAsks, maxUsd: maxAsks * 0.01, unit, fields: [field] })
+  const so = await secondOpinion({ intent, params }, { ask: (a) => ask({ ...a, run, unit }), ranked, operatorOf: await operatorOf(), strictOperators: true, maxAsks: maxAsks + 1, maxUsd: (maxAsks + 1) * 0.01, unit, fields: [field], escalate: true })
     .catch((e) => ({ verdict: "error", why: e.message, answers: [] }));
-  return { intent, params, verdict: so.verdict, why: so.why ?? null, costUsd: so.costUsd ?? 0,
+  return { intent, params, verdict: so.verdict, why: so.why ?? null, costUsd: so.costUsd ?? 0, escalation: so.escalation ?? null,
     answers: so.answers.map((a) => ({ miner: a.miner?.id ?? null, name: a.miner?.name ?? null, usable: a.usable, why: a.why ?? null, value: a.result?.[field] ?? null, signal: a.signal ?? null })) };
 }
 const usableValues = (t) => t.answers.filter((a) => a.usable && a.value != null).map((a) => Number(a.value));

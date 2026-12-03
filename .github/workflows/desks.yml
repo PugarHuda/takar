@@ -1,0 +1,36 @@
+name: chain-desks
+# Takar chain desks, continuously: the validator desk every hour (one finalized epoch, two paid checks
+# against the beacon chain), the stablecoin and settlement desks every six hours. Paid asks come from a
+# dedicated burner wallet with its own Telegraph escrow (secret TAKAR_DESK_KEY, testnet only).
+on:
+  schedule:
+    - cron: "17 * * * *"
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      desk: { description: "validators | stablecoins | settlements", default: "validators" }
+permissions:
+  contents: write
+concurrency: { group: chain-desks, cancel-in-progress: false }
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    env:
+      AGENT_PRIVATE_KEY: ${{ secrets.TAKAR_DESK_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --omit=dev || npm ci
+      - name: run
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then desks="${{ inputs.desk }}"
+          elif [ "${{ github.event.schedule }}" = "47 */6 * * *" ]; then desks="stablecoins settlements"
+          else desks="validators"; fi
+          for d in $desks; do node scripts/desks.mjs $d --check 2 || echo "desk $d failed"; done
+      - run: |
+          git config user.name "takar-desks"
+          git config user.email "takar-desks@users.noreply.github.com"
+          git add receipts/desks receipts/ledger.jsonl
+          git commit -m "desk snapshot" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
