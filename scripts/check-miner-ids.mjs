@@ -13,9 +13,9 @@ const USED = [
   ["5300", "B2B_IDENTITY_ENRICHMENT_GENERAL", "identity (Counterproof)"],
   ["5298", "SANCTIONS_SCREENING_MATCH_GENERAL", "sanctions (Counterproof)"],
   ["6230", "VESSEL_TELEMETRY_VERIFY_GENERAL", "AIS (Quay)"],
-  ["4463", "VESSEL_TELEMETRY_VERIFY_GENERAL", "AIS (VesselWire)"],
+  ["5047", "VESSEL_TELEMETRY_VERIFY_GENERAL", "AIS (VesselWire v2)"],
   ["4491", "INVOICE_LEDGER_RECONCILE_GENERAL", "invoice (TradeWire)"],
-  ["6204", "INVOICE_LEDGER_RECONCILE_GENERAL", "invoice (ChainSight)"],
+  ["6314", "INVOICE_LEDGER_RECONCILE_GENERAL", "invoice (Praman)"],
 ];
 
 let bad = 0;
