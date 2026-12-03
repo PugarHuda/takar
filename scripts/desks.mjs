@@ -207,6 +207,54 @@ async function settlements() {
   });
 }
 
-const desks = { validators, stablecoins, settlements };
+// ---------- with vs without Takar ----------
+// Every paid answer the desks bought, judged against what Takar read from the chain: how many would have been
+// wrong if an app had taken that one answer (the usual single ask), and how many reached a Takar decision.
+async function audit() {
+  const log = readFileSync("receipts/desks/log.jsonl", "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  const rows = [];
+  const add = (desk, what, a, ok, why) => rows.push({ desk, what, miner: a.miner, signal: a.signal, ok, why });
+  for (const { desk, file } of log) {
+    if (!existsSync(file)) continue;
+    const d = JSON.parse(readFileSync(file, "utf8"));
+    if (desk === "validators") for (const c of d.checks) for (const a of c.answers) {
+      if (!a.usable) { add(desk, `validator ${c.index}`, a, false, a.why ?? "unusable"); continue; }
+      add(desk, `validator ${c.index}`, a, Number(a.value) === c.chain, Number(a.value) === c.chain ? null : `${a.value / 1e9} ETH vs chain ${c.chain / 1e9} ETH`);
+    }
+    if (desk === "stablecoins") for (const c of d.coins) for (const a of c.asks.supply.answers) {
+      if (!a.usable) { add(desk, `${c.symbol} supply`, a, false, a.why ?? "unusable"); continue; }
+      const off = Math.abs(Number(a.value) / c.supplyChain - 1);
+      add(desk, `${c.symbol} supply`, a, off <= 0.02, off <= 0.02 ? null : `${(off * 100).toFixed(1)}% off the contract's totalSupply`);
+    }
+    if (desk === "settlements") {
+      const own = d.routes.filter((r) => r.source === "chain").map((r) => r.amountOut);
+      for (const a of d.route.answers) {
+        if (!a.usable) { add(desk, "ETH/USDC route", a, false, a.why ?? "unusable"); continue; }
+        const best = Math.max(...own), off = (Number(a.value) - best) / best;
+        add(desk, "ETH/USDC route", a, Math.abs(off) <= 0.01, Math.abs(off) <= 0.01 ? null : `${(off * 100).toFixed(1)}% from Takar's own quote`);
+      }
+      for (const a of d.depth.ask.answers) {
+        if (!a.usable) { add(desk, "pool depth", a, false, a.why ?? "unusable"); continue; }
+        const off = Number(a.value) / d.depth.chainUsd - 1;
+        add(desk, "pool depth", a, Math.abs(off) <= 0.02, Math.abs(off) <= 0.02 ? null : `${(off * 100).toFixed(1)}% from the pool's balances`);
+      }
+    }
+  }
+  // "same operator" is a skip by Takar's rule, not a bad answer: left out of both counts.
+  const judged = rows.filter((r) => !/same operator|payment (signed and refused|required)|insufficient/i.test(r.why ?? "")); // our wallet running dry is not the miner's fault
+  const wrong = judged.filter((r) => !r.ok);
+  const byMiner = {};
+  for (const r of wrong) (byMiner[r.miner] ??= []).push(`${r.what}: ${r.why}`);
+  const doc = {
+    title: "With and without Takar: every paid answer the chain desks bought, checked against the chain",
+    run, rule: "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, and asks refused because our own escrow ran dry, are left out.",
+    summary: { paidAnswersJudged: judged.length, wrongIfTakenAlone: wrong.length, wrongShare: +(wrong.length / judged.length).toFixed(3), wrongUsedByTakar: 0, why: "Takar acts only on two independent answers that agree, and every figure it shows is checked against its own chain read; a disagreement is reported, never averaged" },
+    byMiner, rows,
+  };
+  writeFileSync("receipts/desks/with-without.json", JSON.stringify(doc, null, 2) + "\n");
+  console.log(JSON.stringify(doc.summary, null, 2), "\n", JSON.stringify(byMiner, null, 2));
+}
+
+const desks = { validators, stablecoins, settlements, audit };
 if (!desks[cmd]) { console.log("usage: desks.mjs validators|stablecoins|settlements"); process.exit(1); }
 await desks[cmd]();

@@ -48,6 +48,7 @@ code { font-size:.85em; word-break:break-all; }
   <p class="lead">Three jobs a staking desk, a treasury and a settlement team pay for, done on Takar's rule: every figure is bought from two Telegraph miners run by different operators <em>and</em> read by Takar from the chain itself. A paid answer that contradicts the chain is shown and not used.</p>
   <p class="small">Live mainnet data (beacon chain, Ethereum, Uniswap v3), Telegraph answers paid in test USDC on Sepolia, settlements on Sepolia and Solana devnet. Positions in the treasury scenario are illustrative; every market figure is real. Raw files: <a href="receipts/desks/log.jsonl">receipts/desks/</a> · code: <a href="https://github.com/PugarHuda/takar/blob/main/scripts/desks.mjs">scripts/desks.mjs</a>, rules: <a href="https://github.com/PugarHuda/takar/blob/main/lib/desks.mjs">lib/desks.mjs</a> (tested offline).</p>
 
+  <section id="audit" aria-labelledby="a-h"><h2 id="a-h">With and without Takar</h2><div id="a">Loading…</div></section>
   <section id="validators" aria-labelledby="v-h"><h2 id="v-h">#47 Validator reliability</h2><div id="v">Loading…</div></section>
   <section id="stablecoins" aria-labelledby="s-h"><h2 id="s-h">#51 Stablecoin treasury</h2><div id="s">Loading…</div></section>
   <section id="settlements" aria-labelledby="x-h"><h2 id="x-h">#54 Cross-chain settlement</h2><div id="x">Loading…</div></section>
@@ -76,7 +77,7 @@ async function validators() {
   <p>${esc(v.method)}</p>
   <div class="kpis">${kpi(n(s.active), `active validators checked (indices ${v.sample.from}–${v.sample.from + v.sample.count - 1}; ${n(v.sample.inactive)} already exited)`)}${kpi(`${n(s.incidents)} <span class="small">(${n(s.rate * 100, 1)}%)</span>`, `missed attestations in epoch ${n(s.epoch)}`)}${kpi(`${n(s.lostEth, 6)} ETH`, `lost this epoch (${usd(s.exposure.epochUsd, 2)})`)}${kpi(usd(s.exposure.yearUsd), "a year if it persists (at Takar's own Uniswap price, " + usd(v.ethUsd, 2) + "/ETH)")}</div>
   <h3>Causes this epoch</h3><p>${Object.entries(s.causes).map(([k, c]) => `${esc(k)}: <b>${c}</b>`).join(" · ") || "none"}</p>
-  ${uniq.map((c) => `<div class="catch"><b>Caught:</b> miner ${esc(c.miner)} (${esc(c.name ?? "")}) answered validator ${esc(c.index)}'s effective balance as <b>${n(c.value / 1e9)} ETH</b>; the beacon chain says <b>${n(c.chain / 1e9)} ETH</b>${c.chain > 32e9 ? " (a consolidated, compounding validator: the 32 ETH figure looks like a pre-Pectra default)" : ""}. The other miner matched the chain, so the answer was not used. Signal ${sig(c.signal)}, epoch ${n(c.epoch)}.</div>`).join("")}
+  ${uniq.map((c) => `<div class="catch"><b>Caught:</b> miner ${esc(c.miner)} (${esc(c.name ?? "")}) answered validator ${esc(c.index)}'s effective balance as <b>${c.value * 1e9 === c.chain ? `${n(c.value)} (in ETH, where the schema asks for gwei)` : `${n(c.value / 1e9)} ETH`}</b>; the beacon chain says <b>${n(c.chain / 1e9)} ETH</b>${c.value * 1e9 !== c.chain && c.chain > 32e9 ? " (a consolidated, compounding validator: the 32 ETH figure looks like a pre-Pectra default)" : ""}. Takar used the beacon chain's figure, not this answer. Signal ${sig(c.signal)}, epoch ${n(c.epoch)}.</div>`).join("")}
   <h3>Every snapshot (one finalized epoch per run)</h3>
   <div class="wrap"><table><thead><tr><th>Run (UTC)</th><th>Epoch</th><th class="n">Incidents</th><th class="n">Rate</th><th class="n">Lost (ETH)</th><th>Paid checks vs beacon chain</th></tr></thead><tbody>
   ${files.filter(Boolean).map((f) => `<tr><td><a href="${esc(runs.find((r) => r.at === f.run)?.file ?? "")}">${esc(f.run.slice(0, 16).replace("T", " "))}</a></td><td>${n(f.epoch)}</td><td class="n">${n(f.summary.incidents)}</td><td class="n">${n(f.summary.rate * 100, 1)}%</td><td class="n">${n(f.summary.lostEth, 6)}</td><td class="small">${f.summary.paidChecks.map(esc).join("<br>")}</td></tr>`).join("")}
@@ -123,7 +124,17 @@ async function settlements() {
   <h3>What Telegraph's cross-chain miners said about the same settlement</h3>
   <p class="small">${answers(d.xchain)}<br>They cover mainnet bridges, not a Sepolia decision mirrored on Solana devnet, so Takar reads both chains itself. Run ${esc(d.run)}.</p>`;
 }
-for (const f of [validators, stablecoins, settlements]) f().catch((e) => { console.error(e); });
+async function audit() {
+  const d = await J("receipts/desks/with-without.json");
+  const s = d.summary;
+  document.getElementById("a").innerHTML = `
+  <div class="kpis">${kpi(n(s.paidAnswersJudged), "paid answers checked against the chain")}${kpi(`${n(s.wrongIfTakenAlone)} <span class="small">(${n(s.wrongShare * 100)}%)</span>`, "wrong or unusable if an app had taken that one answer")}${kpi(s.wrongUsedByTakar, "wrong answers that reached a Takar decision")}</div>
+  <div class="wrap"><table><thead><tr><th>Miner</th><th>What went wrong (count)</th></tr></thead><tbody>
+  ${Object.entries(d.byMiner).map(([m, w]) => `<tr><td>${esc(m)}</td><td class="small">${[...new Set(w)].map((x) => `${esc(x)} ×${w.filter((y) => y === x).length}`).join("<br>")}</td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="small">${esc(d.rule)} Reported upstream: <a href="https://github.com/telegraphprotocol/bounties/issues/252">#252</a> <a href="https://github.com/telegraphprotocol/bounties/issues/253">#253</a> <a href="https://github.com/telegraphprotocol/bounties/issues/254">#254</a> <a href="https://github.com/telegraphprotocol/bounties/issues/255">#255</a>. File: <a href="receipts/desks/with-without.json">with-without.json</a>.</p>`;
+}
+for (const f of [audit, validators, stablecoins, settlements]) f().catch((e) => { console.error(e); });
 </script>
 </body>
 </html>
