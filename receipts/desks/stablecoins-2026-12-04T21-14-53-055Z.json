@@ -1,0 +1,696 @@
+{
+  "title": "Stablecoin treasury: reserves, peg, exit liquidity and actions",
+  "run": "2026-12-04T21:14:53.055Z",
+  "method": "For each coin Takar reads its Ethereum supply from the token contract, its price from the Chainlink USD feed on Ethereum, and the exit depth of the USDC/USDT 0.01% Uniswap pool; the supply on all chains comes from DefiLlama, which sums each chain's own token contract. It then buys supply, attested reserve and price from two Telegraph miners on different operators. A paid figure that contradicts the chain is reported, not used. Reserves back every chain, so cover is the agreed reserve over the all-chain supply. Reserve figures are put in whole units before they are compared (miners answer in whole and in micro-units). REDUCE: reserve below the all-chain supply, or the Chainlink or a paid price outside $1 ± 0.5%. WATCH: a check could not be confirmed by two independent sources. HOLD: all confirmed.",
+  "scenario": "Illustrative treasury (the positions are a scenario; every market figure is live).",
+  "positions": [
+    {
+      "symbol": "USDC",
+      "usd": 12000000
+    },
+    {
+      "symbol": "USDT",
+      "usd": 9000000
+    },
+    {
+      "symbol": "PYUSD",
+      "usd": 4000000
+    }
+  ],
+  "summary": {
+    "actions": {
+      "USDC": "REDUCE",
+      "USDT": "WATCH",
+      "PYUSD": "WATCH"
+    },
+    "reserveOverEthereumSupply": {
+      "USDC": 1.5029,
+      "USDT": null,
+      "PYUSD": null
+    },
+    "reserveOverAllChains": {
+      "USDC": 0.9963,
+      "USDT": null,
+      "PYUSD": null
+    },
+    "chainlink": {
+      "USDC": 0.99972912,
+      "USDT": 0.99833402,
+      "PYUSD": 1.00005859
+    },
+    "allChainAnsweredWithEthereumFigure": {
+      "USDC": true,
+      "USDT": true,
+      "PYUSD": true
+    },
+    "atRiskUsd": 25000000,
+    "atRiskShare": 1,
+    "reasons": {
+      "USDC": [
+        "attested reserve is only 99.6% of the supply on all chains"
+      ],
+      "USDT": [
+        "the two reserve figures differ by 6.95%; the figures cover 103.4–111.1% of the supply on all chains"
+      ],
+      "PYUSD": [
+        "the two reserve figures differ by 17.68%; the figures cover 100.0–121.5% of the supply on all chains"
+      ]
+    },
+    "costUsd": 0.32
+  },
+  "book": {
+    "total": 25000000,
+    "atRisk": 25000000,
+    "atRiskShare": 1,
+    "rows": [
+      {
+        "symbol": "USDC",
+        "usd": 12000000,
+        "action": "REDUCE",
+        "reasons": [
+          "attested reserve is only 99.6% of the supply on all chains"
+        ],
+        "exitShare": 1
+      },
+      {
+        "symbol": "USDT",
+        "usd": 9000000,
+        "action": "WATCH",
+        "reasons": [
+          "the two reserve figures differ by 6.95%; the figures cover 103.4–111.1% of the supply on all chains"
+        ],
+        "exitShare": 0.5965535604395555
+      },
+      {
+        "symbol": "PYUSD",
+        "usd": 4000000,
+        "action": "WATCH",
+        "reasons": [
+          "the two reserve figures differ by 17.68%; the figures cover 100.0–121.5% of the supply on all chains"
+        ],
+        "exitShare": null
+      }
+    ]
+  },
+  "coins": [
+    {
+      "symbol": "USDC",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "supplyChain": 45352005860.94319,
+      "allChains": {
+        "supply": 68410718712.66046,
+        "chains": 165,
+        "source": "https://stablecoins.llama.fi/stablecoin/2"
+      },
+      "oracle": {
+        "feed": "0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6",
+        "price": 0.99972912,
+        "updatedAt": "2026-12-04T05:03:47.000Z"
+      },
+      "allChain": [
+        45352005861,
+        45352005860.94319
+      ],
+      "allChainIsEthereum": true,
+      "reserves": [
+        68160000000,
+        73956687701,
+        68305708126.50795
+      ],
+      "agreedReserve": 68160000000,
+      "reserveOverEthereumSupply": 1.5029103720128703,
+      "reserveOverAllChains": 0.9963350960583599,
+      "risk": {
+        "symbol": "USDC",
+        "action": "REDUCE",
+        "peg": 0.99972912,
+        "cover": 0.9963350960583599,
+        "coverBase": "all chains",
+        "exitUsd": 27601332.796599,
+        "reasons": [
+          "attested reserve is only 99.6% of the supply on all chains"
+        ]
+      },
+      "asks": {
+        "supply": {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "USDC on Ethereum (0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48)"
+          },
+          "verdict": "agree",
+          "why": null,
+          "costUsd": 0.02,
+          "escalation": null,
+          "answers": [
+            {
+              "miner": "6229",
+              "name": "Telegraph Sentinel Risk Intelligence",
+              "usable": true,
+              "why": null,
+              "value": 45352005861,
+              "signal": "0xf94adb6eb382c450b8d9725555acee53cbd947f672c74033ba7e1050b86166ae"
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": true,
+              "why": null,
+              "value": 45352005860.94319,
+              "signal": "0x2bc326fe8fd2379350a9e893a476ff8a2bab997d02c9e88793f4b7147e345fde"
+            }
+          ]
+        },
+        "supplyAll": {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "USDC total supply across all chains"
+          },
+          "verdict": "agree",
+          "why": null,
+          "costUsd": 0.02,
+          "escalation": null,
+          "answers": [
+            {
+              "miner": "6229",
+              "name": "Telegraph Sentinel Risk Intelligence",
+              "usable": true,
+              "why": null,
+              "value": 45352005861,
+              "signal": "0x60c506937d5b70248d88945108e78c01ce4b4e107de3c73c2d39c9c77b6e7711"
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": true,
+              "why": null,
+              "value": 45352005860.94319,
+              "signal": "0x023d44936e62e6ec3ee6ddd0a4ffcc788d684555fdf9ebde6a69d76198c8f924"
+            }
+          ]
+        },
+        "reserve": {
+          "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+          "params": {
+            "asset": "USDC"
+          },
+          "verdict": "disagree",
+          "why": null,
+          "costUsd": 0.03,
+          "escalation": {
+            "miner": {
+              "id": "3757",
+              "name": "Circle Stablecoin Supply"
+            },
+            "signal": "0x7acdce34d05a1835e4f83e192a3afe73a9183f4d096954c4efebd65106b94b99",
+            "sides_with": "first"
+          },
+          "answers": [
+            {
+              "miner": "6314",
+              "name": "praman-compliance-miner",
+              "usable": false,
+              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 500: upstream error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": true,
+              "why": null,
+              "value": 68160000000,
+              "signal": "0xa7f4f3cc973064f6e46bd64666cf2219b6da8089562cb7e3044623da5322ab4f"
+            },
+            {
+              "miner": "4865",
+              "name": "por-attest",
+              "usable": true,
+              "why": null,
+              "value": 73956687701000000,
+              "signal": "0x028d5ac2d93f0649ee3de63d4ba94073d40d7f838f23d763115109fdf237519e"
+            },
+            {
+              "miner": "3757",
+              "name": "Circle Stablecoin Supply",
+              "usable": true,
+              "why": null,
+              "value": 68305708126.50795,
+              "signal": "0x7acdce34d05a1835e4f83e192a3afe73a9183f4d096954c4efebd65106b94b99"
+            }
+          ]
+        },
+        "price": {
+          "intent": "CRYPTO_PRICE_USD",
+          "params": {
+            "symbol": "USDC"
+          },
+          "verdict": "agree",
+          "why": null,
+          "costUsd": 0.03,
+          "escalation": null,
+          "answers": [
+            {
+              "miner": "4667",
+              "name": "Cp Defillama",
+              "usable": false,
+              "why": "no usable answer in the intent's shape",
+              "value": null,
+              "signal": "0xd7e8bb40052f0fa0699c8edea3371fd08f495ed1911d568e80dc064ad2243f74"
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": true,
+              "why": null,
+              "value": 0.9984600495798072,
+              "signal": "0x8f64914b2c9613849abe623ffd9897f213bd0f5f442e4b26188455ac5e35d712"
+            },
+            {
+              "miner": "193",
+              "name": "cryptopulse-multisource-price",
+              "usable": false,
+              "why": "ask CRYPTO_PRICE_USD -> 500: upstream call failed: status 502: {\"status\":\"error\",\"error\":\"Unsupported asset: USDC\"}",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6229",
+              "name": "Telegraph Sentinel Risk Intelligence",
+              "usable": true,
+              "why": null,
+              "value": 0.9999051139993959,
+              "signal": "0x2dcfb67980dbbaef4881f1a9c0582208018973804a5fc0542f364ee7345f39a7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "USDT",
+      "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "supplyChain": 80281676136.94473,
+      "allChains": {
+        "supply": 172290404717.76093,
+        "chains": 131,
+        "source": "https://stablecoins.llama.fi/stablecoin/1"
+      },
+      "oracle": {
+        "feed": "0x3E7d1eAB13ad0104d2750B8863b489D65364e32D",
+        "price": 0.99833402,
+        "updatedAt": "2026-12-04T15:01:23.000Z"
+      },
+      "allChain": [
+        80281676137,
+        80281676136.94473
+      ],
+      "allChainIsEthereum": true,
+      "reserves": [
+        178144928859.4462,
+        191451091374
+      ],
+      "agreedReserve": null,
+      "reserveOverEthereumSupply": null,
+      "reserveOverAllChains": null,
+      "risk": {
+        "symbol": "USDT",
+        "action": "WATCH",
+        "peg": 0.99833402,
+        "cover": null,
+        "coverBase": "all chains",
+        "exitUsd": 5368982.043956,
+        "reasons": [
+          "the two reserve figures differ by 6.95%; the figures cover 103.4–111.1% of the supply on all chains"
+        ]
+      },
+      "asks": {
+        "supply": {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "USDT on Ethereum (0xdAC17F958D2ee523a2206206994597C13D831ec7)"
+          },
+          "verdict": "agree",
+          "why": null,
+          "costUsd": 0.02,
+          "escalation": null,
+          "answers": [
+            {
+              "miner": "6229",
+              "name": "Telegraph Sentinel Risk Intelligence",
+              "usable": true,
+              "why": null,
+              "value": 80281676137,
+              "signal": "0xeaf0685be83d3fb1a46d5db6867bf5cba20d95f833136fb0278780ce5702e64e"
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": true,
+              "why": null,
+              "value": 80281676136.94473,
+              "signal": "0x114d601a447c50553c2ca3eccbc5999a5ac05d2c3f872dc810377820ab7b0131"
+            }
+          ]
+        },
+        "supplyAll": {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "USDT total supply across all chains"
+          },
+          "verdict": "agree",
+          "why": null,
+          "costUsd": 0.02,
+          "escalation": null,
+          "answers": [
+            {
+              "miner": "6229",
+              "name": "Telegraph Sentinel Risk Intelligence",
+              "usable": true,
+              "why": null,
+              "value": 80281676137,
+              "signal": "0x72dbd2bd3d1b10ef9c1e9780bc381da434a96be4d9c2ed1f39db1d266c15b1d7"
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": true,
+              "why": null,
+              "value": 80281676136.94473,
+              "signal": "0x44a0f15be99273e82dedee7ba6d6a0b99d28ee4ed65397e741722c69c0e5ea24"
+            }
+          ]
+        },
+        "reserve": {
+          "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+          "params": {
+            "asset": "USDT"
+          },
+          "verdict": "disagree",
+          "why": null,
+          "costUsd": 0.03,
+          "escalation": {
+            "miner": {
+              "id": "3757",
+              "name": "Circle Stablecoin Supply"
+            },
+            "signal": "0xad7d8396e6a29e15aee56419bc00a8a1579dce23aa2e3eada2230e5bddf66d8b",
+            "sides_with": "neither"
+          },
+          "answers": [
+            {
+              "miner": "6314",
+              "name": "praman-compliance-miner",
+              "usable": false,
+              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 500: upstream error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": true,
+              "why": null,
+              "value": 178144928859.4462,
+              "signal": "0xc533b48d6b930c008cdb01712c2aadd6abcf9153a3af5494ced5a19f71a7a6a9"
+            },
+            {
+              "miner": "4865",
+              "name": "por-attest",
+              "usable": true,
+              "why": null,
+              "value": 191451091374000000,
+              "signal": "0xcf81e5a7131f1332a3d11831eee7293935241e1d89deff8fea59f9418e5caf17"
+            },
+            {
+              "miner": "3757",
+              "name": "Circle Stablecoin Supply",
+              "usable": true,
+              "why": null,
+              "value": null,
+              "signal": "0xad7d8396e6a29e15aee56419bc00a8a1579dce23aa2e3eada2230e5bddf66d8b"
+            }
+          ]
+        },
+        "price": {
+          "intent": "CRYPTO_PRICE_USD",
+          "params": {
+            "symbol": "USDT"
+          },
+          "verdict": "agree",
+          "why": null,
+          "costUsd": 0.02,
+          "escalation": null,
+          "answers": [
+            {
+              "miner": "4667",
+              "name": "cp-defillama",
+              "usable": false,
+              "why": "ask CRYPTO_PRICE_USD -> 503: no_compatible_miner",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": true,
+              "why": null,
+              "value": 0.9976096724250315,
+              "signal": "0xb019e2f32b7e70089734e500654d898cae5471bd93b7a14106484df697526b04"
+            },
+            {
+              "miner": "193",
+              "name": "cryptopulse-multisource-price",
+              "usable": false,
+              "why": "ask CRYPTO_PRICE_USD -> 500: upstream call failed: status 502: {\"status\":\"error\",\"error\":\"Unsupported asset: USDT\"}",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6229",
+              "name": "Telegraph Sentinel Risk Intelligence",
+              "usable": true,
+              "why": null,
+              "value": 0.9976096724250315,
+              "signal": "0x22d1470a3c854cde8ec06e2c185c82be6c0db2ce4fff441cff7fbe0785d7c853"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "PYUSD",
+      "contract": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+      "supplyChain": 1351219455.382141,
+      "allChains": {
+        "supply": 2267639005.4739285,
+        "chains": 22,
+        "source": "https://stablecoins.llama.fi/stablecoin/120"
+      },
+      "oracle": {
+        "feed": "0x8f1dF6D7F2db73eECE86a18b4381F4707b918FB1",
+        "price": 1.00005859,
+        "updatedAt": "2026-12-04T20:17:47.000Z"
+      },
+      "allChain": [
+        1351219455,
+        1351219455.382141
+      ],
+      "allChainIsEthereum": true,
+      "reserves": [
+        2754709360,
+        2267639005.473928
+      ],
+      "agreedReserve": null,
+      "reserveOverEthereumSupply": null,
+      "reserveOverAllChains": null,
+      "risk": {
+        "symbol": "PYUSD",
+        "action": "WATCH",
+        "peg": 1.00005859,
+        "cover": null,
+        "coverBase": "all chains",
+        "exitUsd": null,
+        "reasons": [
+          "the two reserve figures differ by 17.68%; the figures cover 100.0–121.5% of the supply on all chains"
+        ]
+      },
+      "asks": {
+        "supply": {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "PYUSD on Ethereum (0x6c3ea9036406852006290770BEdFcAbA0e23A0e8)"
+          },
+          "verdict": "agree",
+          "why": null,
+          "costUsd": 0.02,
+          "escalation": null,
+          "answers": [
+            {
+              "miner": "6229",
+              "name": "Telegraph Sentinel Risk Intelligence",
+              "usable": true,
+              "why": null,
+              "value": 1351219455,
+              "signal": "0xbec79b24daf9110f284b5ed055dd9375c235f4388be5a11746677f753a518a44"
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": true,
+              "why": null,
+              "value": 1351219455.382141,
+              "signal": "0xf67102c485521e8de7f2e70b5d82b83476cc3ba96c6224cfcea0aee82712ee19"
+            }
+          ]
+        },
+        "supplyAll": {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "PYUSD total supply across all chains"
+          },
+          "verdict": "agree",
+          "why": null,
+          "costUsd": 0.02,
+          "escalation": null,
+          "answers": [
+            {
+              "miner": "6229",
+              "name": "Telegraph Sentinel Risk Intelligence",
+              "usable": true,
+              "why": null,
+              "value": 1351219455,
+              "signal": "0xba4f1bf49492a642aa4f336c9a5a3a5e95e5bcc2c477757197d3ba0494c4075c"
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": true,
+              "why": null,
+              "value": 1351219455.382141,
+              "signal": "0x0ca1a1d55235aa96dbb92633a5c3d9d031f76b011d244de413ec6e25b3c5f86f"
+            }
+          ]
+        },
+        "reserve": {
+          "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+          "params": {
+            "asset": "PYUSD"
+          },
+          "verdict": "disagree",
+          "why": null,
+          "costUsd": 0.06,
+          "escalation": {
+            "miner": {
+              "id": "6220",
+              "name": "VeriReceipt Deterministic Oracle"
+            },
+            "signal": "0xe8104eb392d428bc51f52a2b0441e3cc99cd2406f109016381c524a5aff06a67",
+            "sides_with": "neither"
+          },
+          "answers": [
+            {
+              "miner": "6314",
+              "name": "praman-compliance-miner",
+              "usable": false,
+              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 500: upstream error 402: {\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": false,
+              "why": "no filled field in common with the other answer",
+              "value": null,
+              "signal": "0x8dde88a0dd2fab94a9fe9e782e19749af7e85b1125e68403a494e12bca6e271e"
+            },
+            {
+              "miner": "4865",
+              "name": "por-attest",
+              "usable": true,
+              "why": null,
+              "value": 2754709360000000,
+              "signal": "0xf7b1f60958551498f9106b0848764feda37d8d44d3d7653beed7a820d4f8c49f"
+            },
+            {
+              "miner": "3757",
+              "name": "Circle Stablecoin Supply",
+              "usable": false,
+              "why": "no filled field in common with the other answer",
+              "value": null,
+              "signal": "0x09662434c653b00bd4999c14395585752bdb926434a45d375ac64ac02c15097f"
+            },
+            {
+              "miner": "6204",
+              "name": "ChainSight — Universal Intelligence & Data Oracle",
+              "usable": true,
+              "why": null,
+              "value": 2267639005473928,
+              "signal": "0x25c8ca2ae675e5aacb8d61469d49690b2c710545682593cb816b513048fb9787"
+            },
+            {
+              "miner": "3759",
+              "name": "DefiLlama Chains TVL",
+              "usable": false,
+              "why": "no usable answer in the intent's shape",
+              "value": null,
+              "signal": "0xfb1ed6559e08d77daeb1ee277dd67f30073f6f3bfea0043abd715a0822a93ff6"
+            },
+            {
+              "miner": "6220",
+              "name": "VeriReceipt Deterministic Oracle",
+              "usable": true,
+              "why": null,
+              "value": null,
+              "signal": "0xe8104eb392d428bc51f52a2b0441e3cc99cd2406f109016381c524a5aff06a67"
+            }
+          ]
+        },
+        "price": {
+          "intent": "CRYPTO_PRICE_USD",
+          "params": {
+            "symbol": "PYUSD"
+          },
+          "verdict": "agree",
+          "why": null,
+          "costUsd": 0.03,
+          "escalation": null,
+          "answers": [
+            {
+              "miner": "4667",
+              "name": "Cp Defillama",
+              "usable": false,
+              "why": "no usable answer in the intent's shape",
+              "value": null,
+              "signal": "0x98fc1148f519905df3a4f37e970586c290543e84f529e4c3060fc65223cfbe44"
+            },
+            {
+              "miner": "6121",
+              "name": "TxLens",
+              "usable": true,
+              "why": null,
+              "value": 0.9996304608962612,
+              "signal": "0xb154b1ef7d2170e4b70a4ea8cfee8090dd31b2b021d2e0dc0bd06f397e6610c5"
+            },
+            {
+              "miner": "193",
+              "name": "cryptopulse-multisource-price",
+              "usable": false,
+              "why": "ask CRYPTO_PRICE_USD -> 500: upstream call failed: status 502: {\"status\":\"error\",\"error\":\"Unsupported asset: PYUSD\"}",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6229",
+              "name": "Telegraph Sentinel Risk Intelligence",
+              "usable": true,
+              "why": null,
+              "value": 1,
+              "signal": "0xada4fa482081c0e3ae32caee0b76561836103974fa44a01c92823ab4ea53ec9d"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "exitPool": "0x3416cF6C708Da44DB2624D63ea0AAef7113527C6"
+}
