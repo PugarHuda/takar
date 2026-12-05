@@ -57,6 +57,7 @@ code { font-size:.85em; word-break:break-all; }
     <div id="vq-out" aria-live="polite"></div><div id="v">Loading…</div></section>
   <section id="stablecoins" aria-labelledby="s-h"><h2 id="s-h">#51 Stablecoin treasury</h2><div id="s">Loading…</div></section>
   <section id="settlements" aria-labelledby="x-h"><h2 id="x-h">#54 Cross-chain settlement</h2><div id="x">Loading…</div></section>
+  <section id="bond" aria-labelledby="b-h"><h2 id="b-h">Stake behind answers (TakarBond)</h2><div id="b">Loading…</div></section>
 </main>
 <script>
 document.getElementById("vq").addEventListener("submit", async (e) => {
@@ -150,7 +151,20 @@ async function audit() {
   </tbody></table></div>
   <p class="small">${esc(d.rule)} Reported upstream: <a href="https://github.com/telegraphprotocol/bounties/issues/252">#252</a> <a href="https://github.com/telegraphprotocol/bounties/issues/253">#253</a> <a href="https://github.com/telegraphprotocol/bounties/issues/254">#254</a> <a href="https://github.com/telegraphprotocol/bounties/issues/255">#255</a>. File: <a href="receipts/desks/with-without.json">with-without.json</a>.</p>`;
 }
-for (const f of [audit, validators, stablecoins, settlements]) f().catch((e) => { console.error(e); });
+async function bond() {
+  const d = await J("receipts/bond/status.json");
+  if (!d) { document.getElementById("b").textContent = "No snapshot yet."; return; }
+  const addr = (a) => `<a href="https://sepolia.etherscan.io/address/${a}"><code>${esc(a.slice(0, 6))}…${esc(a.slice(-4))}</code></a>`;
+  document.getElementById("b").innerHTML = `
+  <p>An operator stakes test USDC behind a miner id. When a desk catches that miner's paid answer contradicting the chain, Takar files a claim naming the answer's signal and the buyer is paid ${n(d.coverUsdc, 2)} USDC from the stake. The operator has ${d.window / 3600} h to contest; a contested claim pays only if every verifier approves, including the outside seat (Praman), so Takar cannot slash alone. Exits wait ${d.unbondDelay / 86400} days, and the stake stays slashable meanwhile.</p>
+  <div class="kpis">${kpi(d.bonds.length, "miners with a stake")}${kpi(d.deskFindings.contradicted, "paid answers the chain contradicted (desk receipts)")}${kpi(d.deskFindings.claimable, "of those from a staked miner")}</div>
+  <div class="wrap"><table><thead><tr><th>Miner</th><th>Operator</th><th class="n">Staked</th><th class="n">Under claim</th></tr></thead><tbody>
+  ${d.bonds.map((b) => `<tr><td>${esc(b.miner)}</td><td>${addr(b.operator)}</td><td class="n">${n(b.stakedUsdc, 2)} USDC</td><td class="n">${n(b.underClaimUsdc, 2)}</td></tr>`).join("")}
+  </tbody></table></div>
+  ${d.claims.length ? `<div class="wrap"><table><thead><tr><th>Claim</th><th>Miner</th><th class="n">USDC</th><th>Status</th><th>Evidence</th></tr></thead><tbody>${d.claims.map((c) => `<tr><td>${c.id}</td><td>${esc(c.miner)}</td><td class="n">${n(c.amountUsdc, 2)}</td><td>${esc(c.status)}</td><td class="small">${esc(c.evidence)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+  <p class="small">The ${n(d.deskFindings.contradicted)} contradicted answers came from ${Object.entries(d.deskFindings.byMiner).map(([m, k]) => `${esc(m)} (${k})`).join(", ")}, ${d.deskFindings.claimable ? `${n(d.deskFindings.claimable)} of them from a staked miner.` : "whose operators have not staked, so nothing is claimable yet."} Contract ${addr(d.address)} (<a href="https://sepolia.etherscan.io/tx/${d.tx}">deploy</a>), verifiers ${d.verifiers.map(addr).join(", ")}. Snapshot ${esc(d.at)}: <a href="receipts/bond/status.json">status.json</a>. Stake from the CLI: <code>node scripts/bond.mjs stake --miner &lt;id&gt; --amount 1</code>.</p>`;
+}
+for (const f of [audit, validators, stablecoins, settlements, bond]) f().catch((e) => { console.error(e); });
 </script>
 </body>
 </html>

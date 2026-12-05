@@ -1,0 +1,100 @@
+// TakarBond on Ethereum Sepolia: operators stake test USDC behind a miner id; a paid answer the
+// chain desks caught contradicting the chain becomes a claim that pays the buyer from that stake.
+//   node --env-file=.env scripts/bond.mjs deploy                       verifiers: desk, Takar agent, Praman
+//   node --env-file=.env scripts/bond.mjs stake --miner 6114 --amount 1 [--key RABBY_TEST_KEY]
+//   node --env-file=.env scripts/bond.mjs status                       bonds, claims, what the desks would claim
+//   node --env-file=.env scripts/bond.mjs sweep [--send]               file claims from receipts/desks (desk key)
+//   node --env-file=.env scripts/bond.mjs execute --id N               anyone, once the contest window is over
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, appendFileSync } from "node:fs";
+import { ethers } from "ethers";
+import { USDC } from "../lib/telegraph.mjs";
+import { contradicted, toClaim, evidenceText } from "../lib/bond.mjs";
+
+const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
+const cmd = process.argv[2] ?? "status";
+const provider = new ethers.JsonRpcProvider(process.env.RPC ?? "https://ethereum-sepolia-rpc.publicnode.com", 11155111);
+const wallet = (k) => { if (!process.env[k]) throw new Error(`no ${k} in .env`); return new ethers.Wallet(process.env[k], provider); };
+const DIR = new URL("../receipts/bond/", import.meta.url);
+const DEPLOY = new URL("deploy.json", DIR);
+const artifact = JSON.parse(readFileSync(new URL("../onchain/TakarBond.artifact.json", import.meta.url), "utf8"));
+const etherscan = (h) => `https://sepolia.etherscan.io/tx/${h}`;
+const log = (row) => { mkdirSync(DIR, { recursive: true }); appendFileSync(new URL("log.jsonl", DIR), JSON.stringify({ at: new Date().toISOString(), ...row }) + "\n"); };
+const deployed = () => existsSync(DEPLOY) ? JSON.parse(readFileSync(DEPLOY, "utf8")) : null;
+const PRAMAN = "0x98021b20Efdb7ae2C57366010a6E0fDE207b4466";
+const WINDOW = 3600, UNBOND = 2 * 86400; // testnet pacing: one hour to contest, two days to exit
+const COVER = BigInt(Math.round(Number(arg("cover", process.env.TAKAR_BOND_COVER ?? "0.1")) * 1e6)); // per wrong answer
+const erc20 = (w) => new ethers.Contract(USDC, ["function approve(address,uint256) returns (bool)", "function allowance(address,address) view returns (uint256)", "function balanceOf(address) view returns (uint256)"], w);
+const STATUS = ["open", "contested", "paid", "dropped"];
+
+function contract(w = provider) {
+  const d = deployed();
+  if (!d) throw new Error("TakarBond is not deployed yet (receipts/bond/deploy.json)");
+  return new ethers.Contract(d.address, artifact.abi, w);
+}
+
+// Bonded miners come from Staked events since the deploy block (one operator per miner id).
+async function bonds(c) {
+  const from = deployed().block;
+  const ids = new Set((await c.queryFilter(c.filters.Staked(), from)).map((e) => e.args.minerId.toString()));
+  const out = {};
+  for (const id of ids) { const b = await c.bonds(id); out[id] = { operator: b.operator, amount: b.amount, reserved: b.reserved, unlockAt: Number(b.unlockAt) }; }
+  return out;
+}
+
+function deskFindings() {
+  const dir = new URL("../receipts/desks/", import.meta.url);
+  return contradicted({ checks: readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8"))) });
+}
+
+if (cmd === "deploy") {
+  if (deployed()) throw new Error(`already deployed at ${deployed().address}`);
+  const me = wallet("AGENT_PRIVATE_KEY");
+  const verifiers = [wallet("TAKAR_DESK_KEY").address, me.address, PRAMAN];
+  const c = await new ethers.ContractFactory(artifact.abi, artifact.bytecode, me).deploy(USDC, verifiers, WINDOW, UNBOND);
+  const r = await c.deploymentTransaction().wait();
+  mkdirSync(DIR, { recursive: true });
+  writeFileSync(DEPLOY, JSON.stringify({ address: c.target, block: r.blockNumber, tx: r.hash, verifiers, window: WINDOW, unbondDelay: UNBOND, token: USDC }, null, 1));
+  log({ action: "deploy", address: c.target, tx: r.hash, verifiers });
+  console.log(`TakarBond at ${c.target}\n  verifiers ${verifiers.join(", ")}; contest window ${WINDOW / 3600} h, exit delay ${UNBOND / 86400} d\n  ${etherscan(r.hash)}`);
+} else if (cmd === "stake") {
+  const miner = arg("miner"), amount = BigInt(Math.round(Number(arg("amount", "1")) * 1e6));
+  if (!miner) throw new Error("--miner <registration id>");
+  const w = wallet(arg("key", "RABBY_TEST_KEY")), c = contract(w), t = erc20(w);
+  if ((await t.allowance(w.address, c.target)) < amount) await (await t.approve(c.target, ethers.MaxUint256)).wait();
+  const r = await (await c.stake(miner, amount)).wait();
+  log({ action: "stake", miner, operator: w.address, amount: amount.toString(), tx: r.hash });
+  console.log(`miner ${miner}: ${w.address} staked ${Number(amount) / 1e6} USDC\n  ${etherscan(r.hash)}`);
+} else if (cmd === "status") {
+  const c = contract(), b = await bonds(c), n = Number(await c.claimCount());
+  console.log(`TakarBond ${c.target}`);
+  for (const [id, x] of Object.entries(b)) console.log(`  miner ${id}: ${Number(x.amount) / 1e6} USDC staked by ${x.operator}, ${Number(x.reserved) / 1e6} under claim${x.unlockAt ? `, exits ${new Date(x.unlockAt * 1000).toISOString()}` : ""}`);
+  for (let i = 0; i < n; i++) { const k = await c.getClaim(i); console.log(`  claim ${i}: miner ${k.minerId} ${Number(k.amount) / 1e6} USDC ${STATUS[Number(k.status)]}, deadline ${new Date(Number(k.deadline) * 1000).toISOString()}: ${k.evidence}`); }
+  const f = deskFindings(), by = {};
+  for (const x of f) by[x.miner] = (by[x.miner] ?? 0) + 1;
+  console.log(`  desk receipts: ${f.length} paid answers contradicted the chain (${Object.entries(by).map(([m, k]) => `${m}: ${k}`).join(", ")}); claimable now: ${f.filter((x) => b[x.miner]).length}`);
+  const claims = [];
+  for (let i = 0; i < n; i++) { const k = await c.getClaim(i); claims.push({ id: i, miner: k.minerId.toString(), amountUsdc: Number(k.amount) / 1e6, status: STATUS[Number(k.status)], deadline: new Date(Number(k.deadline) * 1000).toISOString(), signal: k.signal, evidence: k.evidence }); }
+  writeFileSync(new URL("status.json", DIR), JSON.stringify({ at: new Date().toISOString(), ...deployed(),
+    bonds: Object.entries(b).map(([miner, x]) => ({ miner, operator: x.operator, stakedUsdc: Number(x.amount) / 1e6, underClaimUsdc: Number(x.reserved) / 1e6, unlockAt: x.unlockAt || null })),
+    claims, coverUsdc: Number(COVER) / 1e6,
+    deskFindings: { contradicted: f.length, byMiner: by, claimable: f.filter((x) => b[x.miner]).length } }, null, 1));
+} else if (cmd === "sweep") {
+  const w = wallet("AGENT_PRIVATE_KEY"); // the desk wallet in CI: the buyer of these answers and a verifier
+  const c = contract(w), b = await bonds(c), found = deskFindings();
+  const claimed = new Set();
+  for (const x of found) if (b[x.miner] && (await c.claimedSignal(x.signal))) claimed.add(x.signal.toLowerCase());
+  const todo = toClaim(found, b, claimed, COVER);
+  console.log(`${found.length} contradicted answers, ${Object.keys(b).length} bonded miners, ${todo.length} new claims`);
+  for (const x of todo) {
+    const ev = evidenceText(x);
+    if (!process.argv.includes("--send")) { console.log(`  would claim ${Number(x.amount) / 1e6} USDC from miner ${x.miner}: ${ev}`); continue; }
+    const r = await (await c.claim(x.miner, x.signal, x.amount, w.address, ev)).wait();
+    log({ action: "claim", miner: x.miner, signal: x.signal, amount: x.amount.toString(), evidence: ev, tx: r.hash });
+    console.log(`  claimed ${Number(x.amount) / 1e6} USDC from miner ${x.miner}: ${etherscan(r.hash)}`);
+  }
+} else if (cmd === "execute") {
+  const id = arg("id"); if (id == null) throw new Error("--id N");
+  const r = await (await contract(wallet(arg("key", "FINALIZER_KEY"))).execute(id)).wait();
+  log({ action: "execute", id, tx: r.hash });
+  console.log(`claim ${id} paid: ${etherscan(r.hash)}`);
+} else throw new Error(`unknown command ${cmd}`);
