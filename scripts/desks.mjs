@@ -36,9 +36,11 @@ const reputationOf = (intent) => {
   if (!repSeen.has(intent)) repSeen.set(intent, fetch(`https://takar-telegraph.vercel.app/api/reputation?intent=${intent}`).then((r) => r.json()).then((j) => j.ranking ?? []).catch(() => []));
   return repSeen.get(intent);
 };
+// Pinned by agreement with the operator (Truvian, 6 Dec): asked first, still checked against the chain.
+const PINS = { TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL: ["6194"], LIQUIDITY_DEPTH_VERIFY_GENERAL: ["6194"] };
 /** Two miners on different operators, compared on `field` only. Kept small: what was asked, who answered, the signals. */
 async function two(intent, params, field, unit, maxAsks = 4) {
-  const so = await secondOpinion({ intent, params }, { ask: (a) => ask({ ...a, run, unit }), ranked, reputation: await reputationOf(intent), operatorOf: await operatorOf(), strictOperators: true, maxAsks: maxAsks + 1, maxUsd: (maxAsks + 1) * 0.01, unit, fields: [field], escalate: true })
+  const so = await secondOpinion({ intent, params }, { ask: (a) => ask({ ...a, run, unit }), ranked, reputation: await reputationOf(intent), pin: PINS[intent] ?? [], operatorOf: await operatorOf(), strictOperators: true, maxAsks: maxAsks + 1, maxUsd: (maxAsks + 1) * 0.01, unit, fields: [field], escalate: true })
     .catch((e) => ({ verdict: "error", why: e.message, answers: [] }));
   return { intent, params, verdict: so.verdict, why: so.why ?? null, costUsd: so.costUsd ?? 0, escalation: so.escalation ?? null,
     answers: so.answers.map((a) => ({ miner: a.miner?.id ?? null, name: a.miner?.name ?? null, usable: a.usable, why: a.why ?? null, value: a.result?.[field] ?? null, signal: a.signal ?? null })) };
