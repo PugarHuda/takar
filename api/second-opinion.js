@@ -9,6 +9,7 @@ import { ask, ranked, RPC, CHAIN_ID } from "../lib/telegraph.mjs";
 import { secondOpinion } from "../lib/second.mjs";
 import { readAttestations, rank } from "../lib/reputation.mjs";
 import { recordFeed } from "../lib/feed.mjs";
+import { stakesFor, BOND_ADDRESS, BOND_ABI } from "../lib/bond.mjs";
 
 export const SCHEMA_UID = "0x351bc4ecf778660c8de0d42eb111e758469e1fe5ffc1b993899e399c9c056741";
 const PER_MIN = 6, PER_DAY = 300; // per IP, and per instance per day: the escrow balance is the real cap
@@ -101,8 +102,11 @@ export default async function handler(req, res) {
     // ponytail: concurrent sends on one instance can collide on the nonce; that call just goes unrecorded.
     const record = await Promise.race([recordFeed(out, client, signer), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 8000))]).catch((e) => { console.log(JSON.stringify({ feed_error: String(e.message).slice(0, 120) })); return null; });
     console.log(JSON.stringify({ intent, client, verdict: out.verdict, ms: Date.now() - t0, cost: out.costUsd, record }));
+    const stakes = await stakesFor(new ethers.Contract(BOND_ADDRESS, BOND_ABI, signer.provider), out.answers.map((a) => a.miner?.id ?? "")).catch(() => ({}));
     return res.status(200).json({
       ...out,
+      stakes, // miners with stake in TakarBond: a buyer is paid from it if a desk proves the answer wrong against the chain
+      bond: `https://sepolia.etherscan.io/address/${BOND_ADDRESS}`,
       how: "Two different Telegraph miners, ordered by the open EAS record of who was right (then the node's rank), asked directly by id and compared field by field. Never averaged.",
       reputation_schema: `https://sepolia.easscan.org/schema/view/${SCHEMA_UID}`,
       signals: out.answers.filter((a) => a.signal).map((a) => `https://devnode.telegraphprotocol.com/engine/v1/signal/${a.signal}`),
