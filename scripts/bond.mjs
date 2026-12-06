@@ -5,6 +5,7 @@
 //   node --env-file=.env scripts/bond.mjs status                       bonds, claims, what the desks would claim
 //   node --env-file=.env scripts/bond.mjs sweep [--send]               file claims from receipts/desks (desk key)
 //   node --env-file=.env scripts/bond.mjs execute --id N               anyone, once the contest window is over
+//   node --env-file=.env scripts/bond.mjs deploy-v2                    TakarBond2: anyone may file a claim by posting 0.2 USDC
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, appendFileSync } from "node:fs";
 import { ethers } from "ethers";
 import { USDC } from "../lib/telegraph.mjs";
@@ -56,6 +57,18 @@ if (cmd === "deploy") {
   writeFileSync(DEPLOY, JSON.stringify({ address: c.target, block: r.blockNumber, tx: r.hash, verifiers, window: WINDOW, unbondDelay: UNBOND, token: USDC }, null, 1));
   log({ action: "deploy", address: c.target, tx: r.hash, verifiers });
   console.log(`TakarBond at ${c.target}\n  verifiers ${verifiers.join(", ")}; contest window ${WINDOW / 3600} h, exit delay ${UNBOND / 86400} d\n  ${etherscan(r.hash)}`);
+} else if (cmd === "deploy-v2") {
+  const F = new URL("deploy-v2.json", DIR);
+  if (existsSync(F)) throw new Error("TakarBond2 already deployed: receipts/bond/deploy-v2.json");
+  const a2 = JSON.parse(readFileSync(new URL("../onchain/TakarBond2.artifact.json", import.meta.url), "utf8"));
+  const me = wallet("AGENT_PRIVATE_KEY");
+  const verifiers = [wallet("TAKAR_DESK_KEY").address, me.address, PRAMAN];
+  const c = await new ethers.ContractFactory(a2.abi, a2.bytecode, me).deploy(USDC, verifiers, WINDOW, UNBOND, 200_000);
+  const r = await c.deploymentTransaction().wait();
+  writeFileSync(F, JSON.stringify({ address: c.target, block: r.blockNumber, tx: r.hash, verifiers, window: WINDOW, unbondDelay: UNBOND, claimBondUsdc: 0.2, token: USDC }, null, 1));
+  log({ action: "deploy-v2", address: c.target, tx: r.hash, verifiers });
+  console.log(`TakarBond2 at ${c.target}: anyone may file with a 0.2 USDC bond, a verifier must endorse
+  ${etherscan(r.hash)}`);
 } else if (cmd === "stake") {
   const miner = arg("miner"), amount = BigInt(Math.round(Number(arg("amount", "1")) * 1e6));
   if (!miner) throw new Error("--miner <registration id>");

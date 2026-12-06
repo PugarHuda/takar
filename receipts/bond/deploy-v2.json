@@ -1,0 +1,14 @@
+{
+ "address": "0x533eba10dEbb75530fDBC770162Ed9417DE9278f",
+ "block": 12282693,
+ "tx": "0xb57c00ed03ce2ba26e433d86fc4445b6d52eaa7e8bdd7f71077c84cf0d580fe6",
+ "verifiers": [
+  "0x99d93Bb1Fe94Eab193386D3Cc719FA205747A5f3",
+  "0x39D2bae5EAedA9283535dDC98F1991c81eD5Cd7E",
+  "0x98021b20Efdb7ae2C57366010a6E0fDE207b4466"
+ ],
+ "window": 3600,
+ "unbondDelay": 172800,
+ "claimBondUsdc": 0.2,
+ "token": "0xcc194e1a843B658526D0D5C431f670028582Ae17"
+}
