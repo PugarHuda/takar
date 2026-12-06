@@ -60,6 +60,10 @@
                     "type": "boolean",
                     "description": "Optional: when the two answers disagree, buy one more independent opinion and report which side it matches (escalation.sides_with). The verdict stays 'disagree'. Agreement buys nothing extra."
                   },
+                  "insured": {
+                    "type": "boolean",
+                    "description": "Optional: ask only miners whose operator has a TakarBond stake (Sepolia 0x61d77f40752f839756f8cDb9485c4A3D12E0C904), so a wrong answer proven against the chain can be paid from that stake. 409 when no listed miner has one; 'insufficient' when fewer than two staked operators answer. Every reply also lists the stakes behind its answers."
+                  },
                   "maxUsd": {
                     "type": "number",
                     "description": "Optional: a lower cost cap for this call in USD (the server's cap is 0.03)."
