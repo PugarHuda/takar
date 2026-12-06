@@ -103,3 +103,6 @@
 {"at":"2026-12-05T23:26:45.511Z","event":"Will Bitcoin reach $90000 in 2024","status":200,"outcome":"yes","right":true,"ms":650}
 {"at":"2026-12-05T23:26:45.511Z","event":"Did TSG Hoffenheim win the match against FSV Mainz 05 on 2024-12-01 in the Bundesliga?","status":200,"outcome":"no","right":true,"ms":996}
 {"at":"2026-12-05T23:26:45.511Z","event":"Did the US Federal Reserve cut its policy rate at the September 18 2024 FOMC meeting?","status":200,"outcome":"yes","right":true,"ms":672}
+{"at":"2026-12-06T04:16:29.577Z","event":"Will Bitcoin reach $90000 in 2024","status":200,"outcome":"yes","right":true,"ms":961}
+{"at":"2026-12-06T04:16:29.577Z","event":"Did TSG Hoffenheim win the match against FSV Mainz 05 on 2024-12-01 in the Bundesliga?","status":200,"outcome":"no","right":true,"ms":1092}
+{"at":"2026-12-06T04:16:29.577Z","event":"Did the US Federal Reserve cut its policy rate at the September 18 2024 FOMC meeting?","status":200,"outcome":"yes","right":true,"ms":901}
