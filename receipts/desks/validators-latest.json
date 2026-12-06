@@ -1,7 +1,7 @@
 {
   "title": "Validator reliability: missed attestations, causes and exposure (Ethereum mainnet)",
-  "run": "2026-12-06T17:15:28.730Z",
-  "epoch": 494146,
+  "run": "2026-12-06T23:28:24.138Z",
+  "epoch": 494204,
   "sample": {
     "from": 1,
     "count": 2000,
@@ -9,199 +9,186 @@
     "inactive": 977
   },
   "method": "Takar reads the beacon chain's attestation rewards for one finalized epoch and compares each validator with the ideal reward for its effective balance. Missed votes give the cause; the shortfall is the financial exposure, priced at Takar's own Uniswap v3 quote. Paid Telegraph answers about the same validators are checked against the beacon chain.",
-  "ethUsd": 1446.425166,
+  "ethUsd": 1436.338769,
   "summary": {
-    "epoch": 494146,
+    "epoch": 494204,
     "active": 1023,
-    "incidents": 28,
-    "rate": 0.02737047898338221,
+    "incidents": 25,
+    "rate": 0.024437927663734114,
     "causes": {
-      "offline: no attestation included": 25,
-      "slow head vote": 3
+      "offline: no attestation included": 20,
+      "slow head vote": 5
     },
-    "lostEth": 0.000477185,
+    "lostEth": 0.000284727,
     "exposure": {
-      "epochEth": 0.000477185,
-      "dayEth": 0.107366625,
-      "yearEth": 39.188818125,
-      "epochUsd": 0.69021239283771,
-      "dayUsd": 155.29778838848475,
-      "yearUsd": 56683.69276179693
+      "epochEth": 0.000284727,
+      "dayEth": 0.06406357500000001,
+      "yearEth": 23.383204875000004,
+      "epochUsd": 0.40896442868106303,
+      "dayUsd": 92.01699645323919,
+      "yearUsd": 33586.2037054323
     },
     "operatorsHit": 10,
     "paidChecks": [
-      "206: agree; 6220 matches chain, 6255 matches chain",
       "49: agree; 6220 matches chain, 6255 matches chain",
+      "50: disagree; 6220 matches chain, 6255 contradicts chain, 6270 contradicts chain",
       "1: agree; 6220 matches chain, 6255 matches chain"
     ],
-    "costUsd": 0.06
+    "costUsd": 0.07
   },
   "operators": [
-    {
-      "withdrawal": "0x03a40eca8b9b77c204206277d018cfe1cfea66c2",
-      "validators": 1,
-      "incidents": 1,
-      "shortfallGwei": 139619,
-      "rate": 1,
-      "exposure": {
-        "epochEth": 0.000139619,
-        "dayEth": 0.031414275,
-        "yearEth": 11.466210375,
-        "epochUsd": 0.20194843525175402,
-        "dayUsd": 45.438397931644644,
-        "yearUsd": 16585.015245050297
-      }
-    },
-    {
-      "withdrawal": "0x8519ef5e80eb37927875357b79193e95d5eea3b2",
-      "validators": 3,
-      "incidents": 3,
-      "shortfallGwei": 42681,
-      "rate": 1,
-      "exposure": {
-        "epochEth": 0.000042681,
-        "dayEth": 0.009603225,
-        "yearEth": 3.505177125,
-        "epochUsd": 0.061734872510046,
-        "dayUsd": 13.89034631476035,
-        "yearUsd": 5069.976404887528
-      }
-    },
     {
       "withdrawal": "0xf1c9017bfe7bb2a9f3f4951f12635c6fbc0389f0",
       "validators": 3,
       "incidents": 3,
-      "shortfallGwei": 42681,
+      "shortfallGwei": 42660,
       "rate": 1,
       "exposure": {
-        "epochEth": 0.000042681,
-        "dayEth": 0.009603225,
-        "yearEth": 3.505177125,
-        "epochUsd": 0.061734872510046,
-        "dayUsd": 13.89034631476035,
-        "yearUsd": 5069.976404887528
+        "epochEth": 0.00004266,
+        "dayEth": 0.009598500000000001,
+        "yearEth": 3.5034525000000003,
+        "epochUsd": 0.06127421188554,
+        "dayUsd": 13.7866976742465,
+        "yearUsd": 5032.144651099973
       }
     },
     {
       "withdrawal": "0xd083262f13b9713d8a32ef9d11360e2ce1bea58c",
       "validators": 1,
       "incidents": 1,
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "rate": 1,
       "exposure": {
-        "epochEth": 0.000014227,
-        "dayEth": 0.003201075,
-        "yearEth": 1.168392375,
-        "epochUsd": 0.020578290836682,
-        "dayUsd": 4.6301154382534495,
-        "yearUsd": 1689.9921349625092
+        "epochEth": 0.00001422,
+        "dayEth": 0.0031994999999999997,
+        "yearEth": 1.1678175,
+        "epochUsd": 0.020424737295179997,
+        "dayUsd": 4.595565891415499,
+        "yearUsd": 1677.3815503666574
       }
     },
     {
       "withdrawal": "0xc7599b60f05639f93d26e58d56d90c526a6e7575",
       "validators": 1,
       "incidents": 1,
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "rate": 1,
       "exposure": {
-        "epochEth": 0.000014227,
-        "dayEth": 0.003201075,
-        "yearEth": 1.168392375,
-        "epochUsd": 0.020578290836682,
-        "dayUsd": 4.6301154382534495,
-        "yearUsd": 1689.9921349625092
+        "epochEth": 0.00001422,
+        "dayEth": 0.0031994999999999997,
+        "yearEth": 1.1678175,
+        "epochUsd": 0.020424737295179997,
+        "dayUsd": 4.595565891415499,
+        "yearUsd": 1677.3815503666574
       }
     },
     {
       "withdrawal": "0x2963007b10813bc06cd8d93b8bc6b5bc3a0271b3",
       "validators": 1,
       "incidents": 1,
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "rate": 1,
       "exposure": {
-        "epochEth": 0.000014227,
-        "dayEth": 0.003201075,
-        "yearEth": 1.168392375,
-        "epochUsd": 0.020578290836682,
-        "dayUsd": 4.6301154382534495,
-        "yearUsd": 1689.9921349625092
-      }
-    },
-    {
-      "withdrawal": "0x8eae1d21ba835f0b73c7820f0138b4547ac8f8b4",
-      "validators": 1,
-      "incidents": 1,
-      "shortfallGwei": 14227,
-      "rate": 1,
-      "exposure": {
-        "epochEth": 0.000014227,
-        "dayEth": 0.003201075,
-        "yearEth": 1.168392375,
-        "epochUsd": 0.020578290836682,
-        "dayUsd": 4.6301154382534495,
-        "yearUsd": 1689.9921349625092
+        "epochEth": 0.00001422,
+        "dayEth": 0.0031994999999999997,
+        "yearEth": 1.1678175,
+        "epochUsd": 0.020424737295179997,
+        "dayUsd": 4.595565891415499,
+        "yearUsd": 1677.3815503666574
       }
     },
     {
       "withdrawal": "0x5cfa6254dc991ca0efaafc84ce92d960e6d4b911",
       "validators": 1,
       "incidents": 1,
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "rate": 1,
       "exposure": {
-        "epochEth": 0.000014227,
-        "dayEth": 0.003201075,
-        "yearEth": 1.168392375,
-        "epochUsd": 0.020578290836682,
-        "dayUsd": 4.6301154382534495,
-        "yearUsd": 1689.9921349625092
+        "epochEth": 0.00001422,
+        "dayEth": 0.0031994999999999997,
+        "yearEth": 1.1678175,
+        "epochUsd": 0.020424737295179997,
+        "dayUsd": 4.595565891415499,
+        "yearUsd": 1677.3815503666574
       }
     },
     {
       "withdrawal": "0x5ae5ba02e9561704d0438f853e4756d3c1103bee",
       "validators": 1,
       "incidents": 1,
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "rate": 1,
       "exposure": {
-        "epochEth": 0.000014227,
-        "dayEth": 0.003201075,
-        "yearEth": 1.168392375,
-        "epochUsd": 0.020578290836682,
-        "dayUsd": 4.6301154382534495,
-        "yearUsd": 1689.9921349625092
+        "epochEth": 0.00001422,
+        "dayEth": 0.0031994999999999997,
+        "yearEth": 1.1678175,
+        "epochUsd": 0.020424737295179997,
+        "dayUsd": 4.595565891415499,
+        "yearUsd": 1677.3815503666574
       }
     },
     {
       "withdrawal": "0x209750654487139012115bd896759fab99bab8fb",
       "validators": 1,
       "incidents": 1,
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "rate": 1,
       "exposure": {
-        "epochEth": 0.000014227,
-        "dayEth": 0.003201075,
-        "yearEth": 1.168392375,
-        "epochUsd": 0.020578290836682,
-        "dayUsd": 4.6301154382534495,
-        "yearUsd": 1689.9921349625092
+        "epochEth": 0.00001422,
+        "dayEth": 0.0031994999999999997,
+        "yearEth": 1.1678175,
+        "epochUsd": 0.020424737295179997,
+        "dayUsd": 4.595565891415499,
+        "yearUsd": 1677.3815503666574
+      }
+    },
+    {
+      "withdrawal": "0xeaa1be0ab026061355386e984e623cfe65fa3b63",
+      "validators": 1,
+      "incidents": 1,
+      "shortfallGwei": 14220,
+      "rate": 1,
+      "exposure": {
+        "epochEth": 0.00001422,
+        "dayEth": 0.0031994999999999997,
+        "yearEth": 1.1678175,
+        "epochUsd": 0.020424737295179997,
+        "dayUsd": 4.595565891415499,
+        "yearUsd": 1677.3815503666574
+      }
+    },
+    {
+      "withdrawal": "0x21308a5a1286a967727ea58981fa9fce49685687",
+      "validators": 1,
+      "incidents": 1,
+      "shortfallGwei": 14220,
+      "rate": 1,
+      "exposure": {
+        "epochEth": 0.00001422,
+        "dayEth": 0.0031994999999999997,
+        "yearEth": 1.1678175,
+        "epochUsd": 0.020424737295179997,
+        "dayUsd": 4.595565891415499,
+        "yearUsd": 1677.3815503666574
+      }
+    },
+    {
+      "withdrawal": "0x0feba1ca7756dc053c14bfd6465ae472e4b813e0",
+      "validators": 1,
+      "incidents": 1,
+      "shortfallGwei": 14220,
+      "rate": 1,
+      "exposure": {
+        "epochEth": 0.00001422,
+        "dayEth": 0.0031994999999999997,
+        "yearEth": 1.1678175,
+        "epochUsd": 0.020424737295179997,
+        "dayUsd": 4.595565891415499,
+        "yearUsd": 1677.3815503666574
       }
     }
   ],
   "incidents": [
-    {
-      "index": "206",
-      "status": "active_ongoing",
-      "missed": [
-        "source",
-        "target",
-        "head"
-      ],
-      "cause": "offline: no attestation included",
-      "shortfallGwei": 139619,
-      "effectiveBalance": "314000000000",
-      "withdrawal": "0x03a40eca8b9b77c204206277d018cfe1cfea66c2"
-    },
     {
       "index": "49",
       "status": "active_ongoing",
@@ -211,7 +198,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0xd083262f13b9713d8a32ef9d11360e2ce1bea58c"
     },
@@ -224,7 +211,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0xc7599b60f05639f93d26e58d56d90c526a6e7575"
     },
@@ -237,61 +224,9 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0x2963007b10813bc06cd8d93b8bc6b5bc3a0271b3"
-    },
-    {
-      "index": "116",
-      "status": "active_ongoing",
-      "missed": [
-        "source",
-        "target",
-        "head"
-      ],
-      "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
-      "effectiveBalance": "32000000000",
-      "withdrawal": "0x8519ef5e80eb37927875357b79193e95d5eea3b2"
-    },
-    {
-      "index": "117",
-      "status": "active_ongoing",
-      "missed": [
-        "source",
-        "target",
-        "head"
-      ],
-      "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
-      "effectiveBalance": "32000000000",
-      "withdrawal": "0x8519ef5e80eb37927875357b79193e95d5eea3b2"
-    },
-    {
-      "index": "118",
-      "status": "active_ongoing",
-      "missed": [
-        "source",
-        "target",
-        "head"
-      ],
-      "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
-      "effectiveBalance": "32000000000",
-      "withdrawal": "0x8519ef5e80eb37927875357b79193e95d5eea3b2"
-    },
-    {
-      "index": "129",
-      "status": "active_ongoing",
-      "missed": [
-        "source",
-        "target",
-        "head"
-      ],
-      "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
-      "effectiveBalance": "32000000000",
-      "withdrawal": "0x8eae1d21ba835f0b73c7820f0138b4547ac8f8b4"
     },
     {
       "index": "142",
@@ -302,7 +237,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0x5cfa6254dc991ca0efaafc84ce92d960e6d4b911"
     },
@@ -315,7 +250,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0x5ae5ba02e9561704d0438f853e4756d3c1103bee"
     },
@@ -328,7 +263,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0x209750654487139012115bd896759fab99bab8fb"
     },
@@ -341,7 +276,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0xeaa1be0ab026061355386e984e623cfe65fa3b63"
     },
@@ -354,7 +289,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0x21308a5a1286a967727ea58981fa9fce49685687"
     },
@@ -367,7 +302,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0x0feba1ca7756dc053c14bfd6465ae472e4b813e0"
     },
@@ -380,7 +315,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0x549d5849fa373d8f6e95a0a6699e2377b7b7eec8"
     },
@@ -393,7 +328,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0xf1c9017bfe7bb2a9f3f4951f12635c6fbc0389f0"
     },
@@ -406,7 +341,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0xf1c9017bfe7bb2a9f3f4951f12635c6fbc0389f0"
     },
@@ -419,7 +354,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0xf1c9017bfe7bb2a9f3f4951f12635c6fbc0389f0"
     },
@@ -432,7 +367,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 14227,
+      "shortfallGwei": 14220,
       "effectiveBalance": "32000000000",
       "withdrawal": "0xbb438164e3a58952ae9cf01d007dccd90810ac67"
     },
@@ -445,7 +380,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 12892,
+      "shortfallGwei": 12887,
       "effectiveBalance": "29000000000",
       "withdrawal": "0x77a48f262317d81b1e4717a95d8def8ee0d051fa"
     },
@@ -458,7 +393,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 12892,
+      "shortfallGwei": 12887,
       "effectiveBalance": "29000000000",
       "withdrawal": "0x7a2b9dfcd6f7436b99d6cb16a2bcc0e708c62740"
     },
@@ -471,7 +406,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 12892,
+      "shortfallGwei": 12887,
       "effectiveBalance": "29000000000",
       "withdrawal": "0xa2e496083206dd130fb611a8b07e96eae86b2379"
     },
@@ -484,7 +419,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 12448,
+      "shortfallGwei": 12442,
       "effectiveBalance": "28000000000",
       "withdrawal": "0xc5a8c0b0ccfa2c715cc59596885ebd7d05642fda"
     },
@@ -497,7 +432,7 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 12004,
+      "shortfallGwei": 11997,
       "effectiveBalance": "27000000000",
       "withdrawal": "0xdce78806e5af68b961d5cf802d0237d7bae7ccf4"
     },
@@ -510,9 +445,20 @@
         "head"
       ],
       "cause": "offline: no attestation included",
-      "shortfallGwei": 12004,
+      "shortfallGwei": 11997,
       "effectiveBalance": "27000000000",
       "withdrawal": "0xd8e551de0fd736d6bb8384f35dc00ff5e88191e3"
+    },
+    {
+      "index": "60",
+      "status": "active_ongoing",
+      "missed": [
+        "head"
+      ],
+      "cause": "slow head vote",
+      "shortfallGwei": 2110,
+      "effectiveBalance": "32000000000",
+      "withdrawal": "0xf10d6d7ed9b178c2caf9dd598c7ccdd757dee239"
     },
     {
       "index": "84",
@@ -521,77 +467,45 @@
         "head"
       ],
       "cause": "slow head vote",
-      "shortfallGwei": 2116,
+      "shortfallGwei": 2110,
       "effectiveBalance": "32000000000",
       "withdrawal": "0x0b01891ef7ffd2c7476a7951e6258f043ae85f4b"
     },
     {
-      "index": "1223",
+      "index": "133",
       "status": "active_ongoing",
       "missed": [
         "head"
       ],
       "cause": "slow head vote",
-      "shortfallGwei": 2116,
+      "shortfallGwei": 2110,
+      "effectiveBalance": "32000000000",
+      "withdrawal": "0x7891804096b1fcf3177b0e9fc5a0118908f52418"
+    },
+    {
+      "index": "1585",
+      "status": "active_ongoing",
+      "missed": [
+        "head"
+      ],
+      "cause": "slow head vote",
+      "shortfallGwei": 2110,
       "effectiveBalance": "32000000000",
       "withdrawal": "0x1a9495eb5f079d92d8a1867d33c6d25013564d06"
     },
     {
-      "index": "1368",
+      "index": "1593",
       "status": "active_ongoing",
       "missed": [
         "head"
       ],
       "cause": "slow head vote",
-      "shortfallGwei": 2116,
+      "shortfallGwei": 2110,
       "effectiveBalance": "32000000000",
-      "withdrawal": "0xcf17ee91aadc947da551414c0a21278945e4bcd4"
+      "withdrawal": "0xd32889de848e56579ea69500c31a151f07d42969"
     }
   ],
   "checks": [
-    {
-      "index": "206",
-      "incident": "offline: no attestation included",
-      "chain": 314000000000,
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "params": {
-        "validator_index": 206
-      },
-      "verdict": "agree",
-      "why": null,
-      "costUsd": 0.02,
-      "escalation": null,
-      "answers": [
-        {
-          "miner": "6220",
-          "name": "VeriReceipt Deterministic Oracle",
-          "usable": true,
-          "why": null,
-          "value": 314000000000,
-          "signal": "0x28612e48601985d446474a0ffa977aea4125a235e50945b8c7aa7781ec4a1065"
-        },
-        {
-          "miner": "6255",
-          "name": "PREFLIGHT Infrastructure Signals",
-          "usable": true,
-          "why": null,
-          "value": 314000000000,
-          "signal": "0xa6a58ea0baa6d38e6a2c3ed32a024b10566f7ce825f1ad3fbe5be7966a6296b9"
-        }
-      ],
-      "vsChain": [
-        {
-          "miner": "6220",
-          "state": "matches chain",
-          "value": 314000000000
-        },
-        {
-          "miner": "6255",
-          "state": "matches chain",
-          "value": 314000000000
-        }
-      ]
-    },
     {
       "index": "49",
       "incident": "offline: no attestation included",
@@ -611,7 +525,7 @@
           "usable": true,
           "why": null,
           "value": 32000000000,
-          "signal": "0xa0e922524b8cde5c2d26e8159b4f44e10804c6752f0da80bb6d1624d62284328"
+          "signal": "0xe5adb2822769fb0fc7f88d8c520b2b30279f5318833d31813b0a72ed42549d89"
         },
         {
           "miner": "6255",
@@ -619,7 +533,7 @@
           "usable": true,
           "why": null,
           "value": 32000000000,
-          "signal": "0x39ac6b89e221f58831e776d6fbf64835fe183ba18967825f5bddd3b672a0e952"
+          "signal": "0x71b4038a84a0eceda5aea5b01279ec6f7819592709febc7a6415102a84063ebd"
         }
       ],
       "vsChain": [
@@ -632,6 +546,73 @@
           "miner": "6255",
           "state": "matches chain",
           "value": 32000000000
+        }
+      ]
+    },
+    {
+      "index": "50",
+      "incident": "offline: no attestation included",
+      "chain": 32000000000,
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "params": {
+        "validator_index": 50
+      },
+      "verdict": "disagree",
+      "why": null,
+      "costUsd": 0.03,
+      "escalation": {
+        "miner": {
+          "id": "6270",
+          "name": "Nightshift Beacon Validator Verify (chain state via Beacon API, keyless)"
+        },
+        "signal": "0xe46efd66a120104b841c1387ba47a21532d2b3efe6471572fc569e0b6884215d",
+        "sides_with": "neither"
+      },
+      "answers": [
+        {
+          "miner": "6220",
+          "name": "VeriReceipt Deterministic Oracle",
+          "usable": true,
+          "why": null,
+          "value": 32000000000,
+          "signal": "0x5bb39913f3aaa1287838cfa6f3f2b5a51b146128c9a72b2a203aa4733b26123a"
+        },
+        {
+          "miner": "6255",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "usable": true,
+          "why": null,
+          "value": 0,
+          "signal": "0xc1380e0cd223387b46dac2beff64dfc475f5c97099a96560be2aa224a7cd1790"
+        },
+        {
+          "miner": "6270",
+          "name": "Nightshift Beacon Validator Verify (chain state via Beacon API, keyless)",
+          "usable": true,
+          "why": null,
+          "value": 32,
+          "signal": "0xe46efd66a120104b841c1387ba47a21532d2b3efe6471572fc569e0b6884215d"
+        }
+      ],
+      "vsChain": [
+        {
+          "miner": "6220",
+          "state": "matches chain",
+          "value": 32000000000
+        },
+        {
+          "miner": "6255",
+          "state": "contradicts chain",
+          "value": 0,
+          "chain": 32000000000,
+          "off": -32000000000
+        },
+        {
+          "miner": "6270",
+          "state": "contradicts chain",
+          "value": 32,
+          "chain": 32000000000,
+          "off": -31999999968
         }
       ]
     },
@@ -654,7 +635,7 @@
           "usable": true,
           "why": null,
           "value": 32000000000,
-          "signal": "0x6caeebbfb4567eb4237079e080814c94d550661fbeface8307fbae79438f5003"
+          "signal": "0x2acbd2d8b80940d45510e92d94af98e92578117917cf326eb91a9dd3af1ba49e"
         },
         {
           "miner": "6255",
@@ -662,7 +643,7 @@
           "usable": true,
           "why": null,
           "value": 32000000000,
-          "signal": "0x399aed12ccecec68abbbfc29deb5be45e1de6438d6e9c45eef9e805b128fe587"
+          "signal": "0xb9bc17f8dbab2963ba15e57b857aa7f47b7ccb1d4029fa80688fcb4db0b0f446"
         }
       ],
       "vsChain": [
