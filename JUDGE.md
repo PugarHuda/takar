@@ -2,6 +2,8 @@
 
 ## In one page
 
+Submitted as three apps: Takar (this repository), and two products split out with their own repositories for separate entries: [takar-trade-assurance](https://github.com/PugarHuda/takar-trade-assurance) and [takar-gold-rush](https://github.com/PugarHuda/takar-gold-rush). Both run from this repository's code; the copies carry their own tests.
+
 **Takar: never act on one answer from Telegraph.** It is the verification layer that tells you when two "independent" miners are really one operator, writes who was right on chain, and lets money move only when that record agrees. Ethereum Sepolia, test USDC.
 
 What it found by doing that: the node lists 2,189 active miners, but they pay out to 86 fee addresses, and one address alone holds 76% of them. EVENT_OUTCOME has 39 miners but only 7 operators. Two miners from different operators still disagreed on a third of the outcome questions we compared (13 of 40; 95% interval 20–48%), but on only 1 of 24 price, temperature, gas and sanctions questions (Ethereum gas, which moves every block): the second opinion matters most where the answer is a judgment about an event. When both providers name a source, Takar also checks it: "Did Argentina win the 2022 World Cup?" came back agreed by two operators that both read Wikipedia, which the reply reports as one source relayed twice. A third check flags two operators returning the same precise number (lib/second.mjs fingerprint). Tested on pairs that call the same API at the same moment (receipts/fingerprint-probe.json), it never fired: two CoinGecko wrappers gave ETH 1714.24 and 1713.84, because each caches at its own time. So it is kept as a positive signal only, and the registry endpoint stays the main test. The probe also caught two wrong answers: miner 7311 priced BTC at $70.42 (SOL's price), and miner 7312 answered a Lido TVL question with Uniswap's token. See https://takar-telegraph.vercel.app/network.html.
@@ -94,7 +96,7 @@ curl -X POST https://takar-telegraph.vercel.app/api/second-opinion -H 'content-t
 
 ## Check it in five minutes, with no wallet
 
-1. `npm install && npm test` runs 674 offline checks: the payment signers (exact and escrow), the fleet, the outcome resolver, the scorecard, Settle, Trade Assurance and the Mission 05 note. `cd onchain && forge install foundry-rs/forge-std --no-git && forge test` runs the 35 contract tests. No network, no funds.
+1. `npm install && npm test` runs 674 offline checks: the payment signers (exact and escrow), the fleet, the outcome resolver, the scorecard, Settle, Trade Assurance and the Mission 05 note. `cd onchain && forge install foundry-rs/forge-std --no-git && forge test` runs the 42 contract tests. No network, no funds.
 2. On the site, press **Verify the signature in this browser** under the scorecard. It checks the Ed25519 signature against the key pinned in the page, with WebCrypto.
 3. On the site, use **Ask the outcome miner yourself**. It calls the miner's own endpoint, with no wallet.
 4. Open `receipts/ledger.jsonl` and pick a line with `"status":"paid"`.
@@ -178,7 +180,7 @@ The escalation tally counts confirmed claims only.
 
 ## Mission 06: Gold Rush dossiers (gold mines are one of the mission's named buyers; built for Telegraph's Gold Rush app)
 
-Ahmed asked the Gold Rush contributors for the verification side: show both figures, check whether they mean different periods, trace every finding to its record, and export a dossier. [goldrush.html](https://takar-telegraph.vercel.app/goldrush.html) does that from the two Gold Rush miners (goldrush-qld-history 7310050 and OathCast 64176), asked by id and paid through Telegraph.
+Ahmed asked the Gold Rush contributors for the verification side: show both figures, check whether they mean different periods, trace every finding to its record, and export a dossier. [goldrush.html](https://takar-telegraph.vercel.app/goldrush.html) does that from the two Gold Rush miners (goldrush-qld-history and OathCast, asked by registration ids 6147 and 6131 since the node retired the YAML ids on 2 Dec), asked by id and paid through Telegraph.
 
 | Check | What it found |
 |---|---|
