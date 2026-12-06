@@ -12,7 +12,7 @@ import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync } fr
 import { ethers } from "ethers";
 import { ask, ranked, NODE } from "../lib/telegraph.mjs";
 import { secondOpinion } from "../lib/second.mjs";
-import { attestationIncident, idealFor, exposure, againstChain, stablecoinRisk, treasury, routeCompare, reconcileLeg, reservesAgree, slippageCurve, deskAlerts } from "../lib/desks.mjs";
+import { attestationIncident, idealFor, exposure, againstChain, stablecoinRisk, treasury, routeCompare, reconcileLeg, reservesAgree, slippageCurve, deskAlerts, perChain } from "../lib/desks.mjs";
 
 const BEACON = process.env.BEACON ?? "https://ethereum-beacon-api.publicnode.com";
 const MAINNET = new ethers.JsonRpcProvider(process.env.MAINNET_RPC ?? "https://ethereum-rpc.publicnode.com", 1, { staticNetwork: true });
@@ -171,12 +171,20 @@ async function stablecoins() {
     // Asked for the all-chain supply too; recorded, and flagged when the answer is just the Ethereum figure again.
     const allChain = usableValues(supplyAll);
     const allChainIsEthereum = allChain.length > 0 && allChain.every((v) => Math.abs(v / supplyChain - 1) < 0.001);
+    // Per-chain breakdown, where a miner gives one on its signal record (Truvian 6194): its Ethereum
+    // part is checked against Takar's own read; the other chains are listed.
+    const byChain = [];
+    for (const a of supplyAll.answers.filter((x) => x.signal)) {
+      const rec = await getJ(`${NODE}/engine/v1/signal/${a.signal}`).catch(() => null);
+      const pc = perChain(rec?.payload?.response?.by_chain, supplyChain);
+      if (pc) byChain.push({ miner: a.miner, signal: a.signal, ...pc });
+    }
     // Units differ by miner (whole vs micro); compared after putting both in whole units, not raw.
     const { agreed: agreedReserve, whole: reserves } = reservesAgree(usableValues(reserve), supplyChain);
     const sources = reserve.answers.filter((a) => a.usable).map((a) => a.miner);
     const reserveWhy = reserves.length < 2 ? `only ${reserves.length} usable reserve figure${reserves.length === 1 ? "" : "s"} (miner ${sources.join(", ") || "none"})` : `the two reserve figures differ by ${((Math.abs(reserves[0] - reserves[1]) / Math.max(...reserves)) * 100).toFixed(2)}%`;
     const risk = stablecoinRisk({ symbol: sym, supplyChain, supplyAll: all?.supply ?? null, supplyAnswers: supplies, reserve: agreedReserve, reserves, reserveWhy, oracle: oracle?.price ?? null, pegs: usableValues(price), exitUsd: exit[sym] });
-    coins.push({ symbol: sym, contract: T[sym], supplyChain, allChains: all, oracle, allChain, allChainIsEthereum, reserves, agreedReserve, reserveOverEthereumSupply: agreedReserve != null ? agreedReserve / supplyChain : null, reserveOverAllChains: agreedReserve != null && all?.supply ? agreedReserve / all.supply : null, risk, asks: { supply, supplyAll, reserve, price } });
+    coins.push({ symbol: sym, contract: T[sym], supplyChain, allChains: all, oracle, allChain, allChainIsEthereum, byChain, reserves, agreedReserve, reserveOverEthereumSupply: agreedReserve != null ? agreedReserve / supplyChain : null, reserveOverAllChains: agreedReserve != null && all?.supply ? agreedReserve / all.supply : null, risk, asks: { supply, supplyAll, reserve, price } });
   }
   const positions = JSON.parse(arg("positions", '[{"symbol":"USDC","usd":12000000},{"symbol":"USDT","usd":9000000},{"symbol":"PYUSD","usd":4000000}]'));
   const book = treasury(positions, coins.map((c) => c.risk));
@@ -184,7 +192,7 @@ async function stablecoins() {
     title: "Stablecoin treasury: reserves, peg, exit liquidity and actions", run,
     method: "For each coin Takar reads its Ethereum supply from the token contract, its price from the Chainlink USD feed on Ethereum, and the exit depth of the USDC/USDT 0.01% Uniswap pool; the supply on all chains comes from DefiLlama, which sums each chain's own token contract. It then buys supply, attested reserve and price from two Telegraph miners on different operators. A paid figure that contradicts the chain is reported, not used. Reserves back every chain, so cover is the agreed reserve over the all-chain supply. Reserve figures are put in whole units before they are compared (miners answer in whole and in micro-units). REDUCE: reserve below the all-chain supply, or the Chainlink or a paid price outside $1 ± 0.5%. WATCH: a check could not be confirmed by two independent sources. HOLD: all confirmed.",
     scenario: "Illustrative treasury (the positions are a scenario; every market figure is live).", positions,
-    summary: { actions: Object.fromEntries(coins.map((c) => [c.symbol, c.risk.action])), reserveOverEthereumSupply: Object.fromEntries(coins.map((c) => [c.symbol, c.reserveOverEthereumSupply == null ? null : +c.reserveOverEthereumSupply.toFixed(4)])), reserveOverAllChains: Object.fromEntries(coins.map((c) => [c.symbol, c.reserveOverAllChains == null ? null : +c.reserveOverAllChains.toFixed(4)])), chainlink: Object.fromEntries(coins.map((c) => [c.symbol, c.oracle?.price ?? null])), allChainAnsweredWithEthereumFigure: Object.fromEntries(coins.map((c) => [c.symbol, c.allChainIsEthereum])), atRiskUsd: book.atRisk, atRiskShare: book.atRiskShare, reasons: Object.fromEntries(coins.map((c) => [c.symbol, c.risk.reasons])), costUsd: +coins.reduce((s, c) => s + c.asks.supply.costUsd + c.asks.supplyAll.costUsd + c.asks.reserve.costUsd + c.asks.price.costUsd, 0).toFixed(2) },
+    summary: { actions: Object.fromEntries(coins.map((c) => [c.symbol, c.risk.action])), reserveOverEthereumSupply: Object.fromEntries(coins.map((c) => [c.symbol, c.reserveOverEthereumSupply == null ? null : +c.reserveOverEthereumSupply.toFixed(4)])), reserveOverAllChains: Object.fromEntries(coins.map((c) => [c.symbol, c.reserveOverAllChains == null ? null : +c.reserveOverAllChains.toFixed(4)])), chainlink: Object.fromEntries(coins.map((c) => [c.symbol, c.oracle?.price ?? null])), allChainAnsweredWithEthereumFigure: Object.fromEntries(coins.map((c) => [c.symbol, c.allChainIsEthereum])), perChainEthereum: Object.fromEntries(coins.map((c) => [c.symbol, c.byChain.map((b) => `${b.miner}: ${b.ethereum}`)])), atRiskUsd: book.atRisk, atRiskShare: book.atRiskShare, reasons: Object.fromEntries(coins.map((c) => [c.symbol, c.risk.reasons])), costUsd: +coins.reduce((s, c) => s + c.asks.supply.costUsd + c.asks.supplyAll.costUsd + c.asks.reserve.costUsd + c.asks.price.costUsd, 0).toFixed(2) },
     book, coins, exitPool: pool,
   });
 }
