@@ -7,7 +7,7 @@ import { cpSync, mkdirSync, writeFileSync, readFileSync, existsSync, statSync } 
 import { join, dirname } from "node:path";
 const [src, dest, product] = process.argv.slice(2);
 const SKIP = /(^|[\\/])(node_modules|target|\.anchor|test-ledger|out|cache|lib[\\/]forge-std)([\\/]|$)/;
-const common = ["lib/telegraph.mjs", "lib/x402.mjs", "lib/second.mjs", "lib/praman.mjs", "LICENSE"];
+const common = ["lib/text.mjs", "lib/telegraph.mjs", "lib/x402.mjs", "lib/second.mjs", "lib/praman.mjs", "LICENSE"];
 const sets = {
   "trade-assurance": [...common, "lib/trade.mjs", "lib/trade.test.mjs", "lib/countersign.mjs", "scripts/trade-assurance.mjs", "scripts/case-file.mjs", "scripts/keeper.mjs",
     "onchain/src/TakarSettle.sol", "onchain/src/TakarSettle3.sol", "onchain/src/TakarSettle4.sol", "onchain/src/TakarSettle5.sol", "onchain/src/TakarSettle6.sol",

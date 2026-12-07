@@ -70,14 +70,15 @@ async function show(slug) {
   // the slug comes from the URL hash: only a plain dossier slug may reach the page (DOM XSS, CodeQL js/xss)
   slug = String(slug ?? "").toLowerCase();
   if (!/^[a-z0-9-]{1,60}$/.test(slug)) slug = "mount-morgan";
+  const safe = encodeURIComponent(slug); // a sanitizer CodeQL recognises; a no-op for valid slugs
   document.querySelectorAll("nav.mines button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === slug)));
   docEl.innerHTML = "<p>Loading…</p>";
   try {
-    const md = await fetch(`dossiers/${slug}.md`).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+    const md = await fetch(`dossiers/${safe}.md`).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
     render(md);
-    dl.innerHTML = `Download: <a href="dossiers/${slug}.pdf" download>PDF</a> · <a href="dossiers/${slug}.md" download>Markdown</a> · <a href="receipts/dossier-${slug}.json" download>signed JSON</a> (Ed25519, with every paid answer and the structured record) · <a href="dossiers/${slug}.prov.json" download>provenance</a> (W3C PROV-JSON: every figure, the ask or register read behind it, and who supplied it)`;
-    history.replaceState(null, "", `#${slug}`);
-    showProv(slug);
+    dl.innerHTML = `Download: <a href="dossiers/${safe}.pdf" download>PDF</a> · <a href="dossiers/${safe}.md" download>Markdown</a> · <a href="receipts/dossier-${safe}.json" download>signed JSON</a> (Ed25519, with every paid answer and the structured record) · <a href="dossiers/${safe}.prov.json" download>provenance</a> (W3C PROV-JSON: every figure, the ask or register read behind it, and who supplied it)`;
+    history.replaceState(null, "", `#${safe}`);
+    showProv(safe);
   } catch (e) { docEl.innerHTML = `<p class="bad">Could not load (${esc(e.message)}).</p>`; }
 }
 // The PROV file as a table: one row per figure, joined to its source, its paid ask and its publisher.
