@@ -66,7 +66,7 @@ const INVOICE_MINERS = process.env.TAKAR_INVOICE_MINERS ? process.env.TAKAR_INVO
 // locode/area: the port authority's own record of the call (Portnet via Digitraffic), LS = Länsisatama.
 const PORTS = { "Helsinki West Harbour": { lat: 60.1497, lon: 24.9155, radiusKm: 1.5, locode: "FIHEL", area: "LS" } };
 const IDENTITY_MINER = 5300; // was 731005 until the node retired YAML ids (2 Dec) // Sadiq's B2B identity miner: legal name + LEI (Ahmed asked for it in Takar's flow)
-const CACHET = 804211; // AJ's sanctions miner: official entry IDs and snapshot dates per list
+const CACHET = 6209; // registration id (YAML 804211 retired 2 Dec). AJ's sanctions miner: official entry IDs and snapshot dates per list
 
 /** Port calls for the vessel over the last three days, from Fintraffic Digitraffic (Portnet). Free, no key.
  *  The same agency also publishes AIS, but this is a different record: arrivals and departures

@@ -12,6 +12,7 @@ const CASES = [
   ["INVOICE_LEDGER_RECONCILE_GENERAL", 6314, INV],
   ["B2B_IDENTITY_ENRICHMENT_GENERAL", 5300, { company: "Siemens AG" }],
   ["SANCTIONS_SCREENING_MATCH_GENERAL", 5298, { name: "Bank Rossiya" }],
+  ["SANCTIONS_SCREENING_MATCH_GENERAL", 6209, { name: "Bank Rossiya" }],
 ];
 const only = process.argv[2] ? process.argv[2].split(",") : null;
 let bad = 0;
