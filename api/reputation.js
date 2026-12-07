@@ -4,7 +4,8 @@
 // Which miner to ask: Telegraph miners for an intent, ranked by the open EAS
 // record of how their answers held up (Wilson lower bound of accuracy; honest
 // abstentions are coverage, not error). Free, read-only.
-import { readAttestations, rank, attesterWeights, withdrawnSignals, badgeSvg } from "../lib/reputation.mjs";
+import { readAttestations, rank, attesterWeights, withdrawnSignals, badgeText } from "../lib/reputation.mjs";
+import { badge } from "../lib/minerreport.mjs";
 import { SCHEMA_UID } from "./second-opinion.js";
 
 let cache = { at: 0, atts: [] };
@@ -26,7 +27,8 @@ export default async function handler(req, res) {
       const row = rank(cache.atts, { intent, withdrawn: cache.withdrawn }).find((r) => String(r.minerId) === miner);
       res.setHeader("Content-Type", "image/svg+xml");
       res.setHeader("Cache-Control", "s-maxage=900");
-      return res.status(200).send(badgeSvg(row, intent));
+      const b = badgeText(row, intent);
+      return res.status(200).send(badge(b.label, b.value, b.ok));
     }
     const intents = [...new Set(cache.atts.map((a) => a.intent))];
     res.setHeader("Cache-Control", "s-maxage=300");
