@@ -67,6 +67,9 @@ const render = (md) => {
   docEl.querySelectorAll("a").forEach((a) => { if (!/^(https?:|\/|[a-z0-9#])/i.test(a.getAttribute("href") ?? "") || /^(javascript|data|vbscript):/i.test(a.getAttribute("href") ?? "")) a.removeAttribute("href"); a.rel = "noopener"; });
 };
 async function show(slug) {
+  // the slug comes from the URL hash: only a plain dossier slug may reach the page (DOM XSS, CodeQL js/xss)
+  slug = String(slug ?? "").toLowerCase();
+  if (!/^[a-z0-9-]{1,60}$/.test(slug)) slug = "mount-morgan";
   document.querySelectorAll("nav.mines button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === slug)));
   docEl.innerHTML = "<p>Loading…</p>";
   try {
