@@ -107,3 +107,5 @@ Look a place up by its QHR number at [the register](https://qhr.detsi.qld.gov.au
 - Gold Rush Queensland Mine History (Telegraph miner 7310050), RESEARCH_QUERY_GENERAL: [Telegraph signal 0x9e4b6e99…](https://devnode.telegraphprotocol.com/engine/v1/signal/0x9e4b6e994cf9ff393c7068d9d0ef9d56c18a04d958ce169e6aa1c8db460bf1e2), $0.01; node rank for the intent: #17 of 32
 
 Rank is shown next to the evidence, never in place of it.
+
+**Provenance:** every figure above is traced in W3C PROV-JSON (17 entities, 6 activities, 8 agents: the paid asks with their signal hashes, the direct register reads with their times, and the other teams' checks), in the signed JSON under `provenance` and as [tyrconnel.prov.json](tyrconnel.prov.json).

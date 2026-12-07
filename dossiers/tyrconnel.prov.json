@@ -1,0 +1,389 @@
+{
+  "prefix": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "takar": "https://takar-telegraph.vercel.app/ns#",
+    "tg": "https://devnode.telegraphprotocol.com/engine/v1/signal/"
+  },
+  "entity": {
+    "takar:production-minocc-2017-total-ores-prod-43836-x-1988": {
+      "prov:type": "takar:ProductionFigure",
+      "takar:tonnes": 1.8193,
+      "takar:scope": "site_total",
+      "takar:period": "?-1988",
+      "prov:label": "Queensland Mineral Occurrence Data, MINOCC 2017 (Queensland Mineral Occurrence Data, ds000004; digital data version April 2017)"
+    },
+    "takar:source-minocc-2017-total-ores-prod-43836": {
+      "prov:type": "takar:CitedSource",
+      "prov:location": "https://geoscience.data.qld.gov.au/dataset/ds000004"
+    },
+    "takar:production-minocc-2017-production-43836-1-x-1988": {
+      "prov:type": "takar:ProductionFigure",
+      "takar:tonnes": 1.8193,
+      "takar:scope": "period",
+      "takar:period": "?-1988",
+      "prov:label": "Queensland Mineral Occurrence Data, MINOCC 2017 (Queensland Mineral Occurrence Data, ds000004; digital data version April 2017)"
+    },
+    "takar:source-minocc-2017-production-43836-1": {
+      "prov:type": "takar:CitedSource",
+      "prov:location": "https://geoscience.data.qld.gov.au/dataset/ds000004"
+    },
+    "takar:tenure-epm-26276": {
+      "prov:type": "takar:Tenure",
+      "prov:label": "EPM 26276",
+      "takar:holder": "Beamond, Adrian Peter",
+      "takar:status": "Granted",
+      "takar:expiry": "2027-01-08"
+    },
+    "takar:tenure-ml-20340": {
+      "prov:type": "takar:Tenure",
+      "prov:label": "ML 20340",
+      "takar:holder": "CLG Properties Pty Ltd",
+      "takar:status": "Granted",
+      "takar:expiry": "2028-04-30"
+    },
+    "takar:native-title-qcd2012-004-determination": {
+      "prov:type": "takar:NativeTitleRecord",
+      "prov:label": "QCD2012/004 (determination)",
+      "takar:name": "Djungan People #2",
+      "takar:status": null
+    },
+    "takar:native-title-qi2015-040-indigenous-land-use-agreement": {
+      "prov:type": "takar:NativeTitleRecord",
+      "prov:label": "QI2015/040 (Indigenous Land Use Agreement)",
+      "takar:name": "Djungan Small Scale Miners ILUA",
+      "takar:status": null
+    },
+    "takar:native-title-qi2003-045-indigenous-land-use-agreement": {
+      "prov:type": "takar:NativeTitleRecord",
+      "prov:label": "QI2003/045 (Indigenous Land Use Agreement)",
+      "takar:name": "Djungan Small Scale Mining and Exploration",
+      "takar:status": null
+    },
+    "takar:native-title-qi2012-087-indigenous-land-use-agreement": {
+      "prov:type": "takar:NativeTitleRecord",
+      "prov:label": "QI2012/087 (Indigenous Land Use Agreement)",
+      "takar:name": "Djungan People & Tablelands Regional Council ",
+      "takar:status": null
+    },
+    "takar:native-title-qi2012-091-indigenous-land-use-agreement": {
+      "prov:type": "takar:NativeTitleRecord",
+      "prov:label": "QI2012/091 (Indigenous Land Use Agreement)",
+      "takar:name": "Djungan People and Ergon Energy ILUA",
+      "takar:status": null
+    },
+    "takar:native-title-qcd2012-004-det-cultural-heritage-party": {
+      "prov:type": "takar:NativeTitleRecord",
+      "prov:label": "QCD2012/004 DET (cultural heritage party)",
+      "takar:name": "Djungan People #2",
+      "takar:status": "DETERMINED"
+    },
+    "takar:native-title-chb021004-cultural-heritage-body": {
+      "prov:type": "takar:NativeTitleRecord",
+      "prov:label": "CHB021004 (cultural heritage body)",
+      "takar:name": "Nguddaboolgan Native Title Aboriginal\r\nCorporation",
+      "takar:status": null
+    },
+    "takar:heritage-600687": {
+      "prov:type": "takar:HeritagePlace",
+      "prov:label": "Tyrconnel Mine and Battery",
+      "takar:ref": "600687"
+    },
+    "takar:cross-check-praman": {
+      "prov:type": "takar:CrossCheck",
+      "prov:location": "https://praman-desk.vercel.app/api/gold-rush/aggregate",
+      "prov:value": "no usable consensus figure"
+    },
+    "takar:cross-check-nftking-land": {
+      "prov:type": "takar:CrossCheck",
+      "prov:location": "https://goldrush.up.railway.app/ask?question=land%20and%20rights%20at%20site%2043836",
+      "prov:value": "2 of our 2 tenure IDs within 500 m are also in theirs (23 rows to 2 km); native title QCD2012/004 at the site in both; 2 expiry dates identical"
+    },
+    "takar:dossier": {
+      "prov:type": "takar:Dossier",
+      "prov:label": "Tyrconnel",
+      "prov:generatedAtTime": "2026-11-23T15:22:15.997Z"
+    }
+  },
+  "activity": {
+    "tg:0x233e89fcb92c8bf12f45071281ba67f176ed487e273074ac364af56b86b45c9e": {
+      "prov:type": "takar:PaidTelegraphAsk",
+      "takar:intent": "RESEARCH_QUERY_GENERAL",
+      "takar:costUsd": 0.01,
+      "takar:rank": "#17 of 32"
+    },
+    "tg:0x69e0530b804ad65f88f604140f7b64a96f51c56ec7615f924733e1c14b918399": {
+      "prov:type": "takar:PaidTelegraphAsk",
+      "takar:intent": "RESEARCH_QUERY_GENERAL",
+      "takar:costUsd": 0.01,
+      "takar:rank": "#23 of 32"
+    },
+    "tg:0x9e4b6e994cf9ff393c7068d9d0ef9d56c18a04d958ce169e6aa1c8db460bf1e2": {
+      "prov:type": "takar:PaidTelegraphAsk",
+      "takar:intent": "RESEARCH_QUERY_GENERAL",
+      "takar:costUsd": 0.01,
+      "takar:rank": "#17 of 32"
+    },
+    "takar:read-tenure": {
+      "prov:type": "takar:DirectRegisterRead",
+      "prov:location": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Economy/MinesPermitsCurrent/MapServer",
+      "prov:startedAtTime": "2026-11-23T15:24:29.283Z",
+      "prov:label": "Queensland resource authorities within 500 m"
+    },
+    "takar:read-native-title": {
+      "prov:type": "takar:DirectRegisterRead",
+      "prov:location": "https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer (National Native Title Tribunal)",
+      "prov:startedAtTime": "2026-11-23T15:24:34.783Z",
+      "prov:label": "Native title and cultural heritage at the site point"
+    },
+    "takar:read-heritage": {
+      "prov:type": "takar:DirectRegisterRead",
+      "prov:location": "https://www.data.qld.gov.au/dataset/the-queensland-heritage-register",
+      "prov:startedAtTime": null,
+      "prov:label": "Queensland Heritage Register (extract)"
+    }
+  },
+  "agent": {
+    "takar:takar": {
+      "prov:type": "prov:SoftwareAgent",
+      "prov:label": "Takar dossier builder (lib/dossier.mjs)"
+    },
+    "takar:miner-7310050": {
+      "prov:type": "prov:SoftwareAgent",
+      "prov:label": "Gold Rush Queensland Mine History (Telegraph miner 7310050)"
+    },
+    "takar:miner-64176": {
+      "prov:type": "prov:SoftwareAgent",
+      "prov:label": "OathCast Queensland Gold Mines (Telegraph miner 64176)"
+    },
+    "takar:publisher-queensland-government-department-of-resources": {
+      "prov:type": "prov:Organization",
+      "prov:label": "Queensland Government (Department of Resources)"
+    },
+    "takar:publisher-national-native-title-tribunal-and-queensland-government": {
+      "prov:type": "prov:Organization",
+      "prov:label": "National Native Title Tribunal and Queensland Government"
+    },
+    "takar:publisher-queensland-government-heritage-register": {
+      "prov:type": "prov:Organization",
+      "prov:label": "Queensland Government (Heritage Register)"
+    },
+    "takar:team-praman": {
+      "prov:type": "prov:SoftwareAgent",
+      "prov:label": "Praman Desk Gold Rush arbitrator (another hackathon team)"
+    },
+    "takar:team-nftking-land": {
+      "prov:type": "prov:SoftwareAgent",
+      "prov:label": "goldrush-qld-history land and rights, NFT KING (another hackathon team)"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:r5": {
+      "prov:entity": "takar:production-minocc-2017-total-ores-prod-43836-x-1988",
+      "prov:activity": "tg:0x233e89fcb92c8bf12f45071281ba67f176ed487e273074ac364af56b86b45c9e"
+    },
+    "_:r7": {
+      "prov:entity": "takar:production-minocc-2017-production-43836-1-x-1988",
+      "prov:activity": "tg:0x233e89fcb92c8bf12f45071281ba67f176ed487e273074ac364af56b86b45c9e"
+    },
+    "_:r9": {
+      "prov:entity": "takar:tenure-epm-26276",
+      "prov:activity": "takar:read-tenure"
+    },
+    "_:r11": {
+      "prov:entity": "takar:tenure-ml-20340",
+      "prov:activity": "takar:read-tenure"
+    },
+    "_:r14": {
+      "prov:entity": "takar:native-title-qcd2012-004-determination",
+      "prov:activity": "takar:read-native-title"
+    },
+    "_:r16": {
+      "prov:entity": "takar:native-title-qi2015-040-indigenous-land-use-agreement",
+      "prov:activity": "takar:read-native-title"
+    },
+    "_:r18": {
+      "prov:entity": "takar:native-title-qi2003-045-indigenous-land-use-agreement",
+      "prov:activity": "takar:read-native-title"
+    },
+    "_:r20": {
+      "prov:entity": "takar:native-title-qi2012-087-indigenous-land-use-agreement",
+      "prov:activity": "takar:read-native-title"
+    },
+    "_:r22": {
+      "prov:entity": "takar:native-title-qi2012-091-indigenous-land-use-agreement",
+      "prov:activity": "takar:read-native-title"
+    },
+    "_:r24": {
+      "prov:entity": "takar:native-title-qcd2012-004-det-cultural-heritage-party",
+      "prov:activity": "takar:read-native-title"
+    },
+    "_:r26": {
+      "prov:entity": "takar:native-title-chb021004-cultural-heritage-body",
+      "prov:activity": "takar:read-native-title"
+    },
+    "_:r29": {
+      "prov:entity": "takar:heritage-600687",
+      "prov:activity": "takar:read-heritage"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:r1": {
+      "prov:activity": "tg:0x233e89fcb92c8bf12f45071281ba67f176ed487e273074ac364af56b86b45c9e",
+      "prov:agent": "takar:miner-7310050"
+    },
+    "_:r2": {
+      "prov:activity": "tg:0x69e0530b804ad65f88f604140f7b64a96f51c56ec7615f924733e1c14b918399",
+      "prov:agent": "takar:miner-64176"
+    },
+    "_:r3": {
+      "prov:activity": "tg:0x9e4b6e994cf9ff393c7068d9d0ef9d56c18a04d958ce169e6aa1c8db460bf1e2",
+      "prov:agent": "takar:miner-7310050"
+    },
+    "_:r8": {
+      "prov:activity": "takar:read-tenure",
+      "prov:agent": "takar:takar"
+    },
+    "_:r13": {
+      "prov:activity": "takar:read-native-title",
+      "prov:agent": "takar:takar"
+    },
+    "_:r28": {
+      "prov:activity": "takar:read-heritage",
+      "prov:agent": "takar:takar"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:r4": {
+      "prov:generatedEntity": "takar:production-minocc-2017-total-ores-prod-43836-x-1988",
+      "prov:usedEntity": "takar:source-minocc-2017-total-ores-prod-43836"
+    },
+    "_:r6": {
+      "prov:generatedEntity": "takar:production-minocc-2017-production-43836-1-x-1988",
+      "prov:usedEntity": "takar:source-minocc-2017-production-43836-1"
+    },
+    "_:r34": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:production-minocc-2017-total-ores-prod-43836-x-1988"
+    },
+    "_:r35": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:source-minocc-2017-total-ores-prod-43836"
+    },
+    "_:r36": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:production-minocc-2017-production-43836-1-x-1988"
+    },
+    "_:r37": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:source-minocc-2017-production-43836-1"
+    },
+    "_:r38": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:tenure-epm-26276"
+    },
+    "_:r39": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:tenure-ml-20340"
+    },
+    "_:r40": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:native-title-qcd2012-004-determination"
+    },
+    "_:r41": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:native-title-qi2015-040-indigenous-land-use-agreement"
+    },
+    "_:r42": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:native-title-qi2003-045-indigenous-land-use-agreement"
+    },
+    "_:r43": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:native-title-qi2012-087-indigenous-land-use-agreement"
+    },
+    "_:r44": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:native-title-qi2012-091-indigenous-land-use-agreement"
+    },
+    "_:r45": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:native-title-qcd2012-004-det-cultural-heritage-party"
+    },
+    "_:r46": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:native-title-chb021004-cultural-heritage-body"
+    },
+    "_:r47": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:heritage-600687"
+    },
+    "_:r48": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:cross-check-praman"
+    },
+    "_:r49": {
+      "prov:generatedEntity": "takar:dossier",
+      "prov:usedEntity": "takar:cross-check-nftking-land"
+    }
+  },
+  "wasAttributedTo": {
+    "_:r10": {
+      "prov:entity": "takar:tenure-epm-26276",
+      "prov:agent": "takar:publisher-queensland-government-department-of-resources"
+    },
+    "_:r12": {
+      "prov:entity": "takar:tenure-ml-20340",
+      "prov:agent": "takar:publisher-queensland-government-department-of-resources"
+    },
+    "_:r15": {
+      "prov:entity": "takar:native-title-qcd2012-004-determination",
+      "prov:agent": "takar:publisher-national-native-title-tribunal-and-queensland-government"
+    },
+    "_:r17": {
+      "prov:entity": "takar:native-title-qi2015-040-indigenous-land-use-agreement",
+      "prov:agent": "takar:publisher-national-native-title-tribunal-and-queensland-government"
+    },
+    "_:r19": {
+      "prov:entity": "takar:native-title-qi2003-045-indigenous-land-use-agreement",
+      "prov:agent": "takar:publisher-national-native-title-tribunal-and-queensland-government"
+    },
+    "_:r21": {
+      "prov:entity": "takar:native-title-qi2012-087-indigenous-land-use-agreement",
+      "prov:agent": "takar:publisher-national-native-title-tribunal-and-queensland-government"
+    },
+    "_:r23": {
+      "prov:entity": "takar:native-title-qi2012-091-indigenous-land-use-agreement",
+      "prov:agent": "takar:publisher-national-native-title-tribunal-and-queensland-government"
+    },
+    "_:r25": {
+      "prov:entity": "takar:native-title-qcd2012-004-det-cultural-heritage-party",
+      "prov:agent": "takar:publisher-national-native-title-tribunal-and-queensland-government"
+    },
+    "_:r27": {
+      "prov:entity": "takar:native-title-chb021004-cultural-heritage-body",
+      "prov:agent": "takar:publisher-national-native-title-tribunal-and-queensland-government"
+    },
+    "_:r30": {
+      "prov:entity": "takar:heritage-600687",
+      "prov:agent": "takar:publisher-queensland-government-heritage-register"
+    },
+    "_:r31": {
+      "prov:entity": "takar:cross-check-praman",
+      "prov:agent": "takar:team-praman"
+    },
+    "_:r32": {
+      "prov:entity": "takar:cross-check-nftking-land",
+      "prov:agent": "takar:team-nftking-land"
+    },
+    "_:r33": {
+      "prov:entity": "takar:dossier",
+      "prov:agent": "takar:takar"
+    }
+  },
+  "summary": {
+    "entities": 17,
+    "activities": 6,
+    "agents": 8,
+    "paid_asks": 3
+  }
+}
