@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Takar status</title>
 <meta name="description" content="Is Takar up and right: the Takar Outcome miner probed hourly with questions whose answers are known, the chain desks' last runs, and the latest run of every scheduled job.">
+<link rel="alternate" type="application/atom+xml" title="Takar chain desk alerts" href="receipts/desks/alerts.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=optional" rel="stylesheet">
@@ -36,7 +37,7 @@ th, td { border-bottom:1px solid var(--rule-soft); padding:6px 8px; text-align:l
 <main>
   <p class="small"><a href="./">Takar</a> · <a href="desks.html">Chain desks</a> · <a href="network.html">Network check</a> · <a href="https://github.com/PugarHuda/takar">GitHub</a></p>
   <h1>Status</h1>
-  <p class="lede">Is Takar up, and is it right? The Takar Outcome miner (6114) is asked every hour, through its own endpoint, questions whose answers are already settled; the chain desks and every scheduled job report their last run here. Everything below is read live from the repository and GitHub, nothing is typed in.</p>
+  <p class="lede">Is Takar up, and is it right? The Takar Outcome miner (6114) is asked every hour, through its own endpoint, questions whose answers are already settled; the chain desks and every scheduled job report their last run here. Everything below is read live from the repository and GitHub, nothing is typed in. Subscribe to alerts (a stablecoin action flipping, a miner contradicting the chain on supply or validators, an inconsistent cross-chain settlement) with the <a href="receipts/desks/alerts.xml">Atom feed</a>, or put a miner's record in a README with a badge: <code>/api/reputation?format=svg&amp;intent=TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL&amp;miner=6194</code>.</p>
 
   <section aria-labelledby="m-h"><h2 id="m-h">Takar Outcome miner (6114)</h2><div id="m">Loading…</div></section>
   <section aria-labelledby="d-h"><h2 id="d-h">Chain desks: last runs</h2><div id="d">Loading…</div></section>

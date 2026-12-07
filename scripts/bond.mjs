@@ -114,4 +114,26 @@ if (cmd === "deploy") {
   const r = await (await contract(wallet(arg("key", "FINALIZER_KEY"))).execute(id)).wait();
   log({ action: "execute", id, tx: r.hash });
   console.log(`claim ${id} paid: ${etherscan(r.hash)}`);
+} else if (cmd === "drill" || cmd === "drill-execute") {
+  // ponytail: a labelled fire drill of TakarBond2's permissionless path. Miner 6114 has never answered
+  // wrong, so the claim names a drill signal, not a real one; every wallet involved is Takar's own.
+  const d2 = JSON.parse(readFileSync(new URL("deploy-v2.json", DIR), "utf8"));
+  const a2 = JSON.parse(readFileSync(new URL("../onchain/TakarBond2.artifact.json", import.meta.url), "utf8"));
+  const at = (w) => new ethers.Contract(d2.address, a2.abi, w);
+  const step = async (action, w, call, extra = {}) => { const r = await (await call(at(w))).wait(); log({ action, contract: "TakarBond2", by: w.address, tx: r.hash, ...extra }); console.log(`${action}: ${etherscan(r.hash)}`); return r; };
+  if (cmd === "drill") {
+    const op = wallet("RABBY_TEST_KEY"), filer = wallet("FINALIZER_KEY"), verifier = wallet("TAKAR_DESK_KEY");
+    const signal = ethers.id(arg("label", "takar-bond2-fire-drill-1"));
+    for (const [w, amt] of [[op, 500_000n], [filer, 200_000n]]) if ((await erc20(w).allowance(w.address, d2.address)) < amt) await (await erc20(w).approve(d2.address, ethers.MaxUint256)).wait();
+    const b = await at(op).bonds(6114);
+    if (b.amount < 100_000n) await step("drill-stake", op, (c) => c.stake(6114, 500_000), { miner: "6114", amount: "500000" });
+    const ev = "FIRE DRILL, not a wrong answer: miner 6114 has answered every probe right. This claim exercises TakarBond2's permissionless path end to end (non-verifier files with a 0.2 USDC bond, a verifier endorses, anyone executes after the 1 h window). All wallets are Takar's own.";
+    const r = await step("drill-claim", filer, (c) => c.claim(6114, signal, 100_000, filer.address, ev), { miner: "6114", signal, amount: "100000", evidence: ev });
+    const id = Number(await at(provider).claimCount()) - 1;
+    await step("drill-approve", verifier, (c) => c.approve(id), { id });
+    console.log(`claim ${id} filed in block ${r.blockNumber}; run "drill-execute --id ${id}" after the window`);
+  } else {
+    const id = arg("id"); if (id == null) throw new Error("--id N");
+    await step("drill-execute", wallet("FINALIZER_KEY"), (c) => c.execute(id), { id });
+  }
 } else throw new Error(`unknown command ${cmd}`);

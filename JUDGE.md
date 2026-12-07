@@ -1,5 +1,13 @@
 # For reviewers
 
+## Three checks, three minutes
+
+Each claim below is checked by a link, not by reading on.
+
+1. **A paid answer taken alone is often wrong; Takar never acts on one.** [desks.html](https://takar-telegraph.vercel.app/desks.html): 59 of 286 paid Telegraph answers contradicted the chain's own figure (20.6%), and 0 of them were acted on.
+2. **The record decides who is asked next, and it is public.** [`/api/reputation?intent=VALIDATOR_PERFORMANCE_VERIFY_GENERAL`](https://takar-telegraph.vercel.app/api/reputation?intent=VALIDATOR_PERFORMANCE_VERIFY_GENERAL): every verdict is an EAS attestation on Sepolia; the miners the chain caught wrong rank last.
+3. **Another team relies on it.** Truvian Resolve pays Takar Outcome 6114 first; three of its paid asks are verified on the Telegraph node (see the Truvian section), and [status.html](https://takar-telegraph.vercel.app/status.html) shows 6114 probed hourly, answered and right.
+
 ## What changed during the submission period (4 to 8 Dec)
 
 Development stayed open until the deadline, so here is everything added after the original 3 Dec cut-off, newest last. Each item is live and tested; details are further down.
@@ -23,6 +31,8 @@ Development stayed open until the deadline, so here is everything added after th
 | 7 Dec | **Status page**: the miner probed hourly (answered and right), each desk's last run, every job's latest run | [status.html](https://takar-telegraph.vercel.app/status.html) |
 | 7 Dec | **Accessibility**: axe WCAG 2 A/AA, 0 violations on every page at desktop and mobile width | `a11y.js` |
 | 7 Dec | **Supply-chain security**: OpenSSF Scorecard, CodeQL, Dependabot, a security policy, actions pinned by commit SHA. CodeQL's first run found a DOM XSS through the Gold Rush URL hash, double unescaping and a regex range bug in the sports resolver; all fixed, 0 open alerts | `SECURITY.md`, `.github/workflows/` |
+| 7 Dec | **Miner badge**: any operator can put its open record in a README, `/api/reputation?format=svg&intent=…&miner=…` | `badgeSvg()` in `lib/reputation.mjs` |
+| 7 Dec | **Telegraph health, day by day** on network.html, with the audit column back-filled from git history for 3 to 6 Dec (marked as such) | `receipts/health.jsonl` |
 | 7 Dec | **Telegraph health, day by day**: Nakamoto coefficient, the largest operator's share, intents one operator runs a majority of, cross-operator disagreement and the wrong-alone share, one line a day from the desk job | [network.html](https://takar-telegraph.vercel.app/network.html), `receipts/health.jsonl` |
 | 7 Dec | Workflows read-only by default, write only on the job that commits (Scorecard 2.9 → 5.2); a per-chain contradiction raises an alert on the feed and webhook; Truvian's verified signals in the Takar Outcome miner entry | `.github/workflows/`, `lib/desks.mjs` |
 | 7 Dec | Mobile performance: no layout shift on any page (CLS 0, it was 0.55 on the desks on a slow connection: a late web font and late tables), first paint 1 to 2 s with 4× CPU throttling | `*.html` |

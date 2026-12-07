@@ -1,9 +1,10 @@
 // GET /api/reputation?intent=EVENT_OUTCOME_RESOLUTION_GENERAL[&attester=0x...]
+// GET /api/reputation?format=svg&intent=X&miner=ID   a README badge of that miner's record
 //
 // Which miner to ask: Telegraph miners for an intent, ranked by the open EAS
 // record of how their answers held up (Wilson lower bound of accuracy; honest
 // abstentions are coverage, not error). Free, read-only.
-import { readAttestations, rank, attesterWeights, withdrawnSignals } from "../lib/reputation.mjs";
+import { readAttestations, rank, attesterWeights, withdrawnSignals, badgeSvg } from "../lib/reputation.mjs";
 import { SCHEMA_UID } from "./second-opinion.js";
 
 let cache = { at: 0, atts: [] };
@@ -19,6 +20,14 @@ export default async function handler(req, res) {
   if (halfLifeDays !== undefined && !(halfLifeDays > 0 && halfLifeDays <= 365)) return res.status(400).json({ error: "halfLife: days, 0 < n <= 365" });
   try {
     if (Date.now() - cache.at > 5 * 60_000) cache = { at: Date.now(), atts: await readAttestations(SCHEMA_UID), withdrawn: withdrawnSignals(await fetch("https://takar-telegraph.vercel.app/receipts/disputes.jsonl").then((r) => (r.ok ? r.text() : "")).catch(() => "")) };
+    if (req.query?.format === "svg") { // README badge: ?format=svg&intent=X&miner=ID
+      const miner = String(req.query.miner ?? "");
+      if (!intent || !/^[0-9]{1,10}$/.test(miner)) { res.setHeader("Content-Type", "application/json"); return res.status(400).json({ error: "badge needs intent and a numeric miner id" }); }
+      const row = rank(cache.atts, { intent, withdrawn: cache.withdrawn }).find((r) => String(r.minerId) === miner);
+      res.setHeader("Content-Type", "image/svg+xml");
+      res.setHeader("Cache-Control", "s-maxage=900");
+      return res.status(200).send(badgeSvg(row, intent));
+    }
     const intents = [...new Set(cache.atts.map((a) => a.intent))];
     res.setHeader("Cache-Control", "s-maxage=300");
     return res.status(200).json({
