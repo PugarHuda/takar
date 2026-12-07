@@ -132,8 +132,31 @@ if (cmd === "deploy") {
     const id = Number(await at(provider).claimCount()) - 1;
     await step("drill-approve", verifier, (c) => c.approve(id), { id });
     console.log(`claim ${id} filed in block ${r.blockNumber}; run "drill-execute --id ${id}" after the window`);
-  } else {
+  } else if (cmd === "drill-execute") {
     const id = arg("id"); if (id == null) throw new Error("--id N");
     await step("drill-execute", wallet("FINALIZER_KEY"), (c) => c.execute(id), { id });
+  }
+} else if (cmd === "drill2" || cmd === "drill2-drop") {
+  // The contested path: the operator contests, one verifier backs the claim, the outside seat (Praman) does
+  // not, so the claim cannot pay and is dropped; the filer's bond goes to the operator. Takar cannot slash alone.
+  const d2 = JSON.parse(readFileSync(new URL("deploy-v2.json", DIR), "utf8"));
+  const a2 = JSON.parse(readFileSync(new URL("../onchain/TakarBond2.artifact.json", import.meta.url), "utf8"));
+  const at = (w) => new ethers.Contract(d2.address, a2.abi, w);
+  const step = async (action, w, call, extra = {}) => { const r = await (await call(at(w))).wait(); log({ action, contract: "TakarBond2", by: w.address, tx: r.hash, ...extra }); console.log(`${action}: ${etherscan(r.hash)}`); return r; };
+  if (cmd === "drill2") {
+    const op = wallet("RABBY_TEST_KEY"), filer = wallet("FINALIZER_KEY"), desk = wallet("TAKAR_DESK_KEY"), agent = wallet("AGENT_PRIVATE_KEY");
+    const signal = ethers.id(arg("label", "takar-bond2-fire-drill-2-contested"));
+    const ev = "FIRE DRILL 2, not a wrong answer: miner 6114 has answered every probe right. The operator contests; Takar's two verifier seats back the claim, Praman's seat does not, so it must be dropped and the filer's 0.2 USDC bond goes to the operator. All wallets but Praman's are Takar's own.";
+    await step("drill2-claim", filer, (c) => c.claim(6114, signal, 100_000, filer.address, ev), { miner: "6114", signal, amount: "100000", evidence: ev });
+    const id = Number(await at(provider).claimCount()) - 1;
+    await step("drill2-contest", op, (c) => c.contest(id), { id });
+    await step("drill2-approve", desk, (c) => c.approve(id), { id });
+    await step("drill2-approve", agent, (c) => c.approve(id), { id });
+    const refused = await at(filer).execute.staticCall(id).then(() => null, (e) => e.reason ?? e.shortMessage ?? String(e));
+    log({ action: "drill2-execute-refused", contract: "TakarBond2", id, reason: refused });
+    console.log(`execute with 2 of 3 verifiers: refused (${refused}); run "drill2-drop --id ${id}" after the window`);
+  } else {
+    const id = arg("id"); if (id == null) throw new Error("--id N");
+    await step("drill2-drop", wallet("FINALIZER_KEY"), (c) => c.drop(id), { id });
   }
 } else throw new Error(`unknown command ${cmd}`);
