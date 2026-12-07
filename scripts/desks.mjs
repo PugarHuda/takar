@@ -13,7 +13,7 @@ import { ethers } from "ethers";
 import { ask, ranked, NODE } from "../lib/telegraph.mjs";
 import { secondOpinion } from "../lib/second.mjs";
 import { supplies, judgeByChain } from "../lib/supply.mjs";
-import { attestationIncident, idealFor, exposure, againstChain, stablecoinRisk, treasury, routeCompare, reconcileLeg, reservesAgree, slippageCurve, deskAlerts, perChain } from "../lib/desks.mjs";
+import { attestationIncident, idealFor, exposure, againstChain, stablecoinRisk, treasury, routeCompare, reconcileLeg, reservesAgree, slippageCurve, deskAlerts, perChain, confidence } from "../lib/desks.mjs";
 
 const BEACON = process.env.BEACON ?? "https://ethereum-beacon-api.publicnode.com";
 const MAINNET = new ethers.JsonRpcProvider(process.env.MAINNET_RPC ?? "https://ethereum-rpc.publicnode.com", 1, { staticNetwork: true });
@@ -190,7 +190,9 @@ async function stablecoins() {
     const sources = reserve.answers.filter((a) => a.usable).map((a) => a.miner);
     const reserveWhy = reserves.length < 2 ? `only ${reserves.length} usable reserve figure${reserves.length === 1 ? "" : "s"} (miner ${sources.join(", ") || "none"})` : `the two reserve figures differ by ${((Math.abs(reserves[0] - reserves[1]) / Math.max(...reserves)) * 100).toFixed(2)}%`;
     const risk = stablecoinRisk({ symbol: sym, supplyChain, supplyAll: all?.supply ?? null, supplyAnswers: supplies, reserve: agreedReserve, reserves, reserveWhy, oracle: oracle?.price ?? null, pegs: usableValues(price), exitUsd: exit[sym] });
-    coins.push({ symbol: sym, contract: T[sym], supplyChain, allChains: all, oracle, allChain, allChainIsEthereum, byChain, reserves, agreedReserve, reserveOverEthereumSupply: agreedReserve != null ? agreedReserve / supplyChain : null, reserveOverAllChains: agreedReserve != null && all?.supply ? agreedReserve / all.supply : null, risk, asks: { supply, supplyAll, reserve, price } });
+    const paid = (t) => t.answers.filter((a) => a.usable && a.value != null).map((a) => ({ source: `miner ${a.miner}`, value: Number(a.value) }));
+    const conf = { supply: confidence([{ source: "Takar's chain read", value: supplyChain }, ...paid(supply)]), price: confidence([{ source: "Chainlink", value: oracle?.price ?? NaN }, ...paid(price)]) };
+    coins.push({ symbol: sym, contract: T[sym], supplyChain, allChains: all, oracle, allChain, allChainIsEthereum, byChain, confidence: conf, reserves, agreedReserve, reserveOverEthereumSupply: agreedReserve != null ? agreedReserve / supplyChain : null, reserveOverAllChains: agreedReserve != null && all?.supply ? agreedReserve / all.supply : null, risk, asks: { supply, supplyAll, reserve, price } });
   }
   const positions = JSON.parse(arg("positions", '[{"symbol":"USDC","usd":12000000},{"symbol":"USDT","usd":9000000},{"symbol":"PYUSD","usd":4000000}]'));
   const book = treasury(positions, coins.map((c) => c.risk));

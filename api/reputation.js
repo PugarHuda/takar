@@ -3,7 +3,7 @@
 // Which miner to ask: Telegraph miners for an intent, ranked by the open EAS
 // record of how their answers held up (Wilson lower bound of accuracy; honest
 // abstentions are coverage, not error). Free, read-only.
-import { readAttestations, rank, attesterWeights } from "../lib/reputation.mjs";
+import { readAttestations, rank, attesterWeights, withdrawnSignals } from "../lib/reputation.mjs";
 import { SCHEMA_UID } from "./second-opinion.js";
 
 let cache = { at: 0, atts: [] };
@@ -18,7 +18,7 @@ export default async function handler(req, res) {
   const halfLifeDays = req.query?.halfLife != null ? Number(req.query.halfLife) : undefined;
   if (halfLifeDays !== undefined && !(halfLifeDays > 0 && halfLifeDays <= 365)) return res.status(400).json({ error: "halfLife: days, 0 < n <= 365" });
   try {
-    if (Date.now() - cache.at > 5 * 60_000) cache = { at: Date.now(), atts: await readAttestations(SCHEMA_UID) };
+    if (Date.now() - cache.at > 5 * 60_000) cache = { at: Date.now(), atts: await readAttestations(SCHEMA_UID), withdrawn: withdrawnSignals(await fetch("https://takar-telegraph.vercel.app/receipts/disputes.jsonl").then((r) => (r.ok ? r.text() : "")).catch(() => "")) };
     const intents = [...new Set(cache.atts.map((a) => a.intent))];
     res.setHeader("Cache-Control", "s-maxage=300");
     return res.status(200).json({
@@ -26,7 +26,8 @@ export default async function handler(req, res) {
       attestations: cache.atts.length,
       intents,
       attester_weights: attesterWeights(cache.atts), // agreement with other attesters on shared signals; absent = no overlap yet
-      ranking: intent ? rank(cache.atts, { intent, attesters: attester ? [attester] : undefined, halfLifeDays, weights: req.query?.weighted ? attesterWeights(cache.atts) : undefined }) : undefined,
+      disputes_upheld: cache.withdrawn.size, how_to_dispute: "Open an issue at https://github.com/PugarHuda/takar/issues with the signal hash and why the desk verdict is wrong; Takar re-checks it against the chain and records the finding in receipts/disputes.jsonl. An upheld dispute withdraws that verdict from this ranking.",
+      ranking: intent ? rank(cache.atts, { intent, attesters: attester ? [attester] : undefined, halfLifeDays, withdrawn: cache.withdrawn, weights: req.query?.weighted ? attesterWeights(cache.atts) : undefined }) : undefined,
       how_to_add_evidence: "Attest to the schema on Ethereum Sepolia with (intent, minerId, signal, verdict 1 right / 2 wrong / 3 unusable / 4 wrong place / 5 abstained, truthSource). Readers can filter by attester; add &halfLife=<days> to weigh recent verdicts more, &weighted=1 to weigh attesters by their agreement with others.",
     });
   } catch (err) {
