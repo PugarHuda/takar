@@ -57,6 +57,7 @@ code { font-size:.85em; word-break:break-all; }
     <div id="vq-out" aria-live="polite"></div><div id="v">Loading…</div></section>
   <section id="stablecoins" aria-labelledby="s-h"><h2 id="s-h">#51 Stablecoin treasury</h2><div id="s">Loading…</div></section>
   <section id="settlements" aria-labelledby="x-h"><h2 id="x-h">#54 Cross-chain settlement</h2><div id="x">Loading…</div></section>
+  <section id="standing" aria-labelledby="st-h"><h2 id="st-h">Who is asked first: standing from the open record</h2><div id="st">Loading…</div></section>
   <section id="bond" aria-labelledby="b-h"><h2 id="b-h">Stake behind answers (TakarBond)</h2><div id="b">Loading…</div></section>
 </main>
 <script>
@@ -113,6 +114,11 @@ async function stablecoins() {
   <div class="wrap"><table><thead><tr><th>Coin</th><th>Ethereum supply (read by Takar)</th><th>All chains (DefiLlama)</th><th>Chainlink price (on chain)</th><th>Paid supply answers</th><th>"Across all chains" (paid)</th><th>Reserve answers</th><th>Price answers</th></tr></thead><tbody>
   ${d.coins.map((c) => `<tr><td><b>${esc(c.symbol)}</b><br><a class="small" href="https://etherscan.io/token/${esc(c.contract)}">contract</a></td><td class="n">${n(c.supplyChain)}</td><td class="n">${c.allChains?.supply ? `<a href="${esc(c.allChains.source)}">${n(c.allChains.supply)}</a><br><span class="small">${c.allChains.chains} chains</span>` : "–"}</td><td class="n">${c.oracle ? `<a href="https://etherscan.io/address/${esc(c.oracle.feed)}#readContract">${c.oracle.price.toFixed(4)}</a><br><span class="small">updated ${esc(c.oracle.updatedAt.slice(0, 16).replace("T", " "))}</span>` : "–"}</td><td class="small">${answers(c.asks.supply, (x) => n(x))}</td><td class="small">${answers(c.asks.supplyAll, (x) => n(x))}${c.allChainIsEthereum ? `<br><b class="warn">answered with the Ethereum figure again</b>` : ""}</td><td class="small">${answers(c.asks.reserve, (x) => n(x))}${c.agreedReserve != null ? `<br>agreed (whole units): <b>${n(c.agreedReserve)}</b> = ${c.reserveOverAllChains != null ? `<b>${(c.reserveOverAllChains * 100).toFixed(1)}%</b> of the supply on all chains` : `${n(c.reserveOverEthereumSupply, 2)}× the Ethereum supply`}` : ""}</td><td class="small">${answers(c.asks.price, (x) => "$" + esc(x))}</td></tr>`).join("")}
   </tbody></table></div>
+  ${d.coins.some((c) => c.byChain?.some((b) => b.judged)) ? `<h3>Per-chain answers, judged chain by chain against Takar's own reads</h3>
+  <div class="wrap"><table><thead><tr><th>Coin</th><th>Miner</th><th>Chain</th><th class="n">Miner says</th><th class="n">Takar reads</th><th>Verdict</th></tr></thead><tbody>
+  ${d.coins.flatMap((c) => (c.byChain ?? []).filter((b) => b.judged).flatMap((b) => b.judged.rows.map((r) => `<tr><td>${esc(c.symbol)}</td><td>${esc(b.miner)}</td><td>${esc(r.chain)}</td><td class="n">${n(r.theirs)}</td><td class="n">${r.takar != null ? n(r.takar) : "–"}</td><td>${r.state === "matches chain" ? esc(r.state) : `<b class="warn">${esc(r.state)}</b>`}</td></tr>`))).join("")}
+  </tbody></table></div>
+  <p class="small">Takar reads the token contract on Ethereum, Base, Arbitrum, OP, Polygon and BNB and the mint on Solana itself (<code>lib/supply.mjs</code>), so each chain in a miner's breakdown is checked, not only the total.</p>` : ""}
   <h3>Treasury scenario: what to do with each position</h3>
   <div class="wrap"><table><thead><tr><th>Position</th><th class="n">USD</th><th>Action</th><th>Why</th><th class="n">Exit through the USDC/USDT pool</th></tr></thead><tbody>
   ${d.book.rows.map((r) => `<tr><td>${esc(r.symbol)}</td><td class="n">${usd(r.usd)}</td><td>${tag(r.action)}</td><td class="small">${esc(r.reasons.join("; ") || "all checks confirmed")}</td><td class="n">${r.exitShare == null ? "no pool checked" : n(r.exitShare * 100) + "% of the position"}</td></tr>`).join("")}
@@ -164,7 +170,18 @@ async function bond() {
   ${d.claims.length ? `<div class="wrap"><table><thead><tr><th>Claim</th><th>Miner</th><th class="n">USDC</th><th>Status</th><th>Evidence</th></tr></thead><tbody>${d.claims.map((c) => `<tr><td>${c.id}</td><td>${esc(c.miner)}</td><td class="n">${n(c.amountUsdc, 2)}</td><td>${esc(c.status)}</td><td class="small">${esc(c.evidence)}</td></tr>`).join("")}</tbody></table></div>` : ""}
   <p class="small">The ${n(d.deskFindings.contradicted)} contradicted answers came from ${Object.entries(d.deskFindings.byMiner).map(([m, k]) => `${esc(m)} (${k})`).join(", ")}, ${d.deskFindings.claimable ? `${n(d.deskFindings.claimable)} of them from a staked miner.` : "whose operators have not staked, so nothing is claimable yet."} Contract ${addr(d.address)} (<a href="https://sepolia.etherscan.io/tx/${d.tx}">deploy</a>), verifiers ${d.verifiers.map(addr).join(", ")}. Snapshot ${esc(d.at)}: <a href="receipts/bond/status.json">status.json</a>. Stake from the CLI: <code>node scripts/bond.mjs stake --miner &lt;id&gt; --amount 1</code>.</p>`;
 }
-for (const f of [audit, validators, stablecoins, settlements, bond]) f().catch((e) => { console.error(e); });
+async function standing() {
+  const intents = ["VALIDATOR_PERFORMANCE_VERIFY_GENERAL", "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL", "LIQUIDITY_DEPTH_VERIFY_GENERAL"];
+  const lists = await Promise.all(intents.map((i) => J("api/reputation?intent=" + i).then((j) => [i, j?.ranking ?? []]).catch(() => [i, []])));
+  const label = { ok: "ok", watch: '<b class="warn">watch</b>', over_budget: '<b class="warn">over budget</b>' };
+  document.getElementById("st").innerHTML = `
+  <p>Every desk verdict is an EAS attestation, and the record orders who is asked next. <b>Watch</b> (borrowed from credit-rating watch lists): caught wrong at least twice and in 20% or more of judged answers, so it is asked after every miner in good standing. <b>Over budget</b> (an SRE error budget): wrong in more than half of at least three, so it is asked only when no one else is left. Unusable answers are retried, not counted as wrong; both statuses clear as right answers accumulate.</p>
+  <div class="wrap"><table><thead><tr><th>Intent</th><th>Miner</th><th class="n">Right</th><th class="n">Wrong</th><th class="n">Unusable</th><th class="n">Score</th><th>Standing</th></tr></thead><tbody>
+  ${lists.flatMap(([i, r]) => r.filter((x) => x.answered > 0).map((x) => `<tr><td class="small">${esc(i.replace(/_GENERAL$/, ""))}</td><td>${esc(x.minerId)}</td><td class="n">${x.right}</td><td class="n">${x.wrong}</td><td class="n">${x.unusable}</td><td class="n">${n(x.score, 3)}</td><td>${label[x.status] ?? esc(x.status ?? "ok")}</td></tr>`)).join("")}
+  </tbody></table></div>
+  <p class="small">Live from <code>/api/reputation</code> (rules: <code>minerStatus()</code> in <code>lib/reputation.mjs</code>, order in <code>lib/second.mjs</code>).</p>`;
+}
+for (const f of [audit, validators, stablecoins, settlements, standing, bond]) f().catch((e) => { console.error(e); });
 </script>
 </body>
 </html>
