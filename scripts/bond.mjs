@@ -35,8 +35,12 @@ function contract(w = provider) {
 
 // Bonded miners come from Staked events since the deploy block (one operator per miner id).
 async function bonds(c) {
-  const from = deployed().block;
-  const ids = new Set((await c.queryFilter(c.filters.Staked(), from)).map((e) => e.args.minerId.toString()));
+  // Public RPCs prune old logs (eth_getLogs fails with "pruned history unavailable"), so the miner ids
+  // come from our own stake log first, then from recent Staked events when the RPC still serves them.
+  const ids = new Set();
+  const logFile = new URL("log.jsonl", DIR);
+  if (existsSync(logFile)) for (const l of readFileSync(logFile, "utf8").split("\n")) { try { const r = JSON.parse(l); if (r.action === "stake" && r.miner) ids.add(String(r.miner)); } catch {} }
+  try { for (const e of await c.queryFilter(c.filters.Staked(), deployed().block)) ids.add(e.args.minerId.toString()); } catch {}
   const out = {};
   for (const id of ids) { const b = await c.bonds(id); out[id] = { operator: b.operator, amount: b.amount, reserved: b.reserved, unlockAt: Number(b.unlockAt) }; }
   return out;

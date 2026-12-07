@@ -12,7 +12,7 @@ import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync } fr
 import { ethers } from "ethers";
 import { ask, ranked, NODE } from "../lib/telegraph.mjs";
 import { secondOpinion, withPins } from "../lib/second.mjs";
-import { supplies, judgeByChain } from "../lib/supply.mjs";
+import { supplies as readSupplies, judgeByChain } from "../lib/supply.mjs";
 import { attestationIncident, idealFor, exposure, againstChain, stablecoinRisk, treasury, routeCompare, reconcileLeg, reservesAgree, slippageCurve, deskAlerts, perChain, confidence } from "../lib/desks.mjs";
 
 const BEACON = process.env.BEACON ?? "https://ethereum-beacon-api.publicnode.com";
@@ -189,7 +189,7 @@ async function stablecoins() {
       const bc = rec?.payload?.response?.by_chain;
       const pc = perChain(bc, supplyChain);
       if (!pc) continue;
-      ours ??= await supplies(sym);
+      ours ??= await readSupplies(sym);
       byChain.push({ miner: a.miner, signal: a.signal, ...pc, judged: judgeByChain(bc, ours) });
     }
     // Units differ by miner (whole vs micro); compared after putting both in whole units, not raw.
