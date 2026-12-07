@@ -1,0 +1,70 @@
+[
+  {
+    "id": "g01",
+    "kind": "title",
+    "title": "Takar Gold Rush Dossiers",
+    "subtitle": "Historic Queensland gold mines, checked before anyone acts on them",
+    "vo": "This is Takar's Gold Rush dossier. Exploration companies and investors screening an old Queensland gold mine usually copy production figures by hand, and often treat two numbers from different periods as a conflict, or as a confirmation. Takar builds the dossier from Telegraph's Gold Rush miners and checks every figure first."
+  },
+  {
+    "id": "g02",
+    "kind": "card",
+    "title": "What every dossier checks",
+    "bullets": [
+      "Both figures shown, never averaged",
+      "Same period or not, before calling it a conflict",
+      "Dated rows summed against the site total",
+      "Each total against the survey's live size band",
+      "Every finding traced to its record and its paid signal"
+    ],
+    "vo": "Each dossier shows both figures and never averages them. It checks whether two figures cover the same period before calling them a conflict. It sums the dated rows against the site's own total, checks each total against the survey's live size band, and traces every finding to its record and to the Telegraph answer it was bought from."
+  },
+  {
+    "id": "g03",
+    "kind": "clip",
+    "clip": "gold-g03.webm",
+    "caption": "Mount Morgan · production",
+    "vo": "Mount Morgan. The survey's dated rows add up to its own site total, two hundred ninety four tonnes. The Queensland Government reports two hundred fifty tonnes for the same years. The gap is close to the fifty six tonnes from dump retreatment, so the dossier offers that as a candidate explanation, and does not apply it."
+  },
+  {
+    "id": "g04",
+    "kind": "clip",
+    "clip": "gold-g04.webm",
+    "caption": "Tenure, native title, gold in real terms",
+    "vo": "Then the ground today. Tenure comes from the Queensland register: twenty four leases held by Heritage Minerals, all past their expiry date yet still granted, so the dossier flags a pending renewal, not free ground. It adds the native title category, and the gold price then and now in real terms."
+  },
+  {
+    "id": "g05",
+    "kind": "clip",
+    "clip": "gold-g05.webm",
+    "caption": "Provenance: every figure, its source, its signal",
+    "vo": "Every figure keeps its source, and the signal of the Telegraph answer it came from, so a reviewer can check the dossier without trusting us. A closure with no quoted reason becomes an open question, never exhausted. The dossiers are also exported as W3C PROV provenance, so another tool can follow each figure back to its record."
+  },
+  {
+    "id": "g06",
+    "kind": "clip",
+    "clip": "gold-g06.webm",
+    "caption": "Any recorded mine, live",
+    "vo": "Nine mines have full signed dossiers that open at once. Any other mine the survey records is built live from the form in about a minute, and a district name, like Charters Towers, lists its sites to pick from."
+  },
+  {
+    "id": "g07",
+    "kind": "card",
+    "title": "Use it",
+    "bullets": [
+      "takar-telegraph.vercel.app/goldrush.html",
+      "GET /api/dossier?mine=Mount Morgan (&format=md)",
+      "PDF, Markdown and signed JSON for nine mines",
+      "Code and tests: github.com/PugarHuda/takar-gold-rush",
+      "Testnet: Ethereum Sepolia, test USDC"
+    ],
+    "vo": "Open it on the Takar site, or call the dossier API for any mine. The nine signed dossiers come as PDF, Markdown and signed JSON, and the code and tests are open. Everything runs on testnet, paid in test USDC through Telegraph."
+  },
+  {
+    "id": "g08",
+    "kind": "title",
+    "title": "Never act on one answer",
+    "subtitle": "Takar · built on Telegraph",
+    "vo": "Takar. Never act on one answer."
+  }
+]
