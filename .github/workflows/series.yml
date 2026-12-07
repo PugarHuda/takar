@@ -13,7 +13,7 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: |
           for id in CBBTCUSD CBETHUSD SP500 DCOILWTICO DCOILBRENTEU GASREGW UNRATE CPIAUCNS DFEDTARU GDPC1 CLVMNACSCAB1GQDE CLVMNACSCAB1GQUK; do
             from=2000-01-01; [ "$id" = CPIAUCNS ] && from=1913-01-01  # CPI back to closures in 1927 and 1981

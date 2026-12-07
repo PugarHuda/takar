@@ -21,8 +21,8 @@ jobs:
       AGENT_PRIVATE_KEY: ${{ secrets.TAKAR_DESK_KEY }}
       TAKAR_ALERT_WEBHOOK: ${{ secrets.TAKAR_ALERT_WEBHOOK }} # optional: Discord or Slack incoming webhook for new alerts
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22, cache: npm }
       - run: npm ci --omit=dev || npm ci
       - name: every miner Takar asks by id is still listed by the node
