@@ -1,5 +1,7 @@
 # Takar
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/PugarHuda/takar/badge)](https://scorecard.dev/viewer/?uri=github.com/PugarHuda/takar) [![npm provenance](https://img.shields.io/npm/v/takar-mcp?label=takar-mcp)](https://www.npmjs.com/package/takar-mcp)
+
 **Machines with a budget line.** Every unit in a fleet has an intelligence budget. Before it acts, it buys the checks its task needs through [Telegraph](https://telegraphprotocol.com)'s ranked market, holds each answer against an independent instrument reading, and decides **GO / HOLD / ABORT**. Every input carries an on-chain receipt.
 
 *Takar* is Indonesian for "to measure out": how much intelligence a machine buys, and how far that intelligence can be trusted.

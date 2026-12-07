@@ -1,0 +1,27 @@
+name: scorecard
+# OpenSSF Scorecard: supply-chain security checks of this repository, published to the public Scorecard API
+# (badge in README). Read-only except for the OIDC token Scorecard uses to publish.
+on:
+  schedule:
+    - cron: "30 4 * * 1"
+  push:
+    branches: [main]
+    paths: [".github/workflows/scorecard.yml"]
+  workflow_dispatch:
+permissions: read-all
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: ossf/scorecard-action@v2.4.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+      - uses: github/codeql-action/upload-sarif@v3
+        with: { sarif_file: results.sarif }
