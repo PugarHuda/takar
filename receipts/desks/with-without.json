@@ -1,11 +1,11 @@
 {
   "title": "With and without Takar: every paid answer the chain desks bought, checked against the chain",
-  "run": "2026-12-07T08:32:12.432Z",
+  "run": "2026-12-07T09:05:05.263Z",
   "rule": "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, and asks refused because our own escrow ran dry, are left out.",
   "summary": {
-    "paidAnswersJudged": 272,
+    "paidAnswersJudged": 282,
     "wrongIfTakenAlone": 57,
-    "wrongShare": 0.21,
+    "wrongShare": 0.202,
     "wrongUsedByTakar": 0,
     "why": "Takar acts only on two independent answers that agree, and every figure it shows is checked against its own chain read; a disagreement is reported, never averaged"
   },
@@ -2814,6 +2814,106 @@
       "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0x8c44e43965f5a1e987d7498e165348743f5b66fc5de6ff598ac09ed65238d35e",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6194",
+      "signal": "0x45431c0f615f8d75084bea05fe94e751ac4712a7a0e457a5e9bad632f91ab280",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6229",
+      "signal": "0x8d9fb5deb90c7906a6f9c568e71841e9e3d6480494048be1629e32fe87d88b14",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6194",
+      "signal": "0x08851f21f5e21e073a890ef14701c02c9d9702c96c480dcce9a68123583bd9bd",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6229",
+      "signal": "0x36a28175b2c385101e93f76364aeeec78c6c9fc9de9c2ff99b0eafbf2c546dac",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6194",
+      "signal": "0xc83273c3fb525cf259eb416fd64d68b5b162e66d1f8ec9506a71eeab5eac9bfe",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6229",
+      "signal": "0x4708ba1787a303a730faba064675c0162379199d183abe1ee0849709fe81ec47",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "settlements",
+      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
+      "miner": "5227",
+      "signal": "0x59381abab520a082d408dddfc8a513111062f3488484ad9be1f5349b4a383e4d",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "settlements",
+      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
+      "miner": "6255",
+      "signal": "0x38baa94ba55e980d76efa3000a6bd500ce04bc628c1eca8ef12f81ccdc6fd5be",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "settlements",
+      "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
+      "miner": "6194",
+      "signal": "0x181d973bb067a3f3add3645a199317f06f906e8f33a27b2859d2ff98273fa017",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "settlements",
+      "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
+      "miner": "6255",
+      "signal": "0x320986661448ef1d6d75ec476a78fe212a994e6a650ca115a59bbc2d530c09a0",
       "ok": true,
       "why": null
     }
