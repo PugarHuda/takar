@@ -17,6 +17,12 @@ Development stayed open until the deadline, so here is everything added after th
 | 7 Dec | **Telegraph's Nakamoto coefficient** (1 overall, 1 on 86 of 136 intents) | [network.html](https://takar-telegraph.vercel.app/network.html) |
 | 7 Dec | **Disputes** (FCRA-style) and **confidence per figure** (BVAL-style) | `lib/reputation.mjs`, `lib/desks.mjs` |
 | 7 Dec | takar-mcp published from GitHub Actions with **npm Trusted Publishing and provenance** | [npm](https://www.npmjs.com/package/takar-mcp) |
+| 7 Dec | Fix: Truvian's 6194 was pinned but never asked for supply (the leaderboard leaves out miners not yet scored); now taken from the intent's listing. Its per-chain answers then matched Takar's reads on 15 of 15 chains | `withPins()` in `lib/second.mjs` |
+| 7 Dec | Truvian's paid asks to Takar Outcome 6114 verified on the node (three signals, all right) | Truvian section below |
+| 7 Dec | takar-mcp 0.8.0: `miner_stakes`, `insured` second opinions, miner status and Nakamoto coefficient | [npm](https://www.npmjs.com/package/takar-mcp) |
+| 7 Dec | **Status page**: the miner probed hourly (answered and right), each desk's last run, every job's latest run | [status.html](https://takar-telegraph.vercel.app/status.html) |
+| 7 Dec | **Accessibility**: axe WCAG 2 A/AA, 0 violations on every page at desktop and mobile width | `a11y.js` |
+| 7 Dec | **Supply-chain security**: OpenSSF Scorecard, CodeQL, Dependabot, a security policy, actions pinned by commit SHA. CodeQL's first run found a DOM XSS through the Gold Rush URL hash, double unescaping and a regex range bug in the sports resolver; all fixed, 0 open alerts | `SECURITY.md`, `.github/workflows/` |
 
 ## In one page
 
