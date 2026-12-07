@@ -1,5 +1,23 @@
 # For reviewers
 
+## What changed during the submission period (4 to 8 Dec)
+
+Development stayed open until the deadline, so here is everything added after the original 3 Dec cut-off, newest last. Each item is live and tested; details are further down.
+
+| Date | Added | Where |
+|---|---|---|
+| 5 Dec | **TakarBond**: operators stake behind a miner id; a desk-proven wrong answer pays its buyer; contested claims need every verifier, including Praman's seat | [desks.html#bond](https://takar-telegraph.vercel.app/desks.html#bond), `onchain/src/TakarBond.sol` |
+| 5 Dec | `/api/second-opinion` names the stake behind each answering miner | `api/second-opinion.js` |
+| 6 Dec | **Takar × Truvian**: the #51/#54 desks ask Truvian's 6194 first (a pin that lapses if it turns wrong); Truvian Resolve asks Takar Outcome 6114 first | `PINS` in `scripts/desks.mjs` |
+| 6 Dec | **Per-chain supply judged chain by chain** against Takar's own reads of USDC, USDT and PYUSD on seven chains | `lib/supply.mjs` |
+| 6 Dec | **Watch list and error budget**: miners caught wrong are asked later or only as a last resort | [desks.html#standing](https://takar-telegraph.vercel.app/desks.html#standing) |
+| 6 Dec | **TakarBond2**: anyone may file a bonded claim, endorsed by a verifier; `insured: true` asks only staked miners | `onchain/src/TakarBond2.sol` |
+| 6 Dec | Trade Assurance and Gold Rush split into their own repositories, kept in sync every six hours | [takar-trade-assurance](https://github.com/PugarHuda/takar-trade-assurance), [takar-gold-rush](https://github.com/PugarHuda/takar-gold-rush) |
+| 7 Dec | **Gold Rush video** (2:05) | [media](https://takar-telegraph.vercel.app/media/takar-gold-rush.mp4) |
+| 7 Dec | **Telegraph's Nakamoto coefficient** (1 overall, 1 on 86 of 136 intents) | [network.html](https://takar-telegraph.vercel.app/network.html) |
+| 7 Dec | **Disputes** (FCRA-style) and **confidence per figure** (BVAL-style) | `lib/reputation.mjs`, `lib/desks.mjs` |
+| 7 Dec | takar-mcp published from GitHub Actions with **npm Trusted Publishing and provenance** | [npm](https://www.npmjs.com/package/takar-mcp) |
+
 ## In one page
 
 Submitted as three apps: Takar (this repository), and two products split out with their own repositories for separate entries: [takar-trade-assurance](https://github.com/PugarHuda/takar-trade-assurance) and [takar-gold-rush](https://github.com/PugarHuda/takar-gold-rush). Both run from this repository's code; the copies carry their own tests.
