@@ -32,6 +32,8 @@ form { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
 input { font:inherit; padding:8px 10px; border:1px solid var(--rule); border-radius:6px; background:var(--paper); color:var(--ink); flex:1; min-width:240px; }
 button { font:600 1rem "Barlow Semi Condensed", sans-serif; padding:8px 14px; border:1px solid var(--rule); background:var(--sheet); color:var(--ink); border-radius:6px; cursor:pointer; }
 pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85rem; }
+/* room for tables that load after first paint (CLS) */
+#ops-sum { min-height: 3.2em; } #ops-top { min-height: 420px; } #ops-hosts { min-height: 300px; } #ops-intents, #dis, #mh { min-height: 480px; } #health { min-height: 120px; }
 </style>
 <link rel="stylesheet" href="site.css">
 <style>:root { --bar-max: 980px; --bar-pad: 16px; }</style>

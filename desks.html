@@ -32,6 +32,9 @@ td.n { text-align:right; white-space:nowrap; }
 code { font-size:.85em; word-break:break-all; }
 .catch { border-left:4px solid var(--bad); padding:8px 12px; margin:10px 0; background:color-mix(in srgb, var(--bad) 7%, transparent); color:var(--ink); }
 .small { font-size:.86rem; }
+/* room for content that loads after first paint, so nothing below jumps (CLS) */
+#a { min-height: 560px; } #v, #s, #x { min-height: 420px; } #st, #b { min-height: 260px; }
+@media (max-width: 700px) { #a { min-height: 900px; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
