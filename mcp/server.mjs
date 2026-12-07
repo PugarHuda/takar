@@ -82,6 +82,7 @@ const TOOLS = [
         intent: { type: "string", description: "Exact Telegraph intent name, e.g. WEATHER_FORECAST_VERIFY_GENERAL or EVENT_OUTCOME_RESOLUTION_GENERAL." },
         params: { type: "object", description: "The intent's request params, as its schema defines them." },
         fields: { type: "array", items: { type: "string" }, description: "Optional: the answer fields that decide your action (e.g. [\"matched\"]); agreement is judged on these." },
+        insured: { type: "boolean", description: "Optional: ask only miners whose operator has a TakarBond stake, so a wrong answer proven against the chain can be paid from it. Every reply lists the stakes behind its answers." },
       },
       required: ["intent", "params"],
     },
@@ -91,7 +92,8 @@ const TOOLS = [
     description:
       "Which Telegraph miner to trust for an intent, from an open on-chain record (EAS on Ethereum Sepolia) of how " +
       "each miner's paid answers held up against independent truth: right, wrong, unusable, wrong place, abstained. " +
-      "Ranked by the Wilson lower bound of accuracy. Anyone can add evidence to the same schema.",
+      "Ranked by the Wilson lower bound of accuracy, and each miner carries a status: ok, watch (asked later) or " +
+      "over_budget (asked only as a last resort). Upheld disputes are withdrawn. Anyone can add evidence to the same schema.",
     inputSchema: {
       type: "object",
       properties: {
@@ -112,7 +114,8 @@ const TOOLS = [
     name: "network_check",
     description:
       "Three views of the Telegraph network. operators: miners grouped by the fee address they pay out to, and per intent how " +
-      "many independent operators a buyer can actually choose from (two miners on one address are one opinion). disagreement: " +
+      "many independent operators a buyer can actually choose from (two miners on one address are one opinion), with the Nakamoto " +
+      "coefficient (fewest operators running more than half the miners) overall and per intent. disagreement: " +
       "how often miners from different operators disagree per intent, from Takar's comparisons on EAS, with 95% Wilson intervals. " +
       "signal: one Telegraph signal hash checked on the node, in Takar's paid ledger, and inside the EAS-anchored Merkle root of that ledger.",
     inputSchema: {
@@ -147,6 +150,14 @@ const TOOLS = [
       "recover the EIP-191 signer and compare it with Countersign's pinned agent, and optionally check it is about a given PO. " +
       "Returns release, hold or unusable, the way Takar's escrow uses it (a hold sends a deal to review; a release never pays alone).",
     inputSchema: { type: "object", required: ["memo"], properties: { memo: { type: "string", description: "Memo id, e.g. commodities-2026-11-23-3435f1fa" }, po: { type: "string", description: "Optional PO number the memo must be about" }, deal: { type: "object", description: 'Optional deal the memo must name: { chain: "eip155:11155111", contract: "0x…", dealId: 2 }. One PO can sit in several deals.' } } },
+  },
+  {
+    name: "miner_stakes",
+    description:
+      "Which Telegraph miners have stake behind their answers (TakarBond on Ethereum Sepolia): operator, amount staked and " +
+      "under claim, open claims with their evidence, and how many paid answers the chain desks caught contradicting the chain, " +
+      "by miner. A wrong answer proven against the chain pays its buyer from the stake; contested claims need every verifier.",
+    inputSchema: { type: "object", properties: {} },
   },
   {
     name: "chain_desk",
@@ -234,12 +245,12 @@ const CALLS = {
     };
   },
 
-  async second_opinion({ intent, params, client, fields }) {
+  async second_opinion({ intent, params, client, fields, insured }) {
     const name = String(intent ?? "").trim();
     if (!/^[A-Z][A-Z0-9_]{2,80}$/.test(name)) throw new Error("intent must be an exact intent name");
     if (!params || typeof params !== "object" || Array.isArray(params)) throw new Error("params must be an object");
     if (process.env.TAKAR_PAYER_KEY) return selfPay(name, params);
-    return getJson(`${SITE}/api/second-opinion`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ intent: name, params, ...(Array.isArray(fields) && fields.length ? { fields: fields.map(String).slice(0, 10) } : {}), ...(client ? { client: String(client).slice(0, 40) } : {}) }) });
+    return getJson(`${SITE}/api/second-opinion`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ intent: name, params, ...(Array.isArray(fields) && fields.length ? { fields: fields.map(String).slice(0, 10) } : {}), ...(client ? { client: String(client).slice(0, 40) } : {}), ...(insured === true ? { insured: true } : {}) }) });
   },
 
   async miner_reputation({ intent, attester } = {}) {
@@ -280,6 +291,10 @@ const CALLS = {
     const d = deal && typeof deal === "object" ? { chain: String(deal.chain ?? ""), contract: String(deal.contract ?? ""), dealId: Number(deal.dealId) } : null;
     const { computed, ...v } = memoVerdict(m, { po: po ? String(po) : undefined, deal: d });
     return { memo: memoUrl(id), ...v };
+  },
+
+  async miner_stakes() {
+    return { ...(await getJson(`${SITE}/receipts/bond/status.json`)), page: `${SITE}/desks.html#bond` };
   },
 
   async chain_desk({ desk, ids }) {

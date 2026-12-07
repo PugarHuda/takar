@@ -1,6 +1,6 @@
 {
   "name": "takar-mcp",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "A second opinion for any Telegraph intent, plus Takar Trade Assurance case files you can re-check: signals recomputed from their payloads and Countersign memos verified. No key, no wallet.",
   "keywords": [
     "mcp",
