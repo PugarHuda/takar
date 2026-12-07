@@ -178,5 +178,6 @@ function round(r) {
   document.getElementById("solana").innerHTML = byCase.length ? `<table><tr><th>Case</th><th>Locked on Solana</th><th>Paid by the program</th><th>Sepolia settlement it mirrors</th></tr>${byCase.join("")}</table>` : `<p class="note">No Solana leg yet.</p>`;
 })().catch((e) => { document.getElementById("cases").innerHTML = `<section><p>Could not load the cases (${esc(e.message)}).</p></section>`; });
 </script>
+<script src="a11y.js" defer></script>
 </body>
 </html>

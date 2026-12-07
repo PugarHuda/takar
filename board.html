@@ -656,5 +656,6 @@ document.getElementById("try").addEventListener("submit", async (ev) => {
     ledger.slice().reverse().map((e) => `<tr><td>${esc(e.at.slice(5, 16).replace("T", " "))}</td><td>${esc(e.unit ?? "first ask")}</td><td>${esc(e.intent.replace(/_GENERAL$/, ""))}</td><td>${esc(Object.values(e.params).join(", "))}</td><td>${e.miner ? `${esc(e.miner.name)} #${esc(e.miner.id)}` : "—"}</td><td>${esc(e.status)}${e.resultShape === "raw" ? " (raw)" : ""}</td><td>${e.settlementTx ? proofLinks(e.settlementTx, e.signalHash) : esc(e.error ?? "")}</td></tr>`).join("") + `</tbody>`;
 })();
 </script>
+<script src="a11y.js" defer></script>
 </body>
 </html>
