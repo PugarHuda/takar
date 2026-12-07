@@ -13,7 +13,7 @@ const sets = {
     "onchain/src/TakarSettle.sol", "onchain/src/TakarSettle3.sol", "onchain/src/TakarSettle4.sol", "onchain/src/TakarSettle5.sol", "onchain/src/TakarSettle6.sol",
     "onchain/test/TakarSettle3.t.sol", "onchain/test/TakarSettle4.t.sol", "onchain/test/TakarSettle5.t.sol", "onchain/test/TakarSettle6.t.sol", "onchain/foundry.toml",
     "onchain/TakarSettle4.artifact.json", "onchain/TakarSettle5.artifact.json", "onchain/TakarSettle6.artifact.json",
-    "solana", "receipts/trade-assurance", "receipts/countersign", "trade.html", "site.css", ".github/workflows/keeper.yml"],
+    "solana", "receipts/trade-assurance", "receipts/countersign", "trade.html", "site.css"],
   "gold-rush": [...common, "lib/dossier.mjs", "lib/dossier.test.mjs", "lib/tenure.mjs", "lib/trove.mjs", "lib/nativetitle.mjs", "lib/heritage.mjs", "lib/landcheck.mjs", "lib/provenance.mjs",
     "lib/goldrush.mjs", "lib/numeric.mjs", "lib/sign.mjs", "lib/trade.mjs", "scripts/dossier-run.mjs", "scripts/controller-run.mjs", "dossiers", "goldrush.html", "site.css"],
 };
