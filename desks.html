@@ -172,6 +172,13 @@ async function bond() {
   </tbody></table></div>
   ${d.claims.length ? `<div class="wrap"><table><thead><tr><th>Claim</th><th>Miner</th><th class="n">USDC</th><th>Status</th><th>Evidence</th></tr></thead><tbody>${d.claims.map((c) => `<tr><td>${c.id}</td><td>${esc(c.miner)}</td><td class="n">${n(c.amountUsdc, 2)}</td><td>${esc(c.status)}</td><td class="small">${esc(c.evidence)}</td></tr>`).join("")}</tbody></table></div>` : ""}
   <p class="small">The ${n(d.deskFindings.contradicted)} contradicted answers came from ${Object.entries(d.deskFindings.byMiner).map(([m, k]) => `${esc(m)} (${k})`).join(", ")}, ${d.deskFindings.claimable ? `${n(d.deskFindings.claimable)} of them from a staked miner.` : "whose operators have not staked, so nothing is claimable yet."} Contract ${addr(d.address)} (<a href="https://sepolia.etherscan.io/tx/${d.tx}">deploy</a>), verifiers ${d.verifiers.map(addr).join(", ")}. Snapshot ${esc(d.at)}: <a href="receipts/bond/status.json">status.json</a>. Stake from the CLI: <code>node scripts/bond.mjs stake --miner &lt;id&gt; --amount 1</code>.</p>`;
+  // The TakarBond2 fire drill: every step on Sepolia, from receipts/bond/log.jsonl.
+  const log = await fetch("receipts/bond/log.jsonl", { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  const drill = log.split("\n").map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((r) => r && /^drill-/.test(r.action));
+  const what = { "drill-stake": "operator stakes 0.5 USDC behind 6114", "drill-claim": "a wallet that is not a verifier files a 0.1 USDC claim, posting a 0.2 USDC bond", "drill-approve": "a verifier endorses it", "drill-execute": "after the 1 h window, anyone executes: the claimant is paid, the filer's bond returned" };
+  if (drill.length) document.getElementById("b").insertAdjacentHTML("beforeend", `<h3>Fire drill of TakarBond2's open path</h3>
+  <p class="small">Miner 6114 has never answered wrong, so this claim names a drill signal, not a real answer, and its on-chain evidence says so. It shows the path anyone can use against a staked miner. Every wallet is Takar's own. Contract ${addr("0x533eba10dEbb75530fDBC770162Ed9417DE9278f")}.</p>
+  <ol>${drill.map((r) => `<li>${esc(what[r.action] ?? r.action)}: <a href="https://sepolia.etherscan.io/tx/${esc(r.tx)}">${esc(r.tx.slice(0, 10))}…</a> <span class="small">(${esc(r.at.slice(0, 16).replace("T", " "))} UTC)</span></li>`).join("")}</ol>`);
 }
 async function standing() {
   const intents = ["VALIDATOR_PERFORMANCE_VERIFY_GENERAL", "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL", "LIQUIDITY_DEPTH_VERIFY_GENERAL"];
