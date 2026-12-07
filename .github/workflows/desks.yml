@@ -10,10 +10,12 @@ on:
     inputs:
       desk: { description: "validators | stablecoins | settlements", default: "validators" }
 permissions:
-  contents: write
+  contents: read
 concurrency: { group: chain-desks, cancel-in-progress: false }
 jobs:
   desk:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     env:
       AGENT_PRIVATE_KEY: ${{ secrets.TAKAR_DESK_KEY }}

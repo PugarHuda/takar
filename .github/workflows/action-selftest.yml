@@ -1,6 +1,8 @@
 name: action-selftest
 # Runs this repo's own GitHub Action (action.yml) once by hand, so the README example is known to work.
 on: workflow_dispatch
+permissions:
+  contents: read
 jobs:
   screen:
     runs-on: ubuntu-latest
