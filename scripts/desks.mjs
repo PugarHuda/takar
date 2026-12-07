@@ -11,7 +11,7 @@
 import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
 import { ethers } from "ethers";
 import { ask, ranked, NODE } from "../lib/telegraph.mjs";
-import { secondOpinion } from "../lib/second.mjs";
+import { secondOpinion, withPins } from "../lib/second.mjs";
 import { supplies, judgeByChain } from "../lib/supply.mjs";
 import { attestationIncident, idealFor, exposure, againstChain, stablecoinRisk, treasury, routeCompare, reconcileLeg, reservesAgree, slippageCurve, deskAlerts, perChain, confidence } from "../lib/desks.mjs";
 
@@ -40,8 +40,15 @@ const reputationOf = (intent) => {
 // Pinned by agreement with the operator (Truvian, 6 Dec): asked first, still checked against the chain.
 const PINS = { TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL: ["6194"], LIQUIDITY_DEPTH_VERIFY_GENERAL: ["6194"] };
 /** Two miners on different operators, compared on `field` only. Kept small: what was asked, who answered, the signals. */
+const listings = new Map();
+const rankedWithPins = async (intent) => {
+  const r = await ranked(intent);
+  if (!(PINS[intent] ?? []).length) return r;
+  if (!listings.has(intent)) listings.set(intent, getJ(`${NODE}/engine/v1/intents/${encodeURIComponent(intent)}`).then((j) => j.miners ?? []).catch(() => []));
+  return withPins(r, await listings.get(intent), PINS[intent]);
+};
 async function two(intent, params, field, unit, maxAsks = 4) {
-  const so = await secondOpinion({ intent, params }, { ask: (a) => ask({ ...a, run, unit }), ranked, reputation: await reputationOf(intent), pin: PINS[intent] ?? [], operatorOf: await operatorOf(), strictOperators: true, maxAsks: maxAsks + 1, maxUsd: (maxAsks + 1) * 0.01, unit, fields: [field], escalate: true })
+  const so = await secondOpinion({ intent, params }, { ask: (a) => ask({ ...a, run, unit }), ranked: rankedWithPins, reputation: await reputationOf(intent), pin: PINS[intent] ?? [], operatorOf: await operatorOf(), strictOperators: true, maxAsks: maxAsks + 1, maxUsd: (maxAsks + 1) * 0.01, unit, fields: [field], escalate: true })
     .catch((e) => ({ verdict: "error", why: e.message, answers: [] }));
   return { intent, params, verdict: so.verdict, why: so.why ?? null, costUsd: so.costUsd ?? 0, escalation: so.escalation ?? null,
     answers: so.answers.map((a) => ({ miner: a.miner?.id ?? null, name: a.miner?.name ?? null, usable: a.usable, why: a.why ?? null, value: a.result?.[field] ?? null, signal: a.signal ?? null })) };
