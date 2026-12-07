@@ -59,6 +59,11 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85rem; }
     <div class="scroll"><table id="ops-intents"></table></div>
   </section>
 
+  <section aria-labelledby="hl-h">
+    <h2 id="hl-h">Telegraph health, day by day</h2>
+    <p class="note">One line a day, recorded by Takar's desk job: how concentrated the miners are (Nakamoto coefficient: the fewest operators that together run more than half), how often two independent operators disagree on the same question, and how often a paid answer was wrong or unusable on its own against the chain. Raw: <a href="receipts/health.jsonl">health.jsonl</a> (<code>healthIndex()</code> in <code>lib/network.mjs</code>).</p>
+    <div class="scroll"><table id="health"><tr><td>Loading…</td></tr></table></div>
+  </section>
   <section aria-labelledby="dis-h">
     <h2 id="dis-h">How often independent miners disagree</h2>
     <p class="note">Every second opinion Takar gives compares two miners from different operators on the same question, and is recorded on EAS. Pairs where one answer was unusable are left out. The interval is a 95% Wilson interval.</p>
@@ -131,6 +136,14 @@ document.getElementById("sig-form").addEventListener("submit", async (ev) => {
       (s.anchored ? yes(s.anchored.matches, `anchored on EAS in <a href="https://sepolia.etherscan.io/tx/${esc(s.anchored.tx)}">${esc(s.anchored.tx.slice(0, 12))}…</a> (${esc(s.anchored.at)}), root over ${esc(s.anchored.count)} lines recomputed and equal${s.anchored.proof ? `; inclusion proof of ${esc(s.anchored.proof.length)} hashes ${s.anchored.proof_matches ? "reaches the same root" : "does NOT reach the root"} (check one line without the file: <code>rootFromProof(line, proof)</code> in lib/anchor.mjs)` : ""}`, `the anchored root does not match the published ledger`) : s.in_takar_ledger ? `<span class="note">not anchored yet: the next daily anchor will cover it</span>` : "") + `</p>`;
   } catch (e) { out.textContent = `Could not trace it (${e.message}).`; }
 });
+</script>
+<script>
+fetch("receipts/health.jsonl", { cache: "no-store" }).then((r) => r.text()).then((t) => {
+  const rows = t.trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)).reverse();
+  const pc = (x) => (x == null ? "–" : (x * 100).toFixed(1) + "%");
+  document.getElementById("health").innerHTML = `<thead><tr><th>Day</th><th>Active miners</th><th>Operators</th><th>Nakamoto coefficient</th><th>Largest operator</th><th>Intents one operator runs a majority of</th><th>Independent operators disagree</th><th>Paid answers wrong on their own</th></tr></thead><tbody>` +
+    rows.map((h) => `<tr><td>${esc(h.day)}</td><td class="n">${esc(h.miners)}</td><td class="n">${esc(h.operators)}</td><td class="n ${h.nakamoto === 1 ? "bad" : ""}">${esc(h.nakamoto)}</td><td class="n">${pc(h.topOperatorShare)}</td><td class="n">${esc(h.intentsOneOperatorMajority)} of ${esc(h.intents)}</td><td class="n">${pc(h.disagreementRate)} <span class="note">(${esc(h.compared)} pairs)</span></td><td class="n">${pc(h.wrongAloneShare)} <span class="note">(${esc(h.judged)} judged)</span></td></tr>`).join("") + `</tbody>`;
+}).catch(() => { document.getElementById("health").innerHTML = "<tr><td>No health data yet.</td></tr>"; });
 </script>
 <script src="a11y.js" defer></script>
 </body>

@@ -40,11 +40,13 @@ jobs:
         run: |
           node scripts/desks.mjs audit > /dev/null
           node scripts/attest.mjs --send || echo "attest failed"
+      - name: Telegraph health line for today (once a day)
+        run: node scripts/health.mjs || echo "health failed"
       - name: claim against the stake of any bonded miner the chain contradicted (TakarBond)
         run: node scripts/bond.mjs sweep --send && node scripts/bond.mjs status > /dev/null || echo "bond sweep failed"
       - run: |
           git config user.name "takar-desks"
           git config user.email "takar-desks@users.noreply.github.com"
-          git add receipts/desks receipts/ledger.jsonl receipts/attestations.jsonl receipts/bond
+          git add receipts/desks receipts/ledger.jsonl receipts/attestations.jsonl receipts/bond receipts/health.jsonl
           git commit -m "desk snapshot" || exit 0
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
