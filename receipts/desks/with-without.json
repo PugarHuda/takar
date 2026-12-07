@@ -1,11 +1,11 @@
 {
   "title": "With and without Takar: every paid answer the chain desks bought, checked against the chain",
-  "run": "2026-12-07T08:12:03.425Z",
+  "run": "2026-12-07T08:32:12.432Z",
   "rule": "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, and asks refused because our own escrow ran dry, are left out.",
   "summary": {
-    "paidAnswersJudged": 266,
+    "paidAnswersJudged": 272,
     "wrongIfTakenAlone": 57,
-    "wrongShare": 0.214,
+    "wrongShare": 0.21,
     "wrongUsedByTakar": 0,
     "why": "Takar acts only on two independent answers that agree, and every figure it shows is checked against its own chain read; a disagreement is reported, never averaged"
   },
@@ -2754,6 +2754,66 @@
       "truth": "the token contract's totalSupply on Ethereum",
       "miner": "6229",
       "signal": "0xb335acfd04487b08b5f035ee2f5ac66f86405d3f071db9b133bc71d7dc116e6d",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6220",
+      "signal": "0x982ffb74790aff2e5f938e487deb7e574371cefb3ecbc48b667afc6098221556",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6255",
+      "signal": "0x6df0e6a2206a3329a1fbbf1fa830dfebcde663510cd2cfd4b8a1cd6f3acf5b32",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 50",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6220",
+      "signal": "0x48a50a1d6d92c806782f55bc258c9072c18f60466c521708f28f5547877eb9a8",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 50",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6255",
+      "signal": "0x1560903e5a24a48ed3b27d4457d469ab3e514affa6a29ff4456eb9cdb15f25c3",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6220",
+      "signal": "0x00e37f628f2aae14a15668da38bdc73cb6d21ec02a7bcf49db653abbf128ef1b",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6255",
+      "signal": "0x8c44e43965f5a1e987d7498e165348743f5b66fc5de6ff598ac09ed65238d35e",
       "ok": true,
       "why": null
     }
