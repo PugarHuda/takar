@@ -28,6 +28,8 @@ section { background:var(--sheet); border:1px solid var(--rule-soft); border-rad
 table { border-collapse:collapse; width:100%; font-size:.92rem; }
 th, td { border-bottom:1px solid var(--rule-soft); padding:6px 8px; text-align:left; vertical-align:top; }
 .ok { color:var(--good); font-weight:700; } .bad { color:var(--bad); font-weight:700; }
+#m { min-height: 300px; } #d { min-height: 220px; } #j { min-height: 520px; } /* room for data that loads after paint (CLS) */
+@media (max-width: 700px) { #m { min-height: 560px; } }
 </style>
 </head>
 <body>
