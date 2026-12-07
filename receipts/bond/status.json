@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T12:16:17.044Z",
+ "at": "2026-12-07T17:37:31.286Z",
  "address": "0x61d77f40752f839756f8cDb9485c4A3D12E0C904",
  "block": 12273349,
  "tx": "0xc1e895589d2f9e70149acd80cbf967fd2fbcd85c8ac35288420c4f9cd18158aa",
@@ -16,6 +16,13 @@
    "miner": "6114",
    "operator": "0xdbE1096badDcAbD27e89B3D9a11F13Bd39449e09",
    "stakedUsdc": 1,
+   "underClaimUsdc": 0,
+   "unlockAt": null
+  },
+  {
+   "miner": "6230",
+   "operator": "0xa0f6DC5E53185691f900397745F08F99f9ffb9e1",
+   "stakedUsdc": 5,
    "underClaimUsdc": 0,
    "unlockAt": null
   }

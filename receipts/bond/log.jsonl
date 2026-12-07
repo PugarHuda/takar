@@ -11,3 +11,4 @@
 {"at":"2026-12-07T15:32:03.726Z","action":"drill2-execute-refused","contract":"TakarBond2","id":1,"reason":"needs every verifier"}
 {"at":"2026-12-07T17:18:50.353Z","action":"drill-execute","contract":"TakarBond2","by":"0xf95f01c73b3ce68473B0FF48643367fD5443244e","tx":"0xd80daf89bdeaa5c7687aec04686fcca9411fa6482978879f6882d7cc35c65e38","id":"0"}
 {"at":"2026-12-07T17:19:05.978Z","action":"drill2-drop","contract":"TakarBond2","by":"0xf95f01c73b3ce68473B0FF48643367fD5443244e","tx":"0xbbd4bc2ddce1c94148c7fc65c5ba8c5b8e4eb601c3520df3d874046e58d048a4","id":"1"}
+{"at":"2026-12-07T14:10:12.000Z","action":"stake","miner":"6230","operator":"0xa0f6DC5E53185691f900397745F08F99f9ffb9e1","amount":"5000000","tx":"0x5fc0b17b32a36227eda2af7a5a5a3d42cd3f1284399c03f54aa7de6e1fe13fdf","note":"staked by IMPRINT (Quay), another Season II team; recorded here from the chain"}
