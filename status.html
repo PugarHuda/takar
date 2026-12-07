@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takar status</title>
+<meta name="description" content="Is Takar up and right: the Takar Outcome miner probed hourly with questions whose answers are known, the chain desks' last runs, and the latest run of every scheduled job.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#EEF1EF; --sheet:#F8FAF9; --ink:#17222B; --muted:#55656F; --rule:#8FA6B5; --rule-soft:#D3DDE2; --accent:#9A6A00; --bad:#B33A2E; --good:#1E7A46; --link:#1F5C8A; }
+@media (prefers-color-scheme: dark) { :root { --paper:#121A1F; --sheet:#1B252B; --ink:#E3EAEE; --muted:#9AABB5; --rule:#4F6573; --rule-soft:#2C3A42; --accent:#E0B341; --bad:#E3705F; --good:#5BBF86; --link:#7FB6E0; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 1rem/1.55 "Atkinson Hyperlegible", system-ui, sans-serif; }
+a { color:var(--link); text-underline-offset:2px; }
+main { max-width:980px; margin:0 auto; padding:0 16px 48px; }
+h1, h2 { font-family:"Barlow Semi Condensed", system-ui, sans-serif; line-height:1.2; }
+h1 { font-size:2.2rem; margin:28px 0 6px; }
+.lede, .small { color:var(--muted); }
+.small { font-size:.88rem; }
+section { background:var(--sheet); border:1px solid var(--rule-soft); border-radius:8px; padding:4px 20px 16px; margin:18px 0; }
+.kpis { display:flex; flex-wrap:wrap; gap:12px; margin:12px 0; }
+.kpi { border:1px solid var(--rule-soft); border-radius:8px; padding:10px 14px; min-width:150px; }
+.kpi b { display:block; font:700 1.6rem "Barlow Semi Condensed", sans-serif; }
+.kpi span { color:var(--muted); font-size:.85rem; }
+.wrap { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th, td { border-bottom:1px solid var(--rule-soft); padding:6px 8px; text-align:left; vertical-align:top; }
+.ok { color:var(--good); font-weight:700; } .bad { color:var(--bad); font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <p class="small"><a href="./">Takar</a> · <a href="desks.html">Chain desks</a> · <a href="network.html">Network check</a> · <a href="https://github.com/PugarHuda/takar">GitHub</a></p>
+  <h1>Status</h1>
+  <p class="lede">Is Takar up, and is it right? The Takar Outcome miner (6114) is asked every hour, through its own endpoint, questions whose answers are already settled; the chain desks and every scheduled job report their last run here. Everything below is read live from the repository and GitHub, nothing is typed in.</p>
+
+  <section aria-labelledby="m-h"><h2 id="m-h">Takar Outcome miner (6114)</h2><div id="m">Loading…</div></section>
+  <section aria-labelledby="d-h"><h2 id="d-h">Chain desks: last runs</h2><div id="d">Loading…</div></section>
+  <section aria-labelledby="j-h"><h2 id="j-h">Scheduled jobs: latest run of each</h2><div id="j">Loading…</div></section>
+</main>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+const pct = (x) => (x == null ? "–" : (x * 100).toFixed(1) + "%");
+const ago = (t) => { const m = Math.round((Date.now() - new Date(t)) / 60000); return m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+const lines = (t) => t.trim().split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+
+async function miner() {
+  const rows = lines(await fetch("receipts/uptime.jsonl", { cache: "no-store" }).then((r) => r.text()));
+  const since = (h) => rows.filter((r) => Date.now() - new Date(r.at) < h * 3600e3);
+  const stats = (rs) => { const up = rs.filter((r) => r.status === 200); const lat = up.map((r) => r.ms).filter(Number.isFinite).sort((a, b) => a - b); return { n: rs.length, up: rs.length ? up.length / rs.length : null, right: up.length ? up.filter((r) => r.right).length / up.length : null, p50: lat.length ? lat[lat.length >> 1] : null }; };
+  const d1 = stats(since(24)), d7 = stats(since(168)), last = rows.at(-1);
+  const wrong = since(168).filter((r) => r.status === 200 && !r.right);
+  document.getElementById("m").innerHTML = `
+  <div class="kpis">${kpi(pct(d1.up), `answered, last 24 h (${d1.n} probes)`)}${kpi(pct(d1.right), "right when answered, last 24 h")}${kpi(pct(d7.up), `answered, last 7 days (${d7.n} probes)`)}${kpi(pct(d7.right), "right when answered, last 7 days")}${kpi(d1.p50 != null ? d1.p50 + " ms" : "–", "median response, last 24 h")}</div>
+  <p class="small">Last probe ${last ? `${esc(ago(last.at))}: "${esc(last.event)}" → ${esc(last.outcome)} (${last.right ? '<span class="ok">right</span>' : '<span class="bad">wrong</span>'}, HTTP ${esc(last.status)})` : "none"}. ${wrong.length ? `<span class="bad">${wrong.length} wrong in 7 days:</span> ${wrong.slice(-3).map((r) => esc(r.event)).join("; ")}` : "No wrong answer in the last 7 days."} Probes: <code>scripts/uptime.mjs</code>, data: <a href="receipts/uptime.jsonl">uptime.jsonl</a>.</p>`;
+}
+
+async function desks() {
+  const rows = lines(await fetch("receipts/desks/log.jsonl", { cache: "no-store" }).then((r) => r.text()));
+  const lastBy = {};
+  for (const r of rows) lastBy[r.desk] = r;
+  document.getElementById("d").innerHTML = `<div class="wrap"><table><thead><tr><th>Desk</th><th>Last run</th><th>Paid answers cost</th></tr></thead><tbody>
+  ${Object.values(lastBy).map((r) => `<tr><td><a href="desks.html#${esc(r.desk)}">${esc(r.desk)}</a></td><td>${esc(ago(r.at))} <span class="small">(${esc(r.at.slice(0, 16).replace("T", " "))} UTC)</span></td><td>${r.summary?.costUsd != null ? "$" + esc(r.summary.costUsd) : "–"}</td></tr>`).join("")}
+  </tbody></table></div><p class="small">${rows.length} desk runs recorded in <a href="receipts/desks/log.jsonl">log.jsonl</a>. GitHub runs schedules best-effort, so hourly jobs can come a few hours apart.</p>`;
+}
+
+async function jobs() {
+  const r = await fetch("https://api.github.com/repos/PugarHuda/takar/actions/runs?per_page=80").then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  if (!r) { document.getElementById("j").innerHTML = `<p class="small">GitHub's API did not answer (it allows 60 requests an hour per visitor). See <a href="https://github.com/PugarHuda/takar/actions">the Actions page</a>.</p>`; return; }
+  const latest = {};
+  for (const run of r.workflow_runs) if (!latest[run.name] && run.status === "completed" && run.conclusion !== "cancelled") latest[run.name] = run;
+  const list = Object.values(latest).sort((a, b) => a.name.localeCompare(b.name));
+  const bad = list.filter((x) => x.conclusion !== "success").length;
+  document.getElementById("j").innerHTML = `<div class="kpis">${kpi(`${list.length - bad}/${list.length}`, "jobs whose latest run succeeded")}</div>
+  <div class="wrap"><table><thead><tr><th>Job</th><th>Latest run</th><th>Result</th></tr></thead><tbody>
+  ${list.map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(ago(x.updated_at))}</td><td><a href="${esc(x.html_url)}" class="${x.conclusion === "success" ? "ok" : "bad"}">${esc(x.conclusion)}</a></td></tr>`).join("")}
+  </tbody></table></div>`;
+}
+
+for (const f of [miner, desks, jobs]) f().catch((e) => console.error(e));
+</script>
+<script src="a11y.js" defer></script>
+</body>
+</html>
