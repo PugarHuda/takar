@@ -1,11 +1,11 @@
 {
   "title": "With and without Takar: every paid answer the chain desks bought, checked against the chain",
-  "run": "2026-12-08T02:41:18.786Z",
+  "run": "2026-12-08T02:47:04.468Z",
   "rule": "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, and asks refused because our own escrow ran dry, are left out.",
   "summary": {
-    "paidAnswersJudged": 289,
-    "wrongIfTakenAlone": 62,
-    "wrongShare": 0.215,
+    "paidAnswersJudged": 292,
+    "wrongIfTakenAlone": 65,
+    "wrongShare": 0.223,
     "wrongUsedByTakar": 0,
     "why": "Takar acts only on two independent answers that agree, and every figure it shows is checked against its own chain read; a disagreement is reported, never averaged"
   },
@@ -100,6 +100,9 @@
       "validator 1: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
       "validator 206: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
       "validator 9: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
+      "validator 1: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
+      "validator 391: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
+      "validator 49: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
       "validator 1: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
     ]
   },
@@ -2993,7 +2996,37 @@
       "signal": null,
       "ok": false,
       "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
+    },
+    {
+      "desk": "validators",
+      "what": "validator 391",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6307",
+      "signal": null,
+      "ok": false,
+      "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
+    },
+    {
+      "desk": "validators",
+      "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6307",
+      "signal": null,
+      "ok": false,
+      "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
+    },
+    {
+      "desk": "validators",
+      "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6307",
+      "signal": null,
+      "ok": false,
+      "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
     }
   ],
-  "skipped": 118
+  "skipped": 156
 }
