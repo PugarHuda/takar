@@ -8,7 +8,7 @@ This product lives in the Takar repository; its parts:
 
 | Part | Path |
 |---|---|
-| Decision rules (PAY / HOLD / REVIEW), 53 checks + replay | [`lib/trade.mjs`](../../lib/trade.mjs), [`lib/trade.test.mjs`](../../lib/trade.test.mjs) |
+| Decision rules (PAY / HOLD / REVIEW), 94 checks + replay | [`lib/trade.mjs`](../../lib/trade.mjs), [`lib/trade.test.mjs`](../../lib/trade.test.mjs) |
 | Runner: open, check, panel, dispute, finalize | [`scripts/trade-assurance.mjs`](../../scripts/trade-assurance.mjs) |
 | Contracts (panel, split + bond, buyer timing) | [`onchain/src/TakarSettle4.sol`](../../onchain/src/TakarSettle4.sol), [`TakarSettle5.sol`](../../onchain/src/TakarSettle5.sol), [`TakarSettle6.sol`](../../onchain/src/TakarSettle6.sol) |
 | Solana devnet escrow, 2 of 3 attestors | [`solana/`](../../solana) |
