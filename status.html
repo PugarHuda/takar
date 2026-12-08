@@ -76,7 +76,8 @@ async function jobs() {
   const r = await fetch("https://api.github.com/repos/PugarHuda/takar/actions/runs?per_page=80").then((x) => (x.ok ? x.json() : null)).catch(() => null);
   if (!r) { document.getElementById("j").innerHTML = `<p class="small">GitHub's API did not answer (it allows 60 requests an hour per visitor). See <a href="https://github.com/PugarHuda/takar/actions">the Actions page</a>.</p>`; return; }
   const latest = {};
-  for (const run of r.workflow_runs) if (!latest[run.name] && run.status === "completed" && run.conclusion !== "cancelled") latest[run.name] = run;
+  // Dependabot's own update attempts are GitHub's jobs, not Takar's: left out.
+  for (const run of r.workflow_runs) if (!latest[run.name] && !String(run.path).includes("dependabot") &&run.status === "completed" && run.conclusion !== "cancelled") latest[run.name] = run;
   const list = Object.values(latest).sort((a, b) => a.name.localeCompare(b.name));
   const bad = list.filter((x) => x.conclusion !== "success").length;
   document.getElementById("j").innerHTML = `<div class="kpis">${kpi(`${list.length - bad}/${list.length}`, "jobs whose latest run succeeded")}</div>
