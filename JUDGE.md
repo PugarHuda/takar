@@ -41,6 +41,11 @@ Development stayed open until the deadline, so here is everything added after th
 | 7 Dec | **Telegraph health, day by day**: Nakamoto coefficient, the largest operator's share, intents one operator runs a majority of, cross-operator disagreement and the wrong-alone share, one line a day from the desk job | [network.html](https://takar-telegraph.vercel.app/network.html), `receipts/health.jsonl` |
 | 7 Dec | Workflows read-only by default, write only on the job that commits (Scorecard 2.9 → 5.2); a per-chain contradiction raises an alert on the feed and webhook; Truvian's verified signals in the Takar Outcome miner entry | `.github/workflows/`, `lib/desks.mjs` |
 | 7 Dec | Mobile performance: no layout shift on any page (CLS 0, it was 0.55 on the desks on a slow connection: a late web font and late tables), first paint 1 to 2 s with 4× CPU throttling | `*.html` |
+| 8 Dec | **Scorer vs. record** for every miner on the EAS record: TxLens (6121) scored 0.9999 while 0 of 8 of its paid answers held up against the chain; Truvian (6194) scored 0 while 15 of 18 held up | [network.html](https://takar-telegraph.vercel.app/network.html#sv-h), `scripts/score-vs-record.mjs` |
+| 8 Dec | Audit counts only answers actually bought (an ask refused at our price cap or with no miner found is no longer "wrong"): 54 of 296 | `scripts/desks.mjs` |
+| 8 Dec | Miner report no longer blames routing for a 0 unless the node's request counter moves when the miner scores well; near-0 scores now flagged | `lib/minerreport.mjs`, [bounties#225](https://github.com/telegraphprotocol/bounties/issues/225#issuecomment-7507620685) |
+| 8 Dec | Desk run goes red when the payer's escrow is under 0.5 USDC (on 7 Dec an empty escrow went unnoticed for 14 hours) | `scripts/escrow-check.mjs` |
+| 8 Dec | CI checks the figures this page states about the code (check counts, rounds, MCP tools); releases carry a source archive with signed SLSA provenance (`gh attestation verify`) | `scripts/check-claims.mjs`, `.github/workflows/release-provenance.yml` |
 
 ## In one page
 
