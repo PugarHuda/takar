@@ -13,12 +13,12 @@ if (!rep || !registry) throw new Error("reputation or registry unreadable");
 const slugOf = new Map((Array.isArray(registry) ? registry : registry.miners ?? []).map((m) => [String(m.id), m.slug]));
 const rows = [];
 for (const intent of rep.intents) {
-  const ranking = (await get(`${SITE}/api/reputation?intent=${intent}`))?.ranking ?? [];
+  const ranking = (await get(`${SITE}/api/reputation?intent=${encodeURIComponent(intent)}`))?.ranking ?? [];
   for (const r of ranking) {
     const slug = slugOf.get(String(r.minerId));
     if (!slug || r.answered === 0) continue;
     // Filtered by intent: a busy miner's unfiltered first page can hold only the last epoch or two.
-    const scores = (await get(`https://anjoman.ai/api/explorer/scores?miner=${slug}&intent=${intent}&limit=20`))?.scores ?? [];
+    const scores = (await get(`https://anjoman.ai/api/explorer/scores?miner=${encodeURIComponent(slug)}&intent=${encodeURIComponent(intent)}&limit=20`))?.scores ?? [];
     const latest = scores.filter((s) => s.intent_id === intent).sort((a, b) => b.epoch_id - a.epoch_id)[0];
     const heldUp = r.right / r.answered;
     const scorer = latest ? Number(latest.score) : null;
@@ -27,6 +27,8 @@ for (const intent of rep.intents) {
     rows.push({ intent, minerId: String(r.minerId), slug, record: { right: r.right, wrong: r.wrong, unusable: r.unusable, answered: r.answered, heldUp: +heldUp.toFixed(3) }, scorer: latest ? { epoch: latest.epoch_id, score: scorer, rank: latest.rank } : null, verdict });
   }
 }
+// The explorer down reads as "not scored" everywhere: keep the last good file instead of overwriting it.
+if (!rows.some((r) => r.scorer)) throw new Error("no scorer data read (explorer down?): receipts/score-vs-record.json left as it was");
 const disagree = rows.filter((r) => /high|low/.test(r.verdict));
 const doc = {
   run: new Date().toISOString(),
