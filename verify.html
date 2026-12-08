@@ -60,7 +60,7 @@ code, .mono { font-family:ui-monospace, Consolas, monospace; font-size:.85rem; o
   <section aria-labelledby="cs-h">
     <h2 id="cs-h">Check a Countersign memo</h2>
     <p class="note">Countersign (another Season II team) signs shipment reports. The memo's digest is recomputed and its EIP-191 signer recovered here, against Countersign's pinned agent. The memo is relayed unchanged by <code>/api/memo</code> only because Countersign's API sends no CORS header; an altered relay would fail this check.</p>
-    <form id="cs-form"><label class="note" for="cs-in" style="flex-basis:100%">Memo id, and optionally the PO it must be about</label><input id="cs-in" class="mono" value="commodities-2026-11-23-3435f1fa" spellcheck="false"><input id="cs-po" class="mono" placeholder="PO, e.g. DEMO-PO-011W" value="DEMO-PO-011W" spellcheck="false" style="flex-basis:200px"><button type="submit">Check</button></form>
+    <form id="cs-form"><label class="note" for="cs-in" style="flex-basis:100%">Memo id, and optionally the PO it must be about</label><input id="cs-in" class="mono" value="commodities-2026-11-23-3435f1fa" spellcheck="false"><input id="cs-po" aria-label="Purchase order number" class="mono" placeholder="PO, e.g. DEMO-PO-011W" value="DEMO-PO-011W" spellcheck="false" style="flex-basis:200px"><button type="submit">Check</button></form>
     <div id="cs-out"></div>
   </section>
 </main>
