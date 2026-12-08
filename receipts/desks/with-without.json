@@ -1,6 +1,6 @@
 {
   "title": "With and without Takar: every paid answer the chain desks bought, checked against the chain",
-  "run": "2026-12-07T23:00:29.825Z",
+  "run": "2026-12-08T02:37:30.537Z",
   "rule": "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, and asks refused because our own escrow ran dry, are left out.",
   "summary": {
     "paidAnswersJudged": 289,
@@ -2995,5 +2995,5 @@
       "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
     }
   ],
-  "skipped": 66
+  "skipped": 92
 }
