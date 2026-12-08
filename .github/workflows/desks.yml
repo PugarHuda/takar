@@ -50,3 +50,5 @@ jobs:
           git add receipts/desks receipts/ledger.jsonl receipts/attestations.jsonl receipts/bond receipts/health.jsonl
           git commit -m "desk snapshot" || exit 0
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+      - name: escrow above the floor (red run when paid asks would be refused)
+        run: node scripts/escrow-check.mjs
