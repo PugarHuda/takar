@@ -1,0 +1,29 @@
+name: release-provenance
+# Each published release gets a source archive with a signed SLSA build provenance (Sigstore, GitHub OIDC),
+# so anyone can check the tarball came from this repo at that tag:
+#   gh attestation verify takar-<tag>.tar.gz --repo PugarHuda/takar
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag: { description: "release tag", required: true }
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # upload the archive to the release
+      id-token: write # Sigstore signing through GitHub OIDC
+      attestations: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: "${{ env.TAG }}" }
+      - run: git archive --format=tar.gz --prefix="takar-$TAG/" -o "takar-$TAG.tar.gz" HEAD && sha256sum "takar-$TAG.tar.gz"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with: { subject-path: "takar-${{ env.TAG }}.tar.gz" }
+      - run: gh release upload "$TAG" "takar-$TAG.tar.gz" --clobber
+        env: { GH_TOKEN: "${{ github.token }}" }
