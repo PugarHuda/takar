@@ -10,7 +10,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm test
+      - run: npm test | tee test.log
+      - name: figures in JUDGE.md and the READMEs match the code
+        run: node scripts/check-claims.mjs test.log
       - run: node mcp/test.mjs --offline
   contracts:
     runs-on: ubuntu-latest
