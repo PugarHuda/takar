@@ -1,6 +1,6 @@
 {
   "title": "Validator reliability: missed attestations, causes and exposure (Ethereum mainnet)",
-  "run": "2026-12-08T06:08:26.970Z",
+  "run": "2026-12-08T06:10:00.525Z",
   "epoch": 494492,
   "sample": {
     "from": 1,
@@ -9,7 +9,7 @@
     "inactive": 977
   },
   "method": "Takar reads the beacon chain's attestation rewards for one finalized epoch and compares each validator with the ideal reward for its effective balance. Missed votes give the cause; the shortfall is the financial exposure, priced at Takar's own Uniswap v3 quote. Paid Telegraph answers about the same validators are checked against the beacon chain.",
-  "ethUsd": 1448.991628,
+  "ethUsd": 1449.241422,
   "summary": {
     "epoch": 494492,
     "active": 1023,
@@ -25,9 +25,9 @@
       "epochEth": 0.000325969,
       "dayEth": 0.073343025,
       "yearEth": 26.770204125000003,
-      "epochUsd": 0.47232635198753203,
-      "dayUsd": 106.2734291971947,
-      "yearUsd": 38789.80165697607
+      "epochUsd": 0.47240777708791803,
+      "dayUsd": 106.29174984478156,
+      "yearUsd": 38796.48869334527
     },
     "operatorsHit": 10,
     "paidChecks": [
@@ -48,9 +48,9 @@
         "epochEth": 0.000042366,
         "dayEth": 0.00953235,
         "yearEth": 3.4793077500000003,
-        "epochUsd": 0.061387979311848,
-        "dayUsd": 13.8122953451658,
-        "yearUsd": 5041.487800985517
+        "epochUsd": 0.061398562084452005,
+        "dayUsd": 13.8146764690017,
+        "yearUsd": 5042.356911185621
       }
     },
     {
@@ -63,9 +63,9 @@
         "epochEth": 0.00002913,
         "dayEth": 0.00655425,
         "yearEth": 2.39230125,
-        "epochUsd": 0.04220912612364,
-        "dayUsd": 9.497053377819,
-        "yearUsd": 3466.424482903935
+        "epochUsd": 0.04221640262286,
+        "dayUsd": 9.4986905901435,
+        "yearUsd": 3467.022065402378
       }
     },
     {
@@ -78,9 +78,9 @@
         "epochEth": 0.000014122,
         "dayEth": 0.00317745,
         "yearEth": 1.15976925,
-        "epochUsd": 0.020462659770616,
-        "dayUsd": 4.6040984483886005,
-        "yearUsd": 1680.4959336618392
+        "epochUsd": 0.020466187361484,
+        "dayUsd": 4.6048921563339,
+        "yearUsd": 1680.7856370618738
       }
     },
     {
@@ -93,9 +93,9 @@
         "epochEth": 0.000014122,
         "dayEth": 0.00317745,
         "yearEth": 1.15976925,
-        "epochUsd": 0.020462659770616,
-        "dayUsd": 4.6040984483886005,
-        "yearUsd": 1680.4959336618392
+        "epochUsd": 0.020466187361484,
+        "dayUsd": 4.6048921563339,
+        "yearUsd": 1680.7856370618738
       }
     },
     {
@@ -108,9 +108,9 @@
         "epochEth": 0.000014122,
         "dayEth": 0.00317745,
         "yearEth": 1.15976925,
-        "epochUsd": 0.020462659770616,
-        "dayUsd": 4.6040984483886005,
-        "yearUsd": 1680.4959336618392
+        "epochUsd": 0.020466187361484,
+        "dayUsd": 4.6048921563339,
+        "yearUsd": 1680.7856370618738
       }
     },
     {
@@ -123,9 +123,9 @@
         "epochEth": 0.000014122,
         "dayEth": 0.00317745,
         "yearEth": 1.15976925,
-        "epochUsd": 0.020462659770616,
-        "dayUsd": 4.6040984483886005,
-        "yearUsd": 1680.4959336618392
+        "epochUsd": 0.020466187361484,
+        "dayUsd": 4.6048921563339,
+        "yearUsd": 1680.7856370618738
       }
     },
     {
@@ -138,9 +138,9 @@
         "epochEth": 0.000014122,
         "dayEth": 0.00317745,
         "yearEth": 1.15976925,
-        "epochUsd": 0.020462659770616,
-        "dayUsd": 4.6040984483886005,
-        "yearUsd": 1680.4959336618392
+        "epochUsd": 0.020466187361484,
+        "dayUsd": 4.6048921563339,
+        "yearUsd": 1680.7856370618738
       }
     },
     {
@@ -153,9 +153,9 @@
         "epochEth": 0.000014122,
         "dayEth": 0.00317745,
         "yearEth": 1.15976925,
-        "epochUsd": 0.020462659770616,
-        "dayUsd": 4.6040984483886005,
-        "yearUsd": 1680.4959336618392
+        "epochUsd": 0.020466187361484,
+        "dayUsd": 4.6048921563339,
+        "yearUsd": 1680.7856370618738
       }
     },
     {
@@ -168,9 +168,9 @@
         "epochEth": 0.000014122,
         "dayEth": 0.00317745,
         "yearEth": 1.15976925,
-        "epochUsd": 0.020462659770616,
-        "dayUsd": 4.6040984483886005,
-        "yearUsd": 1680.4959336618392
+        "epochUsd": 0.020466187361484,
+        "dayUsd": 4.6048921563339,
+        "yearUsd": 1680.7856370618738
       }
     },
     {
@@ -183,9 +183,9 @@
         "epochEth": 0.000014122,
         "dayEth": 0.00317745,
         "yearEth": 1.15976925,
-        "epochUsd": 0.020462659770616,
-        "dayUsd": 4.6040984483886005,
-        "yearUsd": 1680.4959336618392
+        "epochUsd": 0.020466187361484,
+        "dayUsd": 4.6048921563339,
+        "yearUsd": 1680.7856370618738
       }
     }
   ],
@@ -552,7 +552,7 @@
           "usable": true,
           "why": null,
           "value": 66000000000,
-          "signal": "0xfe0ee86f26d4c89aee1864c9338c81fcd2eea6105194d02c7218ce373e016d0a"
+          "signal": "0x565ec3402496c298a1c1afc6742032c76c9c6d0e629c84326596dbd06fffd5e6"
         },
         {
           "miner": "6255",
@@ -560,7 +560,7 @@
           "usable": true,
           "why": null,
           "value": 66000000000,
-          "signal": "0xc1b6d40ad2296914aab295163f702246c576468813fc7ebe52ad496bb449594d"
+          "signal": "0x7f22c9ade5cadb5a565a64ce70028f330d577739b8813620e93c1cb7cb444521"
         }
       ],
       "vsChain": [
@@ -595,7 +595,7 @@
           "usable": true,
           "why": null,
           "value": 32000000000,
-          "signal": "0x92844920bd36c735fd2a06dc1bf6bee211ebb3bb35d577bcafb3dd49e7345e84"
+          "signal": "0x41704c542c29450228537e95bf1588ad657c4a188c68f2e9a1050b76f6ca89e8"
         },
         {
           "miner": "6255",
@@ -603,7 +603,7 @@
           "usable": true,
           "why": null,
           "value": 32000000000,
-          "signal": "0x7c4a4ed502888b2430f02d816273c7df13c7d4f7e653119c479f0dd86a3f909c"
+          "signal": "0x2b2afabc81e35bc4eb54dfc755f6447c5a9b2b717f9ee1f29714ed5ef9d20b16"
         }
       ],
       "vsChain": [
@@ -638,7 +638,7 @@
           "usable": true,
           "why": null,
           "value": 32000000000,
-          "signal": "0x943e30c688c5f03a7bcd2bbdfcc0f321c254b3114785aaf9e8cd5a09f3a2b5ca"
+          "signal": "0x2dd4d8a482dffaff4e11510a63fc69e10c0460874c6272524529208fca0560e6"
         },
         {
           "miner": "6255",
@@ -646,7 +646,7 @@
           "usable": true,
           "why": null,
           "value": 32000000000,
-          "signal": "0x3d9a4d6100525750d47e419a3002d7986d5dd6e9f73f1128683a5c9b68602dfa"
+          "signal": "0xe429693eb6f6261ff6343d0d6ef583548c7cb1adf525826953bc53cb708a49aa"
         }
       ],
       "vsChain": [
