@@ -64,7 +64,7 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85rem; }
 
   <section aria-labelledby="hl-h">
     <h2 id="hl-h">Telegraph health, day by day</h2>
-    <p class="note">One line a day, recorded by Takar's desk job: how concentrated the miners are (Nakamoto coefficient: the fewest operators that together run more than half), how often two independent operators disagree on the same question, and how often a paid answer was wrong or unusable on its own against the chain. Raw: <a href="receipts/health.jsonl">health.jsonl</a> (<code>healthIndex()</code> in <code>lib/network.mjs</code>).</p>
+    <p class="note">One line a day, recorded by Takar's desk job: how concentrated the miners are (Nakamoto coefficient: the fewest operators that together run more than half), how often two independent operators disagree on the same question, and how often a paid answer was wrong or unusable on its own against the chain. Raw: <a href="receipts/health.jsonl">health.jsonl</a> (<code>healthIndex()</code> in <code>lib/network.mjs</code>). Lines before 8 Dec also counted asks that bought nothing (a price above our cap, no miner found) as wrong; from 8 Dec only answers actually bought are judged.</p>
     <div class="scroll"><table id="health"><tr><td>Loading…</td></tr></table></div>
   </section>
   <section aria-labelledby="dis-h">
@@ -79,6 +79,13 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85rem; }
     <p class="note">Every miner Takar paid in the last 7 days, from its own ledger. <b>Answered</b> means a paid result came back; <b>usable</b> means no field came back rejected or unavailable and fewer than half its fields were empty (one field left empty for a reason, like no winner for an event that did not happen, is fine). The floor is the low end of the 95% interval, so three lucky asks do not outrank thirty steady ones. Measured by a paying client, not reported by the operator.</p>
     <p id="mh-sum">Loading the ledger…</p>
     <div class="scroll"><table id="mh"></table></div>
+  </section>
+
+  <section aria-labelledby="sv-h">
+    <h2 id="sv-h">Scorer vs. record</h2>
+    <p class="note">The network scorer's latest epoch score for a miner and intent, next to how that miner's paid answers held up on Takar's open EAS record (checked against the chain or a settled source). Where they point opposite ways, one of them is missing something. Fewer than 3 paid answers are not judged. Raw: <a href="receipts/score-vs-record.json">score-vs-record.json</a> (<code>scripts/score-vs-record.mjs</code>).</p>
+    <p id="sv-sum">Loading…</p>
+    <div class="scroll"><table id="sv"></table></div>
   </section>
 
   <section aria-labelledby="sig-h">
@@ -147,6 +154,13 @@ fetch("receipts/health.jsonl", { cache: "no-store" }).then((r) => r.text()).then
   document.getElementById("health").innerHTML = `<thead><tr><th>Day</th><th>Active miners</th><th>Operators</th><th>Nakamoto coefficient</th><th>Largest operator</th><th>Intents one operator runs a majority of</th><th>Independent operators disagree</th><th>Paid answers wrong on their own</th></tr></thead><tbody>` +
     rows.map((h) => h.backfilled ? `<tr><td>${esc(h.day)}</td><td colspan="6" class="note">Network views were not kept that day; the audit column comes from the git history of with-without.json.</td><td class="n">${pc(h.wrongAloneShare)} <span class="note">(${esc(h.judged)} judged)</span></td></tr>` : `<tr><td>${esc(h.day)}</td><td class="n">${esc(h.miners)}</td><td class="n">${esc(h.operators)}</td><td class="n ${h.nakamoto === 1 ? "bad" : ""}">${esc(h.nakamoto)}</td><td class="n">${pc(h.topOperatorShare)}</td><td class="n">${esc(h.intentsOneOperatorMajority)} of ${esc(h.intents)}</td><td class="n">${pc(h.disagreementRate)} <span class="note">(${esc(h.compared)} pairs)</span></td><td class="n">${pc(h.wrongAloneShare)} <span class="note">(${esc(h.judged)} judged)</span></td></tr>`).join("") + `</tbody>`;
 }).catch(() => { document.getElementById("health").innerHTML = "<tr><td>No health data yet.</td></tr>"; });
+fetch("receipts/score-vs-record.json", { cache: "no-store" }).then((r) => r.json()).then((d) => {
+  const s = d.summary;
+  document.getElementById("sv-sum").textContent = `${s.pairs} miner–intent pairs on the record, ${s.scored} scored this season; ${s.disagree} point opposite ways (read ${d.run.slice(0, 16).replace("T", " ")} UTC).`;
+  const shown = [...d.disagree, ...d.rows.filter((r) => r.verdict === "consistent").slice(0, 8)];
+  document.getElementById("sv").innerHTML = `<thead><tr><th>Miner</th><th>Intent</th><th>Scorer (epoch)</th><th>Paid answers held up</th><th></th></tr></thead><tbody>` +
+    shown.map((r) => `<tr><td>${esc(r.minerId)} <span class="note">${esc(r.slug)}</span></td><td>${esc(r.intent.replace(/_GENERAL$/, ""))}</td><td class="n">${r.scorer ? `${esc(r.scorer.score)} <span class="note">(${esc(r.scorer.epoch)})</span>` : "–"}</td><td class="n">${esc(r.record.right)} of ${esc(r.record.answered)}</td><td class="${/high|low/.test(r.verdict) ? "bad" : ""}">${esc(r.verdict)}</td></tr>`).join("") + `</tbody>`;
+}).catch(() => { document.getElementById("sv-sum").textContent = "No comparison yet."; });
 </script>
 <script src="a11y.js" defer></script>
 </body>
