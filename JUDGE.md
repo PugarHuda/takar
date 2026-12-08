@@ -8,6 +8,11 @@ Each claim below is checked by a link, not by reading on.
 2. **The record decides who is asked next, and it is public.** [`/api/reputation?intent=VALIDATOR_PERFORMANCE_VERIFY_GENERAL`](https://takar-telegraph.vercel.app/api/reputation?intent=VALIDATOR_PERFORMANCE_VERIFY_GENERAL): every verdict is an EAS attestation on Sepolia; the miners the chain caught wrong rank last.
 3. **Another team relies on it.** Truvian Resolve pays Takar Outcome 6114 first; three of its paid asks are verified on the Telegraph node (see the Truvian section), and [status.html](https://takar-telegraph.vercel.app/status.html) shows 6114 probed hourly, answered and right.
 
+**The thread through all of it:** a network score can be wrong, so Takar keeps a paid record and puts money behind it.
+- **The score can be wrong.** [Scorer vs. record](https://takar-telegraph.vercel.app/network.html#sv-h) shows two cases. TxLens (6121) scores 0.9999 while 0 of 8 of its paid validator answers held up against the beacon chain. Truvian (6194) scores 0 while 15 of 18 of its supply answers matched the token contracts.
+- **The record is the evidence.** Every paid answer Takar checks against the chain becomes an EAS attestation anyone can read or dispute, and the next ask goes to the miner the record favours.
+- **The bond is the economics.** With [TakarBond](https://takar-telegraph.vercel.app/desks.html#bond), an operator who stakes is paid for being right and pays the buyer when the chain proves a paid answer wrong. Takar cannot slash alone.
+
 ## What changed during the submission period (4 to 8 Dec)
 
 Development stayed open until the deadline, so here is everything added after the original 3 Dec cut-off, newest last. Each item is live and tested; details are further down.
