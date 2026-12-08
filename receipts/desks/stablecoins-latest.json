@@ -1,6 +1,6 @@
 {
   "title": "Stablecoin treasury: reserves, peg, exit liquidity and actions",
-  "run": "2026-12-08T02:35:14.365Z",
+  "run": "2026-12-08T02:38:35.327Z",
   "method": "For each coin Takar reads its Ethereum supply from the token contract, its price from the Chainlink USD feed on Ethereum, and the exit depth of the USDC/USDT 0.01% Uniswap pool; the supply on all chains comes from DefiLlama, which sums each chain's own token contract. It then buys supply, attested reserve and price from two Telegraph miners on different operators. A paid figure that contradicts the chain is reported, not used. Reserves back every chain, so cover is the agreed reserve over the all-chain supply. Reserve figures are put in whole units before they are compared (miners answer in whole and in micro-units). REDUCE: reserve below the all-chain supply, or the Chainlink or a paid price outside $1 ± 0.5%. WATCH: a check could not be confirmed by two independent sources. HOLD: all confirmed.",
   "scenario": "Illustrative treasury (the positions are a scenario; every market figure is live).",
   "positions": [
@@ -94,7 +94,7 @@
           "fewer than two independent prices",
           "only 0 usable reserve figures (miner none)"
         ],
-        "exitShare": 0.833531025023
+        "exitShare": 0.8334282214068889
       },
       {
         "symbol": "PYUSD",
@@ -112,7 +112,7 @@
     {
       "symbol": "USDC",
       "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-      "supplyChain": 45759265153.04891,
+      "supplyChain": 45762303585.011536,
       "allChains": {
         "supply": 69316379916.2453,
         "chains": 165,
@@ -154,7 +154,7 @@
         "peg": 0.99986309,
         "cover": null,
         "coverBase": "all chains",
-        "exitUsd": 25423776.488553,
+        "exitUsd": 25424702.447001,
         "reasons": [
           "fewer than two independent prices",
           "only 0 usable reserve figures (miner none)"
@@ -432,7 +432,7 @@
         "peg": 0.99942301,
         "cover": null,
         "coverBase": "all chains",
-        "exitUsd": 7501779.225207,
+        "exitUsd": 7500853.992662,
         "reasons": [
           "fewer than two independent prices",
           "only 0 usable reserve figures (miner none)"

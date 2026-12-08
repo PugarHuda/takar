@@ -1,12 +1,12 @@
 {
   "title": "Cross-chain settlement: route cost, pool depth, and every Sepolia <-> Solana settlement reconciled",
-  "run": "2026-12-08T02:36:47.188Z",
+  "run": "2026-12-08T02:40:36.976Z",
   "method": "Route: Takar quotes 1 ETH -> USDC on Uniswap v3 itself and ranks the route miners' answers against it. Depth: Takar reads the pool's balances and compares the depth miners' figures. Settlements: for every Takar Trade Assurance case mirrored on Solana devnet, Takar reads the split from the Sepolia contract's Settled event and the token movements from the Solana transactions, and calls each complete, incomplete or inconsistent.",
   "summary": {
     "bestRoute": "Uniswap v3 0.05% pool (read by Takar)",
     "routes": [
-      "Uniswap v3 0.05% pool (read by Takar): 1441.77 USDC",
-      "Uniswap v3 0.3% pool (read by Takar): 1434.54 USDC (50.14 bps behind)"
+      "Uniswap v3 0.05% pool (read by Takar): 1437.32 USDC",
+      "Uniswap v3 0.3% pool (read by Takar): 1434.54 USDC (19.36 bps behind)"
     ],
     "unusableRouteAnswers": [
       "5227: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
@@ -16,7 +16,7 @@
       "3791: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
       "3788: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
     ],
-    "poolDepthChainUsd": 53804244,
+    "poolDepthChainUsd": 53663356,
     "poolDepthMiners": [],
     "legs": {
       "complete": 5,
@@ -30,45 +30,45 @@
   "routes": [
     {
       "by": "Uniswap v3 0.05% pool (read by Takar)",
-      "amountOut": 1441766229,
+      "amountOut": 1437320852,
       "source": "chain",
       "behindBps": 0
     },
     {
       "by": "Uniswap v3 0.3% pool (read by Takar)",
-      "amountOut": 1434537839,
+      "amountOut": 1434537859,
       "source": "chain",
-      "behindBps": 50.14
+      "behindBps": 19.36
     }
   ],
   "curve": [
     {
       "size": 1,
       "pool": "Uniswap v3 0.05%",
-      "out": 1441.766229,
-      "perUnit": 1441.766229,
+      "out": 1437.320852,
+      "perUnit": 1437.320852,
       "slippageBps": 0
     },
     {
       "size": 10,
       "pool": "Uniswap v3 0.05%",
-      "out": 14413.91853,
-      "perUnit": 1441.391853,
+      "out": 14369.473973,
+      "perUnit": 1436.9473973,
       "slippageBps": 2.6
     },
     {
       "size": 100,
-      "pool": "Uniswap v3 0.05%",
-      "out": 143765.2875,
-      "perUnit": 1437.652875,
-      "slippageBps": 28.5
+      "pool": "Uniswap v3 0.3%",
+      "out": 143337.952255,
+      "perUnit": 1433.37952255,
+      "slippageBps": 27.4
     },
     {
       "size": 1000,
       "pool": "Uniswap v3 0.3%",
-      "out": 1422886.964329,
-      "perUnit": 1422.8869643290002,
-      "slippageBps": 130.9
+      "out": 1422886.983445,
+      "perUnit": 1422.886983445,
+      "slippageBps": 100.4
     }
   ],
   "route": {
@@ -133,7 +133,7 @@
   },
   "depth": {
     "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
-    "chainUsd": 53804244.32263118,
+    "chainUsd": 53663355.586531274,
     "ask": {
       "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
       "params": {
