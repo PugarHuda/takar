@@ -9,7 +9,7 @@ Each claim below is checked by a link, not by reading on.
 3. **Another team relies on it.** Truvian Resolve pays Takar Outcome 6114 first; three of its paid asks are verified on the Telegraph node (see the Truvian section), and [status.html](https://takar-telegraph.vercel.app/status.html) shows 6114 probed hourly, answered and right.
 
 **The thread through all of it:** a network score can be wrong, so Takar keeps a paid record and puts money behind it.
-- **The score can be wrong.** [Scorer vs. record](https://takar-telegraph.vercel.app/network.html#sv-h) shows two cases. TxLens (6121) scores 0.9999 while 0 of 8 of its paid validator answers held up against the beacon chain. Truvian (6194) scores 0 while 15 of 18 of its supply answers matched the token contracts.
+- **The score can be wrong.** [Scorer vs. record](https://takar-telegraph.vercel.app/network.html#sv-h) shows two cases. TxLens (6121) scores about 1.0 while 0 of 8 of its paid validator answers held up against the beacon chain. Truvian (6194) last scored 0 for this intent (epoch 111) while 15 of 18 of its supply answers matched the token contracts.
 - **The record is the evidence.** Every paid answer Takar checks against the chain becomes an EAS attestation anyone can read or dispute, and the next ask goes to the miner the record favours.
 - **The bond is the economics.** With [TakarBond](https://takar-telegraph.vercel.app/desks.html#bond), an operator who stakes is paid for being right and pays the buyer when the chain proves a paid answer wrong. Takar cannot slash alone.
 
@@ -46,7 +46,7 @@ Development stayed open until the deadline, so here is everything added after th
 | 7 Dec | **Telegraph health, day by day**: Nakamoto coefficient, the largest operator's share, intents one operator runs a majority of, cross-operator disagreement and the wrong-alone share, one line a day from the desk job | [network.html](https://takar-telegraph.vercel.app/network.html), `receipts/health.jsonl` |
 | 7 Dec | Workflows read-only by default, write only on the job that commits (Scorecard 2.9 → 5.2); a per-chain contradiction raises an alert on the feed and webhook; Truvian's verified signals in the Takar Outcome miner entry | `.github/workflows/`, `lib/desks.mjs` |
 | 7 Dec | Mobile performance: no layout shift on any page (CLS 0, it was 0.55 on the desks on a slow connection: a late web font and late tables), first paint 1 to 2 s with 4× CPU throttling | `*.html` |
-| 8 Dec | **Scorer vs. record** for every miner on the EAS record: TxLens (6121) scored 0.9999 while 0 of 8 of its paid answers held up against the chain; Truvian (6194) scored 0 while 15 of 18 held up | [network.html](https://takar-telegraph.vercel.app/network.html#sv-h), `scripts/score-vs-record.mjs` |
+| 8 Dec | **Scorer vs. record** for every miner on the EAS record: TxLens (6121) scored about 1.0 while 0 of 8 of its paid answers held up against the chain; Truvian (6194) last scored 0 (epoch 111) while 15 of 18 held up | [network.html](https://takar-telegraph.vercel.app/network.html#sv-h), `scripts/score-vs-record.mjs` |
 | 8 Dec | Audit counts only answers actually bought (an ask refused at our price cap or with no miner found is no longer "wrong"): 54 of 296 | `scripts/desks.mjs` |
 | 8 Dec | Miner report no longer blames routing for a 0 unless the node's request counter moves when the miner scores well; near-0 scores now flagged | `lib/minerreport.mjs`, [bounties#225](https://github.com/telegraphprotocol/bounties/issues/225#issuecomment-7507620685) |
 | 8 Dec | Desk run goes red when the payer's escrow is under 0.5 USDC (on 7 Dec an empty escrow went unnoticed for 14 hours) | `scripts/escrow-check.mjs` |
@@ -104,7 +104,7 @@ Several Season II entries ask more than one miner. The difference is in what cou
 | Money | Not involved | Escrow pays only when the evidence agrees; two resolvers, a bond on disputes, a panel of three on escalation |
 | The provider side | Not tested | Our own miner answers from official series by code, measured on unseen markets, and known-answer tests of the top miners go on chain |
 
-Offline: `npm ci && npm test` (802 checks plus 3 fuzzed properties; `npm run coverage`: 90.4% of lines, 80.8% of branches, 90.5% of functions in lib/, lowest in the network and payment layers telegraph.mjs and x402.mjs, which the paid ledger exercises instead), `cd onchain && forge test` (25). Everything below is detail.
+Offline: `npm ci && npm test` (803 checks plus 3 fuzzed properties; `npm run coverage`: 90.4% of lines, 80.8% of branches, 90.5% of functions in lib/, lowest in the network and payment layers telegraph.mjs and x402.mjs, which the paid ledger exercises instead), `cd onchain && forge test` (25). Everything below is detail.
 
 ---
 
@@ -149,7 +149,7 @@ curl -X POST https://takar-telegraph.vercel.app/api/second-opinion -H 'content-t
 
 ## Check it in five minutes, with no wallet
 
-1. `npm install && npm test` runs 802 offline checks: the payment signers (exact and escrow), the fleet, the outcome resolver, the scorecard, Settle, Trade Assurance and the Mission 05 note. `cd onchain && forge install foundry-rs/forge-std --no-git && forge test` runs the 42 contract tests. No network, no funds.
+1. `npm install && npm test` runs 803 offline checks: the payment signers (exact and escrow), the fleet, the outcome resolver, the scorecard, Settle, Trade Assurance and the Mission 05 note. `cd onchain && forge install foundry-rs/forge-std --no-git && forge test` runs the 42 contract tests. No network, no funds.
 2. On the site, press **Verify the signature in this browser** under the scorecard. It checks the Ed25519 signature against the key pinned in the page, with WebCrypto.
 3. On the site, use **Ask the outcome miner yourself**. It calls the miner's own endpoint, with no wallet.
 4. Open `receipts/ledger.jsonl` and pick a line with `"status":"paid"`.
@@ -308,7 +308,7 @@ The chain desks already prove which paid answers were wrong; TakarBond makes tha
 
 Live state, honestly: Takar staked 1 USDC behind its own miner 6114 ([tx](https://sepolia.etherscan.io/tx/0xe5ea4622278ba565acd7797d86688fd4350e191402ba7c4bf0f46381bd91f4b5)). IMPRINT, another Season II team, staked 5 USDC behind Quay (6230) on 7 Dec ([tx](https://sepolia.etherscan.io/tx/0x5fc0b17b32a36227eda2af7a5a5a3d42cd3f1284399c03f54aa7de6e1fe13fdf)). The 20 paid answers the desks caught contradicting the chain came from miners 6121, 6204, 6255 and 6270, whose operators have not staked, so no claim has been filed. The point is the rule: an operator who stakes is paid for being right and pays for being wrong, from receipts anyone can re-check. Snapshot: https://takar-telegraph.vercel.app/desks.html#bond.
 
-**Stakers sit on the panel (Kleros-style juror sampling).** `node scripts/bond.mjs draw` draws the next Trade Assurance deal's outside resolver seat from TakarBond stakers, weighted by stake. The seed is the latest finalized Sepolia block hash. Takar's own wallets and the deal's parties are never drawn (`drawSeat` in `lib/bond.mjs`, 6 checks). First draw, 8 Dec, block 12,293,617: miner 6230 (IMPRINT). With one eligible staker the draw is forced; it becomes a lottery as stakers join. Anyone can redo it from [panel-draw.json](receipts/bond/panel-draw.json) and status.json.
+**Stakers sit on the panel (Kleros-style juror sampling).** `node scripts/bond.mjs draw` draws the next Trade Assurance deal's outside resolver seat from TakarBond stakers, weighted by stake. The seed is the latest finalized Sepolia block hash. Takar's own wallets and the deal's parties are never drawn (`drawSeat` in `lib/bond.mjs`, 7 checks; an operator on its way out is never drawn). First draw, 8 Dec, block 12,293,617: miner 6230 (IMPRINT). With one eligible staker the draw is forced; it becomes a lottery as stakers join. Anyone can redo it from [panel-draw.json](receipts/bond/panel-draw.json) and status.json.
 
 ## Miner: Takar Outcome
 

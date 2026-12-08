@@ -27,7 +27,7 @@ export default async function handler(req, res) {
   // The node's request counter, snapshotted every two hours by .github/workflows/served.yml.
   if (Date.now() - served.at > 30 * 60_000) { const t = await fetch(SERVED, { signal: AbortSignal.timeout(10_000) }).then((r) => (r.ok ? r.text() : "")).catch(() => ""); served = { at: Date.now(), snaps: t.split(/\r?\n/).filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) }; }
   const [scores, checks, statuses, epochs] = await Promise.all([
-    get(`${EXPLORER}/scores?miner=${slug}&limit=100`), get(`${EXPLORER}/spot-checks?miner=${slug}&limit=100`), get(`${EXPLORER}/miner-status?miner=${slug}`), get(`${EXPLORER}/epochs?limit=100`),
+    get(`${EXPLORER}/scores?miner=${slug}&limit=500`), get(`${EXPLORER}/spot-checks?miner=${slug}&limit=500`), get(`${EXPLORER}/miner-status?miner=${slug}`), get(`${EXPLORER}/epochs?limit=100`),
   ]);
   const intents = [...new Set(rep.atts.filter((a) => a.minerId === String(m.id)).map((a) => a.intent))];
   const evidence = intents.flatMap((intent) => rank(rep.atts, { intent }).filter((r) => r.minerId === String(m.id)).map((r) => ({ ...r, intent })));

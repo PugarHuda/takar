@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-08T06:10:43.765Z",
+  "run": "2026-12-08T06:30:29.624Z",
   "how": "Record: Takar's open EAS verdicts (paid answers checked against the chain or a settled source). Scorer: the network's latest epoch score for the same miner and intent (anjoman explorer). 'Scorer high, record low' = scored >= 0.5 while under half its paid answers held up; 'scorer low, record high' = scored < 0.1 while at least 80% held up. Fewer than 3 paid answers: not judged.",
   "summary": {
     "pairs": 24,
@@ -37,9 +37,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 140,
-        "score": 0.9999,
-        "rank": 10
+        "epoch": 141,
+        "score": 1,
+        "rank": 4
       },
       "verdict": "scorer high, record low"
     },
@@ -377,9 +377,9 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 140,
+        "epoch": 141,
         "score": 1,
-        "rank": 4
+        "rank": 6
       },
       "verdict": "consistent"
     },
@@ -395,9 +395,9 @@
         "heldUp": 0.915
       },
       "scorer": {
-        "epoch": 140,
+        "epoch": 141,
         "score": 1,
-        "rank": 1
+        "rank": 9
       },
       "verdict": "consistent"
     },
@@ -413,9 +413,9 @@
         "heldUp": 0.714
       },
       "scorer": {
-        "epoch": 140,
+        "epoch": 141,
         "score": 1,
-        "rank": 7
+        "rank": 3
       },
       "verdict": "consistent"
     },
@@ -431,9 +431,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 140,
-        "score": 0.9999,
-        "rank": 10
+        "epoch": 141,
+        "score": 1,
+        "rank": 4
       },
       "verdict": "scorer high, record low"
     },
@@ -449,9 +449,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 140,
-        "score": 0.9971,
-        "rank": 12
+        "epoch": 141,
+        "score": 1,
+        "rank": 5
       },
       "verdict": "too few answers"
     },

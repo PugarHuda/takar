@@ -11,15 +11,15 @@ const rep = await get(`${SITE}/api/reputation`);
 const registry = await get(`${NODE}/api/miners`);
 if (!rep || !registry) throw new Error("reputation or registry unreadable");
 const slugOf = new Map((Array.isArray(registry) ? registry : registry.miners ?? []).map((m) => [String(m.id), m.slug]));
-const scoresBySlug = new Map();
 const rows = [];
 for (const intent of rep.intents) {
   const ranking = (await get(`${SITE}/api/reputation?intent=${intent}`))?.ranking ?? [];
   for (const r of ranking) {
     const slug = slugOf.get(String(r.minerId));
     if (!slug || r.answered === 0) continue;
-    if (!scoresBySlug.has(slug)) scoresBySlug.set(slug, (await get(`https://anjoman.ai/api/explorer/scores?miner=${slug}`))?.scores ?? []);
-    const latest = scoresBySlug.get(slug).filter((s) => s.intent_id === intent).sort((a, b) => b.epoch_id - a.epoch_id)[0];
+    // Filtered by intent: a busy miner's unfiltered first page can hold only the last epoch or two.
+    const scores = (await get(`https://anjoman.ai/api/explorer/scores?miner=${slug}&intent=${intent}&limit=20`))?.scores ?? [];
+    const latest = scores.filter((s) => s.intent_id === intent).sort((a, b) => b.epoch_id - a.epoch_id)[0];
     const heldUp = r.right / r.answered;
     const scorer = latest ? Number(latest.score) : null;
     // Disagreement: the scorer ranks it well while its paid answers mostly failed against the chain, or the reverse.
