@@ -294,6 +294,36 @@
           }
         }
       }
+    },
+    "/api/validators": {
+      "get": {
+        "operationId": "validatorIncidents",
+        "summary": "Live incident check for Ethereum validators from the beacon chain (free, no wallet): status, effective balance, missed attestation rewards in the last finalized epoch and what that costs per day",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,8}(,\\s*\\d{1,8}){0,49}$"
+            },
+            "description": "1 to 50 validator indices, comma separated",
+            "example": "206,1000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One row per validator, with the epoch and state root read"
+          },
+          "400": {
+            "description": "ids missing or malformed"
+          },
+          "503": {
+            "description": "beacon API unavailable"
+          }
+        }
+      }
     }
   }
 }
