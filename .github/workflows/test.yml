@@ -11,6 +11,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test | tee test.log
+        shell: bash # -o pipefail: a failing npm test still fails the step through tee
       - name: figures in JUDGE.md and the READMEs match the code
         run: node scripts/check-claims.mjs test.log
       - run: node mcp/test.mjs --offline
