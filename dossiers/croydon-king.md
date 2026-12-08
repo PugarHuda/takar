@@ -99,4 +99,4 @@ Checked 2026-11-21T18:46:26.182Z. Contact details are on the registers, not copi
 
 Rank is shown next to the evidence, never in place of it.
 
-**Provenance:** every figure above is traced in W3C PROV-JSON (18 entities, 5 activities, 7 agents: the paid asks with their signal hashes, the direct register reads with their times, and the other teams' checks), in the signed JSON under `provenance` and as [croydon-king.prov.json](croydon-king.prov.json).
+**Provenance:** every figure above is traced in W3C PROV-JSON (18 entities, 5 activities, 7 agents: the paid asks with their signal hashes, the direct register reads with their times, and the other teams' checks), in the signed JSON under `provenance` and as [croydon-king.prov.json](/dossiers/croydon-king.prov.json).

@@ -126,4 +126,4 @@ Look a place up by its QHR number at [the register](https://qhr.detsi.qld.gov.au
 
 Rank is shown next to the evidence, never in place of it.
 
-**Provenance:** every figure above is traced in W3C PROV-JSON (21 entities, 7 activities, 8 agents: the paid asks with their signal hashes, the direct register reads with their times, and the other teams' checks), in the signed JSON under `provenance` and as [brilliant-lode.prov.json](brilliant-lode.prov.json).
+**Provenance:** every figure above is traced in W3C PROV-JSON (21 entities, 7 activities, 8 agents: the paid asks with their signal hashes, the direct register reads with their times, and the other teams' checks), in the signed JSON under `provenance` and as [brilliant-lode.prov.json](/dossiers/brilliant-lode.prov.json).

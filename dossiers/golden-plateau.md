@@ -119,4 +119,4 @@ Checked 2026-11-21T18:46:23.932Z. Contact details are on the registers, not copi
 
 Rank is shown next to the evidence, never in place of it.
 
-**Provenance:** every figure above is traced in W3C PROV-JSON (30 entities, 6 activities, 7 agents: the paid asks with their signal hashes, the direct register reads with their times, and the other teams' checks), in the signed JSON under `provenance` and as [golden-plateau.prov.json](golden-plateau.prov.json).
+**Provenance:** every figure above is traced in W3C PROV-JSON (30 entities, 6 activities, 7 agents: the paid asks with their signal hashes, the direct register reads with their times, and the other teams' checks), in the signed JSON under `provenance` and as [golden-plateau.prov.json](/dossiers/golden-plateau.prov.json).

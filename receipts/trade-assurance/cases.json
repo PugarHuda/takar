@@ -46,5 +46,13 @@
     "state": "settled",
     "rounds": 0,
     "replay_all_match": true
+  },
+  {
+    "case": "case-v6-3",
+    "contract": "0x789844606ca3c8693e2cebf2e1b065314f1e8013",
+    "id": 3,
+    "state": "open",
+    "rounds": 1,
+    "replay_all_match": true
   }
 ]
