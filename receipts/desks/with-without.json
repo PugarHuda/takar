@@ -1,10 +1,10 @@
 {
   "title": "With and without Takar: every paid answer the chain desks bought, checked against the chain",
-  "run": "2026-12-08T19:08:32.716Z",
+  "run": "2026-12-08T21:27:37.308Z",
   "rule": "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, asks refused because our own escrow ran dry, and asks that bought nothing (a price above our cap, or no miner found) are left out.",
   "summary": {
-    "paidAnswersJudged": 308,
-    "wrongIfTakenAlone": 54,
+    "paidAnswersJudged": 315,
+    "wrongIfTakenAlone": 55,
     "wrongShare": 0.175,
     "wrongUsedByTakar": 0,
     "why": "Takar acts only on two independent answers that agree, and every figure it shows is checked against its own chain read; a disagreement is reported, never averaged"
@@ -76,6 +76,7 @@
       "pool depth: no usable answer in the intent's shape"
     ],
     "6255": [
+      "validator 50: 0 ETH vs chain 32 ETH",
       "validator 50: 0 ETH vs chain 32 ETH",
       "validator 50: 0 ETH vs chain 32 ETH",
       "validator 50: 0 ETH vs chain 32 ETH",
@@ -3169,6 +3170,76 @@
       "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0xe429693eb6f6261ff6343d0d6ef583548c7cb1adf525826953bc53cb708a49aa",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6220",
+      "signal": "0x3f94496c9ff132bdcd9be68b695c785181a76c114733489d3f78d4ea26ff794e",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6255",
+      "signal": "0xd981fda7aa84292a4cc444d1dc3e7b3056f62b172faa9fa13d2ad37877d1ef14",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 50",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6220",
+      "signal": "0x0033f1caaae1b54eb908056b65a7409de66b5b044741e11ca09600b8b6e3f256",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 50",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6255",
+      "signal": "0x7f3d64f603b8715f2b52d161d5314d57c6be7ba2a63e25c0671d29ea96d666d4",
+      "ok": false,
+      "why": "0 ETH vs chain 32 ETH"
+    },
+    {
+      "desk": "validators",
+      "what": "validator 50",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6330",
+      "signal": "0x58db2371e5cc3787dea823b2caced14721b0d3645ff0a8ab919e991ac379eeb3",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6220",
+      "signal": "0x377f2037132aed939c584f6114d6e00ae6a744b9472944c8bec1c575154d0ec9",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6255",
+      "signal": "0xf5772b78f7eddf62ef07fef42def1a19e691bafd24ed11bce0b8c5109afc02b7",
       "ok": true,
       "why": null
     }
