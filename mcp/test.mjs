@@ -16,7 +16,8 @@ if (process.argv.includes("--offline")) { console.log("takar-mcp: 4 offline chec
 
 const child = spawn(process.execPath, [fileURLToPath(new URL("./server.mjs", import.meta.url))], { stdio: ["pipe", "pipe", "inherit"] });
 const frames = [];
-child.stdout.on("data", (d) => frames.push(...d.toString().trim().split("\n").filter(Boolean).map((l) => JSON.parse(l))));
+let buf = ""; // a large reply arrives in several chunks: parse whole lines only
+child.stdout.on("data", (d) => { buf += d; const lines = buf.split("\n"); buf = lines.pop(); frames.push(...lines.filter((l) => l.trim()).map((l) => JSON.parse(l))); });
 const call = (id, method, params) => child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, method, params }) + "\n");
 call(1, "initialize", { protocolVersion: "2024-11-05" });
 call(2, "tools/list");
@@ -35,7 +36,7 @@ child.stdin.end();
 await new Promise((r) => child.on("exit", r));
 const by = Object.fromEntries(frames.map((f) => [f.id, f]));
 assert.equal(by[1].result.serverInfo.name, "takar");
-assert.deepEqual(by[2].result.tools.map((t) => t.name), ["resolve_event", "forecast_scorecard", "intent_ranking", "second_opinion", "miner_reputation", "miner_report", "network_check", "trade_case", "verify_signal", "verify_countersign", "chain_desk"]);
+assert.deepEqual(by[2].result.tools.map((t) => t.name), ["resolve_event", "forecast_scorecard", "intent_ranking", "second_opinion", "miner_reputation", "miner_report", "network_check", "trade_case", "verify_signal", "verify_countersign", "miner_stakes", "chain_desk"]);
 assert.equal(JSON.parse(by[3].result.content[0].text).verified, true);
 assert.ok(JSON.parse(by[4].result.content[0].text).miners.length > 0);
 assert.equal(by[5].result.isError, true);

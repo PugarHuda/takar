@@ -329,13 +329,14 @@ async function audit() {
     }
   }
   // "same operator" is a skip by Takar's rule, not a bad answer: left out of both counts.
-  const judged = rows.filter((r) => !/same operator|payment (signed and refused|required)|insufficient/i.test(r.why ?? "")); // our wallet running dry is not the miner's fault
+  // No signal means nothing was bought (our cap refused the price, or the node found no miner): not a paid answer.
+  const judged = rows.filter((r) => r.signal && !/same operator|payment (signed and refused|required)|insufficient/i.test(r.why ?? "")); // our wallet running dry is not the miner's fault
   const wrong = judged.filter((r) => !r.ok);
   const byMiner = {};
   for (const r of wrong) (byMiner[r.miner] ??= []).push(`${r.what}: ${r.why}`);
   const doc = {
     title: "With and without Takar: every paid answer the chain desks bought, checked against the chain",
-    run, rule: "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, and asks refused because our own escrow ran dry, are left out.",
+    run, rule: "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, asks refused because our own escrow ran dry, and asks that bought nothing (a price above our cap, or no miner found) are left out.",
     summary: { paidAnswersJudged: judged.length, wrongIfTakenAlone: wrong.length, wrongShare: +(wrong.length / judged.length).toFixed(3), wrongUsedByTakar: 0, why: "Takar acts only on two independent answers that agree, and every figure it shows is checked against its own chain read; a disagreement is reported, never averaged" },
     byMiner, rows: judged, skipped: rows.length - judged.length,
   };

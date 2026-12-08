@@ -1,11 +1,11 @@
 {
   "title": "With and without Takar: every paid answer the chain desks bought, checked against the chain",
-  "run": "2026-12-08T02:47:04.468Z",
-  "rule": "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, and asks refused because our own escrow ran dry, are left out.",
+  "run": "2026-12-08T03:07:57.062Z",
+  "rule": "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, asks refused because our own escrow ran dry, and asks that bought nothing (a price above our cap, or no miner found) are left out.",
   "summary": {
-    "paidAnswersJudged": 292,
-    "wrongIfTakenAlone": 65,
-    "wrongShare": 0.223,
+    "paidAnswersJudged": 279,
+    "wrongIfTakenAlone": 52,
+    "wrongShare": 0.186,
     "wrongUsedByTakar": 0,
     "why": "Takar acts only on two independent answers that agree, and every figure it shows is checked against its own chain read; a disagreement is reported, never averaged"
   },
@@ -29,7 +29,6 @@
       "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape",
-      "ETH/USDC route: ask OPTIMAL_EXECUTION_ROUTE_GENERAL -> 503: no_compatible_miner",
       "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape"
@@ -43,10 +42,6 @@
     ],
     "5688": [
       "pool depth: no usable answer in the intent's shape"
-    ],
-    "5986": [
-      "pool depth: ask LIQUIDITY_DEPTH_VERIFY_GENERAL -> 503: no_compatible_miner",
-      "pool depth: ask LIQUIDITY_DEPTH_VERIFY_GENERAL -> 503: no_compatible_miner"
     ],
     "6121": [
       "validator 206: 3.14e-7 ETH vs chain 314 ETH",
@@ -62,9 +57,7 @@
     "6194": [
       "PYUSD supply: no usable answer in the intent's shape",
       "PYUSD supply: no usable answer in the intent's shape",
-      "PYUSD supply: no usable answer in the intent's shape",
-      "pool depth: ask LIQUIDITY_DEPTH_VERIFY_GENERAL -> 500: upstream call failed: Get \"https://miner.truvian.xyz/liquidity\": dial tcp 38.49.213.208:443: i/o ",
-      "pool depth: ask LIQUIDITY_DEPTH_VERIFY_GENERAL -> 500: upstream call failed: circuit opened due to repeated failures"
+      "PYUSD supply: no usable answer in the intent's shape"
     ],
     "6204": [
       "pool depth: no usable answer in the intent's shape",
@@ -94,16 +87,6 @@
     "6301": [
       "pool depth: no usable answer in the intent's shape",
       "pool depth: no usable answer in the intent's shape"
-    ],
-    "6307": [
-      "validator 50: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
-      "validator 1: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
-      "validator 206: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
-      "validator 9: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
-      "validator 1: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
-      "validator 391: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
-      "validator 49: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign",
-      "validator 1: escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
     ]
   },
   "rows": [
@@ -592,16 +575,6 @@
       "what": "ETH/USDC route",
       "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
       "truth": "Takar's Uniswap v3 QuoterV2 quote",
-      "miner": "3797",
-      "signal": null,
-      "ok": false,
-      "why": "ask OPTIMAL_EXECUTION_ROUTE_GENERAL -> 503: no_compatible_miner"
-    },
-    {
-      "desk": "settlements",
-      "what": "ETH/USDC route",
-      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
-      "truth": "Takar's Uniswap v3 QuoterV2 quote",
       "miner": "3791",
       "signal": "0x9f3c42423d2f6be408cdf9622e49967e3f96ecc5b2e5c835832066f9c141e099",
       "ok": false,
@@ -1072,16 +1045,6 @@
       "what": "pool depth",
       "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
       "truth": "the Uniswap v3 pool's token balances",
-      "miner": "6194",
-      "signal": null,
-      "ok": false,
-      "why": "ask LIQUIDITY_DEPTH_VERIFY_GENERAL -> 500: upstream call failed: Get \"https://miner.truvian.xyz/liquidity\": dial tcp 38.49.213.208:443: i/o "
-    },
-    {
-      "desk": "settlements",
-      "what": "pool depth",
-      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
-      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6204",
       "signal": "0xc602f1a22ece4153168ec785de134e43b9713e5d83e38c6d114325c13866d8d2",
       "ok": false,
@@ -1096,16 +1059,6 @@
       "signal": "0x7ad3692cf8d1a7721b1de262e5c65dcd70305da728238577d20992b7ec764b44",
       "ok": false,
       "why": "no usable answer in the intent's shape"
-    },
-    {
-      "desk": "settlements",
-      "what": "pool depth",
-      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
-      "truth": "the Uniswap v3 pool's token balances",
-      "miner": "5986",
-      "signal": null,
-      "ok": false,
-      "why": "ask LIQUIDITY_DEPTH_VERIFY_GENERAL -> 503: no_compatible_miner"
     },
     {
       "desk": "settlements",
@@ -1162,16 +1115,6 @@
       "what": "pool depth",
       "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
       "truth": "the Uniswap v3 pool's token balances",
-      "miner": "6194",
-      "signal": null,
-      "ok": false,
-      "why": "ask LIQUIDITY_DEPTH_VERIFY_GENERAL -> 500: upstream call failed: circuit opened due to repeated failures"
-    },
-    {
-      "desk": "settlements",
-      "what": "pool depth",
-      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
-      "truth": "the Uniswap v3 pool's token balances",
       "miner": "6204",
       "signal": "0x500a929fe9adb263a99b5970e535632de6c70b29f002ed03c49759f81e29785f",
       "ok": false,
@@ -1186,16 +1129,6 @@
       "signal": "0xc8388c42274dfe9fb14d9e019033b9efbea79f1e3283670582cd4610f330c7dc",
       "ok": false,
       "why": "no usable answer in the intent's shape"
-    },
-    {
-      "desk": "settlements",
-      "what": "pool depth",
-      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
-      "truth": "the Uniswap v3 pool's token balances",
-      "miner": "5986",
-      "signal": null,
-      "ok": false,
-      "why": "ask LIQUIDITY_DEPTH_VERIFY_GENERAL -> 503: no_compatible_miner"
     },
     {
       "desk": "validators",
@@ -2946,87 +2879,7 @@
       "signal": "0x2ccfa0c4c572372e3a678e782165d7845feccf53736c806e71af78722c09d7c6",
       "ok": true,
       "why": null
-    },
-    {
-      "desk": "validators",
-      "what": "validator 50",
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "truth": "Ethereum beacon chain (effective balance)",
-      "miner": "6307",
-      "signal": null,
-      "ok": false,
-      "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "truth": "Ethereum beacon chain (effective balance)",
-      "miner": "6307",
-      "signal": null,
-      "ok": false,
-      "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 206",
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "truth": "Ethereum beacon chain (effective balance)",
-      "miner": "6307",
-      "signal": null,
-      "ok": false,
-      "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 9",
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "truth": "Ethereum beacon chain (effective balance)",
-      "miner": "6307",
-      "signal": null,
-      "ok": false,
-      "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "truth": "Ethereum beacon chain (effective balance)",
-      "miner": "6307",
-      "signal": null,
-      "ok": false,
-      "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 391",
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "truth": "Ethereum beacon chain (effective balance)",
-      "miner": "6307",
-      "signal": null,
-      "ok": false,
-      "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 49",
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "truth": "Ethereum beacon chain (effective balance)",
-      "miner": "6307",
-      "signal": null,
-      "ok": false,
-      "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
-    },
-    {
-      "desk": "validators",
-      "what": "validator 1",
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "truth": "Ethereum beacon chain (effective balance)",
-      "miner": "6307",
-      "signal": null,
-      "ok": false,
-      "why": "escrow challenge asks for 20000 uUSDC, outside (0, 10000] — refusing to sign"
     }
   ],
-  "skipped": 156
+  "skipped": 169
 }
