@@ -84,7 +84,7 @@ const sig = (h) => (h ? `<code title="${esc(h)}">${esc(short(h))}</code>` : "");
 const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
 const tag = (t) => `<span class="tag ${/HOLD|complete|matches|agree/.test(t) ? "ok" : /REDUCE|inconsistent|contradicts/.test(t) ? "bad" : "warn"}">${esc(t)}</span>`;
 const sep = (tx) => `<a href="https://sepolia.etherscan.io/tx/${esc(tx)}">${esc(short(tx))}</a>`;
-const sol = (s) => `<a href="https://explorer.solana.com/tx/${esc(s)}?cluster=devnet">${esc(short(s))}</a>`;
+const sol = (s) => `<a style="display:inline-block;padding:6px 4px" href="https://explorer.solana.com/tx/${esc(s)}?cluster=devnet">${esc(short(s))}</a>`;
 const answers = (t, fmt = (v) => esc(v)) => t.answers.map((a) => `${esc(a.miner)}${a.name ? ` <span class="small">${esc(a.name.slice(0, 32))}</span>` : ""}: ${a.usable ? fmt(a.value) : `<span class="small">${esc(a.why ?? "unusable")}</span>`} ${sig(a.signal)}`).join("<br>");
 
 async function validators() {
