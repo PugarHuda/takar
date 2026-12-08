@@ -6,6 +6,7 @@
 //   node --env-file=.env scripts/bond.mjs sweep [--send]               file claims from receipts/desks (desk key)
 //   node --env-file=.env scripts/bond.mjs execute --id N               anyone, once the contest window is over
 //   node --env-file=.env scripts/bond.mjs deploy-v2                    TakarBond2: anyone may file a claim by posting 0.2 USDC
+//   node --env-file=.env scripts/bond.mjs draw [--exclude 0xA,0xB]     the next deal's outside resolver seat, drawn from stakers
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, appendFileSync } from "node:fs";
 import { ethers } from "ethers";
 import { USDC } from "../lib/telegraph.mjs";
@@ -159,4 +160,16 @@ if (cmd === "deploy") {
     const id = arg("id"); if (id == null) throw new Error("--id N");
     await step("drill2-drop", wallet("FINALIZER_KEY"), (c) => c.drop(id), { id });
   }
+} else if (cmd === "draw") {
+  // The next Trade Assurance deal's outside resolver seat, drawn from TakarBond stakers (lib/bond.mjs drawSeat).
+  // Seed: the latest finalized Sepolia block hash. Takar's own wallets and --exclude addresses (the deal's parties) never sit.
+  const { drawSeat } = await import("../lib/bond.mjs");
+  const st = JSON.parse(readFileSync(new URL("status.json", DIR), "utf8"));
+  const takar = ["AGENT_PRIVATE_KEY", "TAKAR_DESK_KEY", "RABBY_TEST_KEY", "FINALIZER_KEY"].filter((k) => process.env[k]).map((k) => new ethers.Wallet(process.env[k]).address);
+  const exclude = [...takar, ...st.verifiers.slice(0, 2), ...String(arg("exclude", "")).split(",").filter(Boolean)];
+  const block = await provider.getBlock("finalized");
+  const seat = drawSeat(st.bonds, block.hash, exclude);
+  const out = { at: new Date().toISOString(), seed: { chain: 11155111, block: block.number, hash: block.hash }, stakers: st.bonds.length, excluded: [...new Set(exclude)], seat, redo: "drawSeat(bonds from receipts/bond/status.json, seed.hash, excluded addresses) in lib/bond.mjs" };
+  writeFileSync(new URL("panel-draw.json", DIR), JSON.stringify(out, null, 1) + "\n");
+  console.log(seat ? `seat: miner ${seat.miner} (operator ${seat.operator}), ticket ${seat.ticket} of ${seat.totalMicro} micro-USDC across ${seat.pool} eligible staker(s), seed block ${block.number}` : "no eligible staker");
 } else throw new Error(`unknown command ${cmd}`);
