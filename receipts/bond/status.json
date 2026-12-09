@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T21:28:01.756Z",
+ "at": "2026-12-09T06:50:15.225Z",
  "address": "0x61d77f40752f839756f8cDb9485c4A3D12E0C904",
  "block": 12273349,
  "tx": "0xc1e895589d2f9e70149acd80cbf967fd2fbcd85c8ac35288420c4f9cd18158aa",
@@ -30,11 +30,11 @@
  "claims": [],
  "coverUsdc": 0.1,
  "deskFindings": {
-  "contradicted": 21,
+  "contradicted": 22,
   "byMiner": {
    "6121": 7,
    "6204": 6,
-   "6255": 6,
+   "6255": 7,
    "6270": 2
   },
   "claimable": 0
