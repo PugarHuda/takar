@@ -1,67 +1,92 @@
 {
   "title": "Cross-chain settlement: route cost, pool depth, and every Sepolia <-> Solana settlement reconciled",
-  "run": "2026-12-08T19:08:21.923Z",
+  "run": "2026-12-09T12:04:15.584Z",
   "method": "Route: Takar quotes 1 ETH -> USDC on Uniswap v3 itself and ranks the route miners' answers against it. Depth: Takar reads the pool's balances and compares the depth miners' figures. Settlements: for every Takar Trade Assurance case mirrored on Solana devnet, Takar reads the split from the Sepolia contract's Settled event and the token movements from the Solana transactions, and calls each complete, incomplete or inconsistent.",
   "summary": {
-    "bestRoute": "Uniswap v3 0.05% pool (read by Takar)",
+    "bestRoute": "miner 5227 ETH to USDC execution route",
     "routes": [
-      "Uniswap v3 0.05% pool (read by Takar): 1439.01 USDC",
-      "Uniswap v3 0.3% pool (read by Takar): 1434.66 USDC (30.19 bps behind)"
+      "miner 5227 ETH to USDC execution route: 1441.38 USDC",
+      "Uniswap v3 0.05% pool (read by Takar): 1440.49 USDC (6.16 bps behind)",
+      "Uniswap v3 0.3% pool (read by Takar): 1439.29 USDC (14.51 bps behind)"
     ],
-    "unusableRouteAnswers": [],
-    "poolDepthChainUsd": 53718770,
-    "poolDepthMiners": [],
+    "unusableRouteAnswers": [
+      "6255: no usable answer in the intent's shape",
+      "6121: no usable answer in the intent's shape",
+      "3784: no usable answer in the intent's shape",
+      "3791: no usable answer in the intent's shape",
+      "3788: no usable answer in the intent's shape"
+    ],
+    "poolDepthChainUsd": 53848226,
+    "poolDepthMiners": [
+      {
+        "miner": "6194",
+        "value": 53843467.506748,
+        "offPct": 0
+      },
+      {
+        "miner": "6255",
+        "value": 53837803.89,
+        "offPct": 0
+      }
+    ],
     "legs": {
       "complete": 5,
       "incomplete": 2,
       "inconsistent": 0,
       "unverified": 0
     },
-    "crossChainMiners": "insufficient",
-    "costUsd": 0
+    "crossChainMiners": "agree",
+    "costUsd": 0.1
   },
   "routes": [
     {
-      "by": "Uniswap v3 0.05% pool (read by Takar)",
-      "amountOut": 1439008626,
-      "source": "chain",
+      "by": "miner 5227 ETH to USDC execution route",
+      "amountOut": 1441379608,
+      "source": "telegraph",
+      "signal": "0xfb3440a444ad1f9aeb513ddca08647fcee1aa19a6a4c4249b9f54f368d33d996",
       "behindBps": 0
     },
     {
-      "by": "Uniswap v3 0.3% pool (read by Takar)",
-      "amountOut": 1434663851,
+      "by": "Uniswap v3 0.05% pool (read by Takar)",
+      "amountOut": 1440491289,
       "source": "chain",
-      "behindBps": 30.19
+      "behindBps": 6.16
+    },
+    {
+      "by": "Uniswap v3 0.3% pool (read by Takar)",
+      "amountOut": 1439288704,
+      "source": "chain",
+      "behindBps": 14.51
     }
   ],
   "curve": [
     {
       "size": 1,
       "pool": "Uniswap v3 0.05%",
-      "out": 1439.008626,
-      "perUnit": 1439.008626,
+      "out": 1440.491289,
+      "perUnit": 1440.491289,
       "slippageBps": 0
     },
     {
       "size": 10,
       "pool": "Uniswap v3 0.05%",
-      "out": 14386.047159,
-      "perUnit": 1438.6047159,
-      "slippageBps": 2.8
+      "out": 14401.267213,
+      "perUnit": 1440.1267212999999,
+      "slippageBps": 2.5
     },
     {
       "size": 100,
-      "pool": "Uniswap v3 0.05%",
-      "out": 143457.758272,
-      "perUnit": 1434.57758272,
-      "slippageBps": 30.8
+      "pool": "Uniswap v3 0.3%",
+      "out": 143813.310549,
+      "perUnit": 1438.13310549,
+      "slippageBps": 16.4
     },
     {
       "size": 1000,
       "pool": "Uniswap v3 0.3%",
-      "out": 1423019.945527,
-      "perUnit": 1423.019945527,
-      "slippageBps": 111.1
+      "out": 1427595.331828,
+      "perUnit": 1427.595331828,
+      "slippageBps": 89.5
     }
   ],
   "route": {
@@ -70,27 +95,104 @@
       "pair": "ETH/USDC"
     },
     "verdict": "insufficient",
-    "why": "fewer than two miners serve this intent",
-    "costUsd": 0,
+    "why": "fewer than two usable answers",
+    "costUsd": 0.06,
     "escalation": null,
-    "answers": []
+    "answers": [
+      {
+        "miner": "5227",
+        "name": "ETH to USDC execution route",
+        "usable": true,
+        "why": null,
+        "value": 1441379608,
+        "signal": "0xfb3440a444ad1f9aeb513ddca08647fcee1aa19a6a4c4249b9f54f368d33d996"
+      },
+      {
+        "miner": "6255",
+        "name": "PREFLIGHT Infrastructure Signals",
+        "usable": false,
+        "why": "no usable answer in the intent's shape",
+        "value": null,
+        "signal": "0x71132c476ec3d381a33ab7932227cfb7b25ccbf3f41763cbe30bd4f5e9cf8e58"
+      },
+      {
+        "miner": "6121",
+        "name": "TxLens",
+        "usable": false,
+        "why": "no usable answer in the intent's shape",
+        "value": null,
+        "signal": "0x347a0b3d2477c1206a314935170ac0bfe3d6f794ac6c7fef757caa7e4326ab7a"
+      },
+      {
+        "miner": "3784",
+        "name": "DexScreener Search",
+        "usable": false,
+        "why": "no usable answer in the intent's shape",
+        "value": null,
+        "signal": "0xa276ac40928db1e5604d4cfa7a9359b36b2b3455931d62d88b38f16048b527b5"
+      },
+      {
+        "miner": "3791",
+        "name": "LI.FI Tools",
+        "usable": false,
+        "why": "no usable answer in the intent's shape",
+        "value": null,
+        "signal": "0x43f69768ee755455acbe89aab635b38fbac543f0721f2c414e745cc9dd34cf5f"
+      },
+      {
+        "miner": "3788",
+        "name": "LI.FI Chains",
+        "usable": false,
+        "why": "no usable answer in the intent's shape",
+        "value": null,
+        "signal": "0x7b65869486193c42df9794538a2fdf07a57d1aea5bbf8f64cf73652fd825308e"
+      }
+    ]
   },
   "depth": {
     "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
-    "chainUsd": 53718769.76493256,
+    "chainUsd": 53848225.99101165,
     "ask": {
       "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
       "params": {
         "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
         "chain": "ethereum"
       },
-      "verdict": "insufficient",
-      "why": "fewer than two miners serve this intent",
-      "costUsd": 0,
+      "verdict": "agree",
+      "why": null,
+      "costUsd": 0.02,
       "escalation": null,
-      "answers": []
+      "answers": [
+        {
+          "miner": "6194",
+          "name": "Truvian Exact On-Chain Truth Engine",
+          "usable": true,
+          "why": null,
+          "value": 53843467.506748,
+          "signal": "0x7d12b2adcd34486703ccb38b471077bc4d0eca1bf482e9d3cb0976b6178d69fc"
+        },
+        {
+          "miner": "6255",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "usable": true,
+          "why": null,
+          "value": 53837803.89,
+          "signal": "0x7606cf47a7c149296ff411b790677c55dc4270e57fdb5d3478a378b7ee4a5e55"
+        }
+      ]
     },
-    "vs": []
+    "vs": [
+      {
+        "miner": "6194",
+        "value": 53843467.506748,
+        "offPct": 0
+      },
+      {
+        "miner": "6255",
+        "value": 53837803.89,
+        "offPct": 0
+      }
+    ]
   },
   "legs": [
     {
@@ -246,10 +348,27 @@
       "reference": "0x78876aca83f2827a587d7dadafe1248fefa0839c3eb84b5aa9e39626f8d3a6c5",
       "chains": "11155111"
     },
-    "verdict": "insufficient",
-    "why": "fewer than two miners serve this intent",
-    "costUsd": 0,
+    "verdict": "agree",
+    "why": null,
+    "costUsd": 0.02,
     "escalation": null,
-    "answers": []
+    "answers": [
+      {
+        "miner": "6255",
+        "name": "PREFLIGHT Infrastructure Signals",
+        "usable": true,
+        "why": null,
+        "value": "not found",
+        "signal": "0x0f979163f9f793dcf08c94b62acdcfd592a83614716e5ccd3e83c6e13abf5606"
+      },
+      {
+        "miner": "6347",
+        "name": "LiveCert — Sourced Answers for Agents",
+        "usable": true,
+        "why": null,
+        "value": "not_found",
+        "signal": "0x19857a0135fb5d79bd8146b7bb00c1d03f02c5a50dd616ca7f10f87beea72083"
+      }
+    ]
   }
 }
