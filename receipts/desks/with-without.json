@@ -1,11 +1,11 @@
 {
   "title": "With and without Takar: every paid answer the chain desks bought, checked against the chain",
-  "run": "2026-12-09T12:05:24.588Z",
+  "run": "2026-12-09T22:34:05.070Z",
   "rule": "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, asks refused because our own escrow ran dry, and asks that bought nothing (a price above our cap, or no miner found) are left out.",
   "summary": {
-    "paidAnswersJudged": 336,
-    "wrongIfTakenAlone": 61,
-    "wrongShare": 0.182,
+    "paidAnswersJudged": 343,
+    "wrongIfTakenAlone": 62,
+    "wrongShare": 0.181,
     "wrongUsedByTakar": 0,
     "why": "Takar acts only on two independent answers that agree, and every figure it shows is checked against its own chain read; a disagreement is reported, never averaged"
   },
@@ -87,7 +87,8 @@
       "validator 50: 0 ETH vs chain 32 ETH",
       "validator 50: 0 ETH vs chain 32 ETH",
       "validator 50: 0 ETH vs chain 32 ETH",
-      "ETH/USDC route: no usable answer in the intent's shape"
+      "ETH/USDC route: no usable answer in the intent's shape",
+      "validator 50: 0 ETH vs chain 32 ETH"
     ],
     "6270": [
       "validator 50: 3.2e-8 ETH vs chain 32 ETH",
@@ -3456,6 +3457,76 @@
       "truth": "the Uniswap v3 pool's token balances",
       "miner": "6255",
       "signal": "0x7606cf47a7c149296ff411b790677c55dc4270e57fdb5d3478a378b7ee4a5e55",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6220",
+      "signal": "0x8d9cad4da9f498a3c7a496b405891caa91b8f324f0809bfc98b9b20576a24582",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 49",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6255",
+      "signal": "0xb2f4c826f3d7e95e1f15ff1f953ec299ebf15965889aee5a13909e39b02ee129",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 50",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6220",
+      "signal": "0xc1056df492a1e72c47bda95aadc707ef4e9d7277e754929a21f6963e5bae9398",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 50",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6255",
+      "signal": "0x4160aa7ca8d709c2e2cf0c0cdb5d3e0ba07e1ccaa077d6a94d8bd5f9975a6744",
+      "ok": false,
+      "why": "0 ETH vs chain 32 ETH"
+    },
+    {
+      "desk": "validators",
+      "what": "validator 50",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6330",
+      "signal": "0x6d6cb982664cacdad3ae708b135ce94a8d88bf3fef59b65c0f1937be0c7d9264",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6220",
+      "signal": "0xc22f58fc0b5b9a7c990172bc2fa8375e3f8678e70a10bf5af60c255c117fe780",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "validators",
+      "what": "validator 1",
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "truth": "Ethereum beacon chain (effective balance)",
+      "miner": "6255",
+      "signal": "0xee14a8b294cd80c74785ec4e54f058b5a4e028ed1001d3bd6581f4b5070d807e",
       "ok": true,
       "why": null
     }
