@@ -5,3 +5,4 @@
 {"day":"2026-12-07","at":"2026-12-07T12:22:59.363Z","miners":2267,"operators":112,"nakamoto":1,"topOperatorShare":0.738,"intents":136,"intentsOneOperatorMajority":86,"disagreementRate":0.257,"compared":113,"wrongAloneShare":0.206,"judged":286}
 {"day":"2026-12-08","at":"2026-12-08T04:56:40.017Z","miners":2266,"operators":111,"nakamoto":1,"topOperatorShare":0.7383,"intents":136,"intentsOneOperatorMajority":84,"disagreementRate":0.254,"compared":114,"wrongAloneShare":0.182,"judged":296}
 {"day":"2026-12-09","at":"2026-12-09T06:50:06.198Z","miners":2269,"operators":112,"nakamoto":1,"topOperatorShare":0.7373,"intents":136,"intentsOneOperatorMajority":83,"disagreementRate":0.271,"compared":118,"wrongAloneShare":0.174,"judged":322}
+{"day":"2026-12-10","at":"2026-12-10T03:51:04.701Z","miners":2269,"operators":112,"nakamoto":1,"topOperatorShare":0.7373,"intents":136,"intentsOneOperatorMajority":83,"disagreementRate":0.271,"compared":118,"wrongAloneShare":0.185,"judged":356}
