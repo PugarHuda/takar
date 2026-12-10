@@ -1,11 +1,11 @@
 {
   "title": "With and without Takar: every paid answer the chain desks bought, checked against the chain",
-  "run": "2026-12-10T11:21:47.760Z",
+  "run": "2026-12-10T23:40:36.379Z",
   "rule": "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, asks refused because our own escrow ran dry, and asks that bought nothing (a price above our cap, or no miner found) are left out.",
   "summary": {
-    "paidAnswersJudged": 362,
-    "wrongIfTakenAlone": 66,
-    "wrongShare": 0.182,
+    "paidAnswersJudged": 376,
+    "wrongIfTakenAlone": 71,
+    "wrongShare": 0.189,
     "wrongUsedByTakar": 0,
     "why": "Takar acts only on two independent answers that agree, and every figure it shows is checked against its own chain read; a disagreement is reported, never averaged"
   },
@@ -13,9 +13,11 @@
     "3784": [
       "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape",
+      "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape"
     ],
     "3788": [
+      "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape"
@@ -31,6 +33,7 @@
       "ETH/USDC route: no usable answer in the intent's shape"
     ],
     "3797": [
+      "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape",
@@ -57,6 +60,7 @@
       "validator 206: 3.14e-7 ETH vs chain 314 ETH",
       "validator 49: 3.2e-8 ETH vs chain 32 ETH",
       "validator 1: 3.2e-8 ETH vs chain 32 ETH",
+      "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape"
@@ -92,6 +96,7 @@
       "validator 50: 0 ETH vs chain 32 ETH",
       "ETH/USDC route: no usable answer in the intent's shape",
       "validator 50: 0 ETH vs chain 32 ETH",
+      "ETH/USDC route: no usable answer in the intent's shape",
       "ETH/USDC route: no usable answer in the intent's shape"
     ],
     "6270": [
@@ -3721,6 +3726,146 @@
       "truth": "Ethereum beacon chain (effective balance)",
       "miner": "6255",
       "signal": "0x115d6bbbfb794e25ec55120b727e09dbe8e4f32521c990fc82ff055e433556a2",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6194",
+      "signal": "0x5bcecae2fd28a0eb0aece5496652e5e3d44036e2280295bc806a46b368c1d745",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6121",
+      "signal": "0x05bf18f09d92a74e0b34ad3f10ad05d2ca17d0c12d59f157daebc54e57f708a3",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6194",
+      "signal": "0x87502a3d44f0851bc4e0daf25ca71a9567c087879b940fb1c3cb1ece4f7f2224",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6121",
+      "signal": "0x44a455a9a2f4fdba66d1f50ffa3a24b7e3a6d737f99a778ffeba2a9e9a9b1c3b",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6194",
+      "signal": "0xcde773cf0f5c5ac3802445de1bf616da1a21c1a3747f4f10cf12b300f9a65c8e",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "PYUSD supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6121",
+      "signal": "0x368ec822ad2743f0404f071bb9f5be2be677a5cec5cc787df53123d79d0ad51f",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "settlements",
+      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
+      "miner": "5227",
+      "signal": "0x2bbb6156847f47f6a3df38e7de8131648594cb8d865b3f9238893f6228e97903",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "settlements",
+      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
+      "miner": "6255",
+      "signal": "0xe7ccb73b60960edcb237dec52469958b4de71378e58940d0a98783cb6f178970",
+      "ok": false,
+      "why": "no usable answer in the intent's shape"
+    },
+    {
+      "desk": "settlements",
+      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
+      "miner": "6121",
+      "signal": "0x031cfc36611d6f52a7521bffc85656fadae642e2b5f4b7c2158c7d974bb422d8",
+      "ok": false,
+      "why": "no usable answer in the intent's shape"
+    },
+    {
+      "desk": "settlements",
+      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
+      "miner": "3788",
+      "signal": "0xe18797a86f2789d9668df430efadeeac532a9f531646369f449f1cf0b74bbdd1",
+      "ok": false,
+      "why": "no usable answer in the intent's shape"
+    },
+    {
+      "desk": "settlements",
+      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
+      "miner": "3784",
+      "signal": "0xca715ee3427b15802eb8c0337c187bd59185548ef73aa659c98d63c09fea2a8f",
+      "ok": false,
+      "why": "no usable answer in the intent's shape"
+    },
+    {
+      "desk": "settlements",
+      "what": "ETH/USDC route",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "truth": "Takar's Uniswap v3 QuoterV2 quote",
+      "miner": "3797",
+      "signal": "0xad09e065d69e51fdc632791af34c93d81baa28b9aaa62077b5fa66476d43e84d",
+      "ok": false,
+      "why": "no usable answer in the intent's shape"
+    },
+    {
+      "desk": "settlements",
+      "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
+      "miner": "6194",
+      "signal": "0xee9fb990356d177fa2f0b94c1fb707d0c70aeb1c46e8fcaa0bc0831d2258f152",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "settlements",
+      "what": "pool depth",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "truth": "the Uniswap v3 pool's token balances",
+      "miner": "6255",
+      "signal": "0x888d65780c95162ee2029be78a2f26bcfe7f171234e448d2f830f79870095163",
       "ok": true,
       "why": null
     }
