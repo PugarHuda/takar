@@ -1,0 +1,374 @@
+{
+  "title": "Cross-chain settlement: route cost, pool depth, and every Sepolia <-> Solana settlement reconciled",
+  "run": "2026-12-11T15:55:34.566Z",
+  "method": "Route: Takar quotes 1 ETH -> USDC on Uniswap v3 itself and ranks the route miners' answers against it. Depth: Takar reads the pool's balances and compares the depth miners' figures. Settlements: for every Takar Trade Assurance case mirrored on Solana devnet, Takar reads the split from the Sepolia contract's Settled event and the token movements from the Solana transactions, and calls each complete, incomplete or inconsistent.",
+  "summary": {
+    "bestRoute": "miner 5227 ETH to USDC execution route",
+    "routes": [
+      "miner 5227 ETH to USDC execution route: 1443.01 USDC",
+      "Uniswap v3 0.05% pool (read by Takar): 1442.61 USDC (2.76 bps behind)",
+      "Uniswap v3 0.3% pool (read by Takar): 1436.56 USDC (44.67 bps behind)"
+    ],
+    "unusableRouteAnswers": [
+      "6255: no usable answer in the intent's shape",
+      "3784: no usable answer in the intent's shape",
+      "3788: no usable answer in the intent's shape",
+      "3797: no usable answer in the intent's shape",
+      "6121: no usable answer in the intent's shape"
+    ],
+    "poolDepthChainUsd": 54499255,
+    "poolDepthMiners": [
+      {
+        "miner": "6194",
+        "value": 54430249.428105,
+        "offPct": -0.1
+      },
+      {
+        "miner": "6255",
+        "value": 54498278.98,
+        "offPct": 0
+      }
+    ],
+    "legs": {
+      "complete": 5,
+      "incomplete": 2,
+      "inconsistent": 0,
+      "unverified": 0
+    },
+    "crossChainMiners": "agree",
+    "costUsd": 0.1
+  },
+  "routes": [
+    {
+      "by": "miner 5227 ETH to USDC execution route",
+      "amountOut": 1443006163,
+      "source": "telegraph",
+      "signal": "0x526a0fab95356454bde5295bfa96575087d38cbbe4de66f1d17ac51aefcfa337",
+      "behindBps": 0
+    },
+    {
+      "by": "Uniswap v3 0.05% pool (read by Takar)",
+      "amountOut": 1442607358,
+      "source": "chain",
+      "behindBps": 2.76
+    },
+    {
+      "by": "Uniswap v3 0.3% pool (read by Takar)",
+      "amountOut": 1436560677,
+      "source": "chain",
+      "behindBps": 44.67
+    }
+  ],
+  "curve": [
+    {
+      "size": 1,
+      "pool": "Uniswap v3 0.05%",
+      "out": 1442.607358,
+      "perUnit": 1442.607358,
+      "slippageBps": 0
+    },
+    {
+      "size": 10,
+      "pool": "Uniswap v3 0.05%",
+      "out": 14422.411374,
+      "perUnit": 1442.2411373999998,
+      "slippageBps": 2.5
+    },
+    {
+      "size": 100,
+      "pool": "Uniswap v3 0.05%",
+      "out": 143858.459922,
+      "perUnit": 1438.5845992200002,
+      "slippageBps": 27.9
+    },
+    {
+      "size": 1000,
+      "pool": "Uniswap v3 0.3%",
+      "out": 1425417.526685,
+      "perUnit": 1425.417526685,
+      "slippageBps": 119.2
+    }
+  ],
+  "route": {
+    "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+    "params": {
+      "pair": "ETH/USDC"
+    },
+    "verdict": "insufficient",
+    "why": "fewer than two usable answers",
+    "costUsd": 0.06,
+    "escalation": null,
+    "answers": [
+      {
+        "miner": "5227",
+        "name": "ETH to USDC execution route",
+        "usable": true,
+        "why": null,
+        "value": 1443006163,
+        "signal": "0x526a0fab95356454bde5295bfa96575087d38cbbe4de66f1d17ac51aefcfa337"
+      },
+      {
+        "miner": "6255",
+        "name": "PREFLIGHT Infrastructure Signals",
+        "usable": false,
+        "why": "no usable answer in the intent's shape",
+        "value": null,
+        "signal": "0x662cbfac928d03f0f444fa2d86e4ed3364dfae0cceb93e5ace8dd278261cb159"
+      },
+      {
+        "miner": "3784",
+        "name": "DexScreener Search",
+        "usable": false,
+        "why": "no usable answer in the intent's shape",
+        "value": null,
+        "signal": "0x7650f47dc935be3f47772294d9329727886f302af117c57664eeaaf18cce4bf2"
+      },
+      {
+        "miner": "3788",
+        "name": "LI.FI Chains",
+        "usable": false,
+        "why": "no usable answer in the intent's shape",
+        "value": null,
+        "signal": "0xe8ff86642db7c7e2c0d66f91898b14680366ada6530c80d56034d33a54f1a306"
+      },
+      {
+        "miner": "3797",
+        "name": "ParaSwap Tokens ETH",
+        "usable": false,
+        "why": "no usable answer in the intent's shape",
+        "value": null,
+        "signal": "0xe01483f43a3dcf1f7fb072d9de3ae205e7059f00126a921408c135198881f33b"
+      },
+      {
+        "miner": "6121",
+        "name": "TxLens",
+        "usable": false,
+        "why": "no usable answer in the intent's shape",
+        "value": null,
+        "signal": "0xa2b0ca49d9f94226e20cea206e69e937d101f2d2a5678e5cb47b3bd84a40c169"
+      }
+    ]
+  },
+  "depth": {
+    "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+    "chainUsd": 54499254.61649372,
+    "ask": {
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "params": {
+        "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+        "chain": "ethereum"
+      },
+      "verdict": "agree",
+      "why": null,
+      "costUsd": 0.02,
+      "escalation": null,
+      "answers": [
+        {
+          "miner": "6194",
+          "name": "Truvian Exact On-Chain Truth Engine",
+          "usable": true,
+          "why": null,
+          "value": 54430249.428105,
+          "signal": "0x5cd5494fe8994d0624c0ba7b7f75b51032325cc426c86c92e04a7eb35289fb52"
+        },
+        {
+          "miner": "6255",
+          "name": "PREFLIGHT Infrastructure Signals",
+          "usable": true,
+          "why": null,
+          "value": 54498278.98,
+          "signal": "0x646a0808baa0e37f7eafdde7c2124b5e4b0a557239a51cc1fe6ae8b5d37301a9"
+        }
+      ]
+    },
+    "vs": [
+      {
+        "miner": "6194",
+        "value": 54430249.428105,
+        "offPct": -0.1
+      },
+      {
+        "miner": "6255",
+        "value": 54498278.98,
+        "offPct": 0
+      }
+    ]
+  },
+  "legs": [
+    {
+      "mechanism": "SPL transfer mirror",
+      "caseId": "v5-0",
+      "state": "complete",
+      "why": "same split on both chains, memo names the Sepolia settlement",
+      "sepolia": {
+        "state": "settled",
+        "amount": "1000000",
+        "toSupplier": "960000",
+        "toBuyer": "40000",
+        "tx": "0x78876aca83f2827a587d7dadafe1248fefa0839c3eb84b5aa9e39626f8d3a6c5"
+      },
+      "solana": {
+        "confirmed": true,
+        "toSupplier": "960000",
+        "toBuyer": "40000",
+        "sepoliaTx": "0x78876aca83f2827a587d7dadafe1248fefa0839c3eb84b5aa9e39626f8d3a6c5",
+        "sigs": [
+          "VNxSvNDmSj7LocuUCwa5Tfu3SqkPem7FzQFP4QxZFE9aujVDa76VCSuNQk7jcBrRj5WZhE1tqdPVuf6hyvVCXhi",
+          "HygqCycmQVBA6EgWebmasSa6FyvRcwR7QYEjPWtyj17HNtDxzaVtx4oSvZ4baHL5AWhuaYc6pSHc5YjjmGR9Z7B"
+        ]
+      },
+      "lock": "2PpKCCJUawYtriPmxcr5ZaEYS8HPcJe9vA92E3M8xydH5B1aHSjBLjTJvjRj78y1njoT1ctgPgTka6Y4riMfWsSv"
+    },
+    {
+      "mechanism": "SPL transfer mirror",
+      "caseId": "v6-1",
+      "state": "complete",
+      "why": "same split on both chains, memo names the Sepolia settlement",
+      "sepolia": {
+        "state": "settled",
+        "amount": "1000000",
+        "toSupplier": "1000000",
+        "toBuyer": "0",
+        "tx": "0x927b1b7b1ddafb1d403ce07add71cac1b4ae5614b70938035ecc98c722dc6a4d"
+      },
+      "solana": {
+        "confirmed": true,
+        "toSupplier": "1000000",
+        "toBuyer": "0",
+        "sepoliaTx": "0x927b1b7b1ddafb1d403ce07add71cac1b4ae5614b70938035ecc98c722dc6a4d",
+        "sigs": [
+          "3msk7eadfveNKTbupxdYTRDws8HcYyo7inEguvR36uHshcoH7NDzwTUCWdLmJJ1Md7iHF2iTXvQUom1gze8sPro7"
+        ]
+      },
+      "lock": "5aAA5iApRz7zznY12GoC5DZMDByoYdwA4yibHq1FZfvFmossLNHRNjYXmh3JiCtEbyv5NyTuGfpNeykXhr13QhGE"
+    },
+    {
+      "mechanism": "SPL transfer mirror",
+      "caseId": "v6-0",
+      "state": "incomplete",
+      "why": "Sepolia open, funds locked on Solana: nothing should move until Sepolia settles",
+      "sepolia": {
+        "state": "open",
+        "amount": "1000000",
+        "toSupplier": null,
+        "toBuyer": null,
+        "tx": null
+      },
+      "solana": null,
+      "lock": "5rQy3vHwjsNfyGhmGcyLDAp4Q99We9uGDDf7FPbytrJLfLsyMrwKAg2gqBHW1VUNQq3TXThNoTtbi3B3f8pMCE1b"
+    },
+    {
+      "mechanism": "takar_escrow program (2 of 3 attestors)",
+      "caseId": "v5-0",
+      "state": "complete",
+      "why": "same split on both chains, memo names the Sepolia settlement",
+      "sepolia": {
+        "state": "settled",
+        "amount": "1000000",
+        "toSupplier": "960000",
+        "toBuyer": "40000",
+        "tx": "0x78876aca83f2827a587d7dadafe1248fefa0839c3eb84b5aa9e39626f8d3a6c5"
+      },
+      "solana": {
+        "confirmed": true,
+        "toSupplier": "960000",
+        "toBuyer": "40000",
+        "sepoliaTx": "0x78876aca83f2827a587d7dadafe1248fefa0839c3eb84b5aa9e39626f8d3a6c5",
+        "sigs": [
+          "5LqwkFKBosAGR1RpBi21o6ztHpHDzj3QbtsnY7X3ow8ZL9CAxhGo2VcekUD95Eq6xwpci1r1Tbd8oQiZAPcfpmw9"
+        ]
+      },
+      "lock": "5fguhnvG6KWLC2ciuaoN2191t17VgGr1KmdbiVPC3FM6a9ZY4nJ4pj9pMgtojq2eV7pV3EmvcHKGBgsAiS7oPydh"
+    },
+    {
+      "mechanism": "takar_escrow program (2 of 3 attestors)",
+      "caseId": "v6-1",
+      "state": "complete",
+      "why": "same split on both chains, memo names the Sepolia settlement",
+      "sepolia": {
+        "state": "settled",
+        "amount": "1000000",
+        "toSupplier": "1000000",
+        "toBuyer": "0",
+        "tx": "0x927b1b7b1ddafb1d403ce07add71cac1b4ae5614b70938035ecc98c722dc6a4d"
+      },
+      "solana": {
+        "confirmed": true,
+        "toSupplier": "1000000",
+        "toBuyer": "0",
+        "sepoliaTx": "0x927b1b7b1ddafb1d403ce07add71cac1b4ae5614b70938035ecc98c722dc6a4d",
+        "sigs": [
+          "36qeQnchfX4vm92no7SQVVS7eTgg4yyiQQNH3sjaFKz99B7MbwgfxnMqK5qbAsJWT5zTvDbBmz6pHB4e2xhdy3RG"
+        ]
+      },
+      "lock": "5n6FQ9Z56cQ2G7bYaX3de9v627QiCHuBEYvjvqaHDLdcok62h8Qv2YSedPZ2xfK4WS9ZZkjwbBb5bDQmTz3zpiHy"
+    },
+    {
+      "mechanism": "takar_escrow program (2 of 3 attestors)",
+      "caseId": "v6-0",
+      "state": "incomplete",
+      "why": "Sepolia open, funds locked on Solana: nothing should move until Sepolia settles",
+      "sepolia": {
+        "state": "open",
+        "amount": "1000000",
+        "toSupplier": null,
+        "toBuyer": null,
+        "tx": null
+      },
+      "solana": null,
+      "lock": "371nomn8NATX8ge1uQLC2hMJ256nbfDYJd8smUX7GDn8T8SFWos3zJKUcAJH4GHvqr3jSW1bofoZg1WvCKm1vLRk"
+    },
+    {
+      "mechanism": "takar_escrow program (2 of 3 attestors)",
+      "caseId": "v6-2",
+      "state": "complete",
+      "why": "same split on both chains, memo names the Sepolia settlement",
+      "sepolia": {
+        "state": "settled",
+        "amount": "1000000",
+        "toSupplier": "1000000",
+        "toBuyer": "0",
+        "tx": "0xf3e1cf4f19144e403b616348ac1ad961e19cbbc79efdee8823295ec4f22c6f22"
+      },
+      "solana": {
+        "confirmed": true,
+        "toSupplier": "1000000",
+        "toBuyer": "0",
+        "sepoliaTx": "0xf3e1cf4f19144e403b616348ac1ad961e19cbbc79efdee8823295ec4f22c6f22",
+        "sigs": [
+          "5Nux5qWNc2SD88y7e4ovEHhnFywvJjLApRvyfVNTGFPh2H69WNZaNaVPCRRsdmwzQqxVLeHbfgQrFkV2Eb6T2H4n"
+        ]
+      },
+      "lock": "2sMUBnx9FbfeztNJc1wJF4UJyrFnJRE9DoHSze4UQBn8fsu8Tg57BQh5Fodtx5zjfndcx7RMC84mmTaRdX1rPApc"
+    }
+  ],
+  "xchain": {
+    "intent": "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+    "params": {
+      "reference": "0x78876aca83f2827a587d7dadafe1248fefa0839c3eb84b5aa9e39626f8d3a6c5",
+      "chains": "11155111"
+    },
+    "verdict": "agree",
+    "why": null,
+    "costUsd": 0.02,
+    "escalation": null,
+    "answers": [
+      {
+        "miner": "6255",
+        "name": "PREFLIGHT Infrastructure Signals",
+        "usable": true,
+        "why": null,
+        "value": "not found",
+        "signal": "0x6ac4e3177861c44019924b2c8409b697233a5c31f8e8b8728045b7d18884ed9f"
+      },
+      {
+        "miner": "6347",
+        "name": "LiveCert — Sourced Answers for Agents",
+        "usable": true,
+        "why": null,
+        "value": "not_found",
+        "signal": "0xec2a6932f809aef199f18cd67a6612b0356eddc6988cf6697d59cc189470b4c1"
+      }
+    ]
+  }
+}
