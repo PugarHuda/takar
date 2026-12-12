@@ -1,6 +1,6 @@
 {
   "title": "Stablecoin treasury: reserves, peg, exit liquidity and actions",
-  "run": "2026-12-11T15:53:07.891Z",
+  "run": "2026-12-12T09:57:42.274Z",
   "method": "For each coin Takar reads its Ethereum supply from the token contract, its price from the Chainlink USD feed on Ethereum, and the exit depth of the USDC/USDT 0.01% Uniswap pool; the supply on all chains comes from DefiLlama, which sums each chain's own token contract. It then buys supply, attested reserve and price from two Telegraph miners on different operators. A paid figure that contradicts the chain is reported, not used. Reserves back every chain, so cover is the agreed reserve over the all-chain supply. Reserve figures are put in whole units before they are compared (miners answer in whole and in micro-units). REDUCE: reserve below the all-chain supply, or the Chainlink or a paid price outside $1 ± 0.5%. WATCH: a check could not be confirmed by two independent sources. HOLD: all confirmed.",
   "scenario": "Illustrative treasury (the positions are a scenario; every market figure is live).",
   "positions": [
@@ -20,23 +20,23 @@
   "summary": {
     "actions": {
       "USDC": "WATCH",
-      "USDT": "HOLD",
-      "PYUSD": "WATCH"
+      "USDT": "WATCH",
+      "PYUSD": "REDUCE"
     },
     "reserveOverEthereumSupply": {
       "USDC": null,
-      "USDT": 2.2092,
+      "USDT": null,
       "PYUSD": null
     },
     "reserveOverAllChains": {
       "USDC": null,
-      "USDT": 1.0299,
+      "USDT": null,
       "PYUSD": null
     },
     "chainlink": {
-      "USDC": 0.99984206,
+      "USDC": 0.9998717,
       "USDT": 0.99922,
-      "PYUSD": 1.00010084
+      "PYUSD": 0.999978
     },
     "allChainAnsweredWithEthereumFigure": {
       "USDC": false,
@@ -65,46 +65,54 @@
         "6194: 2 chains match, 0 contradict, 0 not read"
       ]
     },
-    "atRiskUsd": 16000000,
-    "atRiskShare": 0.64,
+    "atRiskUsd": 25000000,
+    "atRiskShare": 1,
     "reasons": {
       "USDC": [
-        "the two reserve figures differ by 32.17%; the figures cover 66.5–98.0% of the supply on all chains"
+        "the two reserve figures differ by 36.93%; the figures cover 66.9–106.1% of the supply on all chains"
       ],
-      "USDT": [],
+      "USDT": [
+        "the two reserve figures differ by 58.07%; the figures cover 46.6–111.1% of the supply on all chains"
+      ],
       "PYUSD": [
-        "the two reserve figures differ by 45.38%; the figures cover 60.9–111.5% of the supply on all chains"
+        "price 0.9500 is outside $1 ± 0.5%",
+        "a paid price and the Chainlink feed differ by 500 bps",
+        "the two reserve figures differ by 45.36%; the figures cover 60.5–110.8% of the supply on all chains"
       ]
     },
-    "costUsd": 0.38
+    "costUsd": 0.4
   },
   "book": {
     "total": 25000000,
-    "atRisk": 16000000,
-    "atRiskShare": 0.64,
+    "atRisk": 25000000,
+    "atRiskShare": 1,
     "rows": [
       {
         "symbol": "USDC",
         "usd": 12000000,
         "action": "WATCH",
         "reasons": [
-          "the two reserve figures differ by 32.17%; the figures cover 66.5–98.0% of the supply on all chains"
+          "the two reserve figures differ by 36.93%; the figures cover 66.9–106.1% of the supply on all chains"
         ],
         "exitShare": 1
       },
       {
         "symbol": "USDT",
         "usd": 9000000,
-        "action": "HOLD",
-        "reasons": [],
-        "exitShare": 0.9325676102527778
+        "action": "WATCH",
+        "reasons": [
+          "the two reserve figures differ by 58.07%; the figures cover 46.6–111.1% of the supply on all chains"
+        ],
+        "exitShare": 1
       },
       {
         "symbol": "PYUSD",
         "usd": 4000000,
-        "action": "WATCH",
+        "action": "REDUCE",
         "reasons": [
-          "the two reserve figures differ by 45.38%; the figures cover 60.9–111.5% of the supply on all chains"
+          "price 0.9500 is outside $1 ± 0.5%",
+          "a paid price and the Chainlink feed differ by 500 bps",
+          "the two reserve figures differ by 45.36%; the figures cover 60.5–110.8% of the supply on all chains"
         ],
         "exitShare": null
       }
@@ -114,50 +122,49 @@
     {
       "symbol": "USDC",
       "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-      "supplyChain": 46442254320.12918,
+      "supplyChain": 46642524966.434525,
       "allChains": {
-        "supply": 69849209119.70561,
+        "supply": 69722970515.19528,
         "chains": 165,
         "source": "https://stablecoins.llama.fi/stablecoin/2"
       },
       "oracle": {
         "feed": "0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6",
-        "price": 0.99984206,
-        "updatedAt": "2026-12-10T22:06:23.000Z"
+        "price": 0.9998717,
+        "updatedAt": "2026-12-11T21:06:59.000Z"
       },
       "allChain": [
-        63581577473.732254,
-        46442254320.12918,
-        46442254320.12918
+        63640764661.207985,
+        46642524966.434525
       ],
       "allChainIsEthereum": false,
       "byChain": [
         {
           "miner": "6194",
-          "signal": "0x4d1b8c2060fe1ccf34f2e048c514e27a3d15cb5e860b77b5a9f727faca197a93",
+          "signal": "0xafe34b03101985833c52965127b45a42b552cdc07b91628b434e7f017880b06a",
           "chains": {
-            "arbitrum": 2172114582.81895,
-            "base": 4211905883.288196,
+            "arbitrum": 2165076153.536172,
+            "base": 4118290767.325607,
             "bsc": 1488999877.439804,
-            "ethereum": 46442254320.12918,
-            "optimism": 140207333.871411,
-            "polygon": 593976170.755193,
-            "solana": 8532119305.429521
+            "ethereum": 46642524966.434525,
+            "optimism": 142853350.541084,
+            "polygon": 586344298.183714,
+            "solana": 8496675247.747083
           },
           "ethereum": "matches chain",
-          "sum": 63581577473.73226,
+          "sum": 63640764661.20799,
           "judged": {
             "rows": [
               {
                 "chain": "arbitrum",
-                "theirs": 2172114582.81895,
-                "takar": 2172096661.674296,
+                "theirs": 2165076153.536172,
+                "takar": 2165076107.242242,
                 "state": "matches chain"
               },
               {
                 "chain": "base",
-                "theirs": 4211905883.288196,
-                "takar": 4211905853.36786,
+                "theirs": 4118290767.325607,
+                "takar": 4118290767.325607,
                 "state": "matches chain"
               },
               {
@@ -168,26 +175,26 @@
               },
               {
                 "chain": "ethereum",
-                "theirs": 46442254320.12918,
-                "takar": 46442254320.12918,
+                "theirs": 46642524966.434525,
+                "takar": 46642353224.543884,
                 "state": "matches chain"
               },
               {
                 "chain": "optimism",
-                "theirs": 140207333.871411,
-                "takar": 140207333.871411,
+                "theirs": 142853350.541084,
+                "takar": 142853350.541084,
                 "state": "matches chain"
               },
               {
                 "chain": "polygon",
-                "theirs": 593976170.755193,
-                "takar": 593881371.989493,
+                "theirs": 586344298.183714,
+                "takar": 586344298.183714,
                 "state": "matches chain"
               },
               {
                 "chain": "solana",
-                "theirs": 8532119305.429521,
-                "takar": 8532117458.429521,
+                "theirs": 8496675247.747083,
+                "takar": 8496675247.747083,
                 "state": "matches chain"
               }
             ],
@@ -214,14 +221,14 @@
           "of": 3,
           "sources": [
             "Chainlink",
-            "miner 6236",
-            "miner 2864"
+            "miner 2867",
+            "miner 6347"
           ]
         }
       },
       "reserves": [
-        68460000000,
-        46438542352.4988
+        46643235932.28382,
+        73956687701
       ],
       "agreedReserve": null,
       "reserveOverEthereumSupply": null,
@@ -229,12 +236,12 @@
       "risk": {
         "symbol": "USDC",
         "action": "WATCH",
-        "peg": 0.99984206,
+        "peg": 0.9998717,
         "cover": null,
         "coverBase": "all chains",
-        "exitUsd": 24635114.220146,
+        "exitUsd": 20816308.528316,
         "reasons": [
-          "the two reserve figures differ by 32.17%; the figures cover 66.5–98.0% of the supply on all chains"
+          "the two reserve figures differ by 36.93%; the figures cover 66.9–106.1% of the supply on all chains"
         ]
       },
       "asks": {
@@ -253,16 +260,16 @@
               "name": "Truvian Exact On-Chain Truth Engine",
               "usable": true,
               "why": null,
-              "value": 46442254320.12918,
-              "signal": "0x42a2950dc57af29135fe1424d0ce724e38028bea72d7bf0edc6699c91c2a49d1"
+              "value": 46642524966.434525,
+              "signal": "0xca6f7352d076e31abd02f000fbf1600fb7f22cadd7efbe2c97cfc4db99942837"
             },
             {
               "miner": "6121",
               "name": "TxLens",
               "usable": true,
               "why": null,
-              "value": 46442254320.12918,
-              "signal": "0xb9dd6ca9db44d97f953e34182cfc17c858b8fe5695c7c92448f150b85ff2dbd7"
+              "value": 46642524966.434525,
+              "signal": "0x8956db58e712c79bcdfa1f3cfeb5cd6da506df183cdb950f6b1784c03c1acd66"
             }
           ]
         },
@@ -273,14 +280,10 @@
           },
           "verdict": "disagree",
           "why": null,
-          "costUsd": 0.04,
+          "costUsd": 0.05,
           "escalation": {
-            "miner": {
-              "id": "6355",
-              "name": "Plumbline Chain — verified on-chain truth"
-            },
-            "signal": "0xf95427585cbee86880a67ca89504cc5a1f7c81c1fc2fe8004e357f689071a686",
-            "sides_with": "second"
+            "sides_with": null,
+            "why": "budget reached"
           },
           "answers": [
             {
@@ -288,32 +291,40 @@
               "name": "Truvian Exact On-Chain Truth Engine",
               "usable": true,
               "why": null,
-              "value": 63581577473.732254,
-              "signal": "0x4d1b8c2060fe1ccf34f2e048c514e27a3d15cb5e860b77b5a9f727faca197a93"
+              "value": 63640764661.207985,
+              "signal": "0xafe34b03101985833c52965127b45a42b552cdc07b91628b434e7f017880b06a"
             },
             {
               "miner": "6121",
               "name": "TxLens",
               "usable": true,
               "why": null,
-              "value": 46442254320.12918,
-              "signal": "0xb6d369713904e0ce21e1f6c6c3a84c79d11540d6f865bb464a783676af4cae30"
+              "value": 46642524966.434525,
+              "signal": "0x351a0ca9eb35d5997728b3376db69bae83f4aa6c93d69f0b270851e19f00bd04"
             },
             {
-              "miner": "4865",
-              "name": "por-attest",
+              "miner": "6347",
+              "name": "LiveCert — Sourced Answers for Agents",
               "usable": false,
               "why": "no usable answer in the intent's shape",
               "value": null,
-              "signal": "0x976163ac39d3c015d393f2f32d7131bfa9ac87b981e6c778439b4dd2ab6ea413"
+              "signal": "0x6aff4615fe3149961ea0e83f001e2c773d97a2adbe3c6ff65f1f9c7338d4ca54"
             },
             {
-              "miner": "6355",
-              "name": "Plumbline Chain — verified on-chain truth",
-              "usable": true,
-              "why": null,
-              "value": 46442254320.12918,
-              "signal": "0xf95427585cbee86880a67ca89504cc5a1f7c81c1fc2fe8004e357f689071a686"
+              "miner": "5937",
+              "name": "VerifyWire Token Total Supply",
+              "usable": false,
+              "why": "no usable answer in the intent's shape",
+              "value": null,
+              "signal": "0x917da810c19269c1b8af084c90e6337aa1cd65810bc22097b835404b86995cf6"
+            },
+            {
+              "miner": "6301",
+              "name": "Paydate Treasury Intelligence",
+              "usable": false,
+              "why": "no usable answer in the intent's shape",
+              "value": null,
+              "signal": "0x1e3c3322e03740e3f1b71aed43d4452c6492d725f2e087f292ad4b12e8378789"
             }
           ]
         },
@@ -327,44 +338,44 @@
           "costUsd": 0.04,
           "escalation": {
             "miner": {
-              "id": "6314",
-              "name": "Praman Desk Sovereign Compliance & Spend Guard Miner"
+              "id": "3757",
+              "name": "Circle Stablecoin Supply"
             },
-            "signal": "0x72b605e64c7977729299ca8520ba3254b2dc7aeb33a3da60ca1528280c36e186",
+            "signal": "0xcec47cead405ab04e11184127ce46b23cfbec8ce706786f474d01a0932afe8d9",
             "sides_with": "neither"
           },
           "answers": [
             {
-              "miner": "6121",
-              "name": "TxLens",
-              "usable": true,
-              "why": null,
-              "value": 68460000000,
-              "signal": "0x3d37988d4b75e967f76335517f0440ce2f6de59d5dd4cd430edef8b5e4b4dfde"
-            },
-            {
-              "miner": "6255",
-              "name": "PREFLIGHT Infrastructure Signals",
+              "miner": "6314",
+              "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
               "usable": false,
               "why": "no filled field in common with the other answer",
               "value": null,
-              "signal": "0x46c2bb2823a33773f5dd4557966d39690236e09929c14ef8a8523e9b8823adbf"
+              "signal": "0xc1bb5eccb506371a3f68137a94deb8e54d3102756dd6aac9a57b0789c5a7e451"
             },
             {
               "miner": "6220",
               "name": "VeriReceipt Deterministic Oracle",
               "usable": true,
               "why": null,
-              "value": 46438542352498800,
-              "signal": "0x5631a3ed6d1f8b51f844496967d687dd5d19b6de4ad4f402641a6b992baf239c"
+              "value": 46643235932283820,
+              "signal": "0x09e581c02d85c7f1b3629cc03cabf6b38282eb9a8e5373167e78f24a0f54860f"
             },
             {
-              "miner": "6314",
-              "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+              "miner": "4865",
+              "name": "por-attest",
+              "usable": true,
+              "why": null,
+              "value": 73956687701000000,
+              "signal": "0xc9ccca7ea59baa16b539fe1664ef69351c1b24e129b85ffd8864876eaec42065"
+            },
+            {
+              "miner": "3757",
+              "name": "Circle Stablecoin Supply",
               "usable": true,
               "why": null,
               "value": null,
-              "signal": "0x72b605e64c7977729299ca8520ba3254b2dc7aeb33a3da60ca1528280c36e186"
+              "signal": "0xcec47cead405ab04e11184127ce46b23cfbec8ce706786f474d01a0932afe8d9"
             }
           ]
         },
@@ -379,20 +390,20 @@
           "escalation": null,
           "answers": [
             {
-              "miner": "6236",
-              "name": "Nightshift Crypto Price (Yahoo + Coinbase + Binance.US)",
+              "miner": "2867",
+              "name": "Bitstamp Spot Price",
               "usable": true,
               "why": null,
-              "value": 1,
-              "signal": "0x72eca0c3bac2608f118727e1bcb0f9a17655663364676b5152fa48b35e7c0ab4"
+              "value": 0.99984,
+              "signal": "0x30e7a70a6ba1479e43b7eaf7d24310619ece73f51464e3c1bc8ed427e7153ae1"
             },
             {
-              "miner": "2864",
-              "name": "Coinbase Spot Price",
+              "miner": "6347",
+              "name": "LiveCert — Sourced Answers for Agents",
               "usable": true,
               "why": null,
-              "value": 1,
-              "signal": "0x7f530da5fb20f2f6e6c48392464ec5dd2291a3427d28604ca22f71656e68d791"
+              "value": 0.99984,
+              "signal": "0xe67f0009b8d204c7c9462308bae9a0ceddffe6d3dcb4c50682360c022b806f84"
             }
           ]
         }
@@ -403,7 +414,7 @@
       "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
       "supplyChain": 80281603379.93002,
       "allChains": {
-        "supply": 172208827398.08585,
+        "supply": 172300937275.92657,
         "chains": 131,
         "source": "https://stablecoins.llama.fi/stablecoin/1"
       },
@@ -413,31 +424,30 @@
         "updatedAt": "2026-12-11T15:04:11.000Z"
       },
       "allChain": [
-        95238966652.2514,
-        80281603379.93002,
+        95208754268.2683,
         80281603379.93002
       ],
       "allChainIsEthereum": false,
       "byChain": [
         {
           "miner": "6194",
-          "signal": "0x06e490b9466783852eda88b12a35d944e6f08850bd42c308d5903462f3d7cd57",
+          "signal": "0x923dea9b63a91b7cf1f390dae53f0428cfe4829da1352887ac52b3023c942735",
           "chains": {
-            "arbitrum": 1017491620.238944,
+            "arbitrum": 1014952072.650705,
             "bsc": 9184991535.50626,
             "ethereum": 80281603379.93002,
-            "optimism": 165504561.421053,
-            "polygon": 749473002.149853,
-            "solana": 3839902553.00527
+            "optimism": 166552112.998013,
+            "polygon": 720752614.273044,
+            "solana": 3839902552.910251
           },
           "ethereum": "matches chain",
-          "sum": 95238966652.2514,
+          "sum": 95208754268.2683,
           "judged": {
             "rows": [
               {
                 "chain": "arbitrum",
-                "theirs": 1017491620.238944,
-                "takar": 1017491620.238944,
+                "theirs": 1014952072.650705,
+                "takar": 1014952072.650705,
                 "state": "matches chain"
               },
               {
@@ -454,20 +464,20 @@
               },
               {
                 "chain": "optimism",
-                "theirs": 165504561.421053,
-                "takar": 165504561.421053,
+                "theirs": 166552112.998013,
+                "takar": 166552112.998013,
                 "state": "matches chain"
               },
               {
                 "chain": "polygon",
-                "theirs": 749473002.149853,
-                "takar": 749473002.149853,
+                "theirs": 720752614.273044,
+                "takar": 720752614.273044,
                 "state": "matches chain"
               },
               {
                 "chain": "solana",
-                "theirs": 3839902553.00527,
-                "takar": 3839902553.00527,
+                "theirs": 3839902552.910251,
+                "takar": 3839902552.910251,
                 "state": "matches chain"
               }
             ],
@@ -494,27 +504,28 @@
           "of": 3,
           "sources": [
             "Chainlink",
-            "miner 6236",
-            "miner 2864"
+            "miner 2867",
+            "miner 6347"
           ]
         }
       },
       "reserves": [
-        177360264771.9162,
-        177360264771.9162,
-        80281603379.93002
+        80281603379.93002,
+        191451091374
       ],
-      "agreedReserve": 177360264771.9162,
-      "reserveOverEthereumSupply": 2.2092267381926174,
-      "reserveOverAllChains": 1.0299138984433245,
+      "agreedReserve": null,
+      "reserveOverEthereumSupply": null,
+      "reserveOverAllChains": null,
       "risk": {
         "symbol": "USDT",
-        "action": "HOLD",
+        "action": "WATCH",
         "peg": 0.99922,
-        "cover": 1.0299138984433245,
+        "cover": null,
         "coverBase": "all chains",
-        "exitUsd": 8393108.492275,
-        "reasons": []
+        "exitUsd": 12205042.718254,
+        "reasons": [
+          "the two reserve figures differ by 58.07%; the figures cover 46.6–111.1% of the supply on all chains"
+        ]
       },
       "asks": {
         "supply": {
@@ -533,7 +544,7 @@
               "usable": true,
               "why": null,
               "value": 80281603379.93002,
-              "signal": "0x26a087131042b820540d1c05191b57502f747df2f20f7cb9851561093c730e57"
+              "signal": "0x016a0c5178d5960c5a28b6df25368f4a1da1efee9b71777301d9b893ef8ccf3f"
             },
             {
               "miner": "6121",
@@ -541,7 +552,7 @@
               "usable": true,
               "why": null,
               "value": 80281603379.93002,
-              "signal": "0x2065791cd84131296e4fbb467bfee0910178a73a6bce112e9c8fd9c34783ebf9"
+              "signal": "0xe477328bdcfd77ff865e7d0e623e7b8fbf913e919ff0f486e7acbd5c08048416"
             }
           ]
         },
@@ -552,14 +563,10 @@
           },
           "verdict": "disagree",
           "why": null,
-          "costUsd": 0.04,
+          "costUsd": 0.05,
           "escalation": {
-            "miner": {
-              "id": "6355",
-              "name": "Plumbline Chain — verified on-chain truth"
-            },
-            "signal": "0xf00b7e5a93d93bcd391926a87ff80e96149dfbda3213851ed3b368f864ac21b5",
-            "sides_with": "second"
+            "sides_with": null,
+            "why": "budget reached"
           },
           "answers": [
             {
@@ -567,8 +574,8 @@
               "name": "Truvian Exact On-Chain Truth Engine",
               "usable": true,
               "why": null,
-              "value": 95238966652.2514,
-              "signal": "0x06e490b9466783852eda88b12a35d944e6f08850bd42c308d5903462f3d7cd57"
+              "value": 95208754268.2683,
+              "signal": "0x923dea9b63a91b7cf1f390dae53f0428cfe4829da1352887ac52b3023c942735"
             },
             {
               "miner": "6121",
@@ -576,23 +583,31 @@
               "usable": true,
               "why": null,
               "value": 80281603379.93002,
-              "signal": "0x796d7ec89a9ca7efc015c858e6dcbb7e31172c518810463f8683ae8052351ab1"
+              "signal": "0x5d6376adac5b43876b908e7dbd754179a083c9ab7ea28778f8430525defcf9f5"
             },
             {
-              "miner": "4865",
-              "name": "por-attest",
+              "miner": "6347",
+              "name": "LiveCert — Sourced Answers for Agents",
               "usable": false,
               "why": "no usable answer in the intent's shape",
               "value": null,
-              "signal": "0x2c414a3fe6120753766b56079db9e7d6a3bc43967dbb1393046aab91aafb2e76"
+              "signal": "0x170454374d627ffe553489aceb63d1275004778b983e77a70a6f77cd3630bc50"
             },
             {
-              "miner": "6355",
-              "name": "Plumbline Chain — verified on-chain truth",
-              "usable": true,
-              "why": null,
-              "value": 80281603379.93002,
-              "signal": "0xf00b7e5a93d93bcd391926a87ff80e96149dfbda3213851ed3b368f864ac21b5"
+              "miner": "5937",
+              "name": "VerifyWire Token Total Supply",
+              "usable": false,
+              "why": "no usable answer in the intent's shape",
+              "value": null,
+              "signal": "0x9bda23c1d6c06142b430ad63299037d9553af399518ae623afadfcce18e314ed"
+            },
+            {
+              "miner": "6301",
+              "name": "Paydate Treasury Intelligence",
+              "usable": false,
+              "why": "no usable answer in the intent's shape",
+              "value": null,
+              "signal": "0x35807a7c60aaf08fd3c442da82f932ea372671398639538ed28aba0fd515428f"
             }
           ]
         },
@@ -603,31 +618,23 @@
           },
           "verdict": "disagree",
           "why": null,
-          "costUsd": 0.03,
+          "costUsd": 0.04,
           "escalation": {
             "miner": {
-              "id": "6220",
-              "name": "VeriReceipt Deterministic Oracle"
+              "id": "3757",
+              "name": "Circle Stablecoin Supply"
             },
-            "signal": "0x5082ab4a33c6c8faf0abd261f1bc7743de4f1500e234d8d92ff0e78d834a1f28",
+            "signal": "0x6064ba9ca13d1099af4874bda12e33977d16535b679121f1029767e56c73b300",
             "sides_with": "neither"
           },
           "answers": [
             {
-              "miner": "6121",
-              "name": "TxLens",
-              "usable": true,
-              "why": null,
-              "value": 177360264771.9162,
-              "signal": "0x3c33661288ddb9c05c9ad9cee241a226b177151b3808e5f41e0082ad293ea160"
-            },
-            {
-              "miner": "6255",
-              "name": "PREFLIGHT Infrastructure Signals",
-              "usable": true,
-              "why": null,
-              "value": 177360264771916200,
-              "signal": "0x0b51ca6f0c9d6a1b4e7e2d761826f6f4d2e1f27992ecdad8a9f1d84d620a5b68"
+              "miner": "6314",
+              "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+              "usable": false,
+              "why": "no filled field in common with the other answer",
+              "value": null,
+              "signal": "0xc070c8dfdc4e2ddc2be77eb3d34466abbf6981fb10e090ce54eb9c1a91a4a6ef"
             },
             {
               "miner": "6220",
@@ -635,7 +642,23 @@
               "usable": true,
               "why": null,
               "value": 80281603379930020,
-              "signal": "0x5082ab4a33c6c8faf0abd261f1bc7743de4f1500e234d8d92ff0e78d834a1f28"
+              "signal": "0x3f8dca9695f1ba92bd57e6cfa9369b4983bc14838d37357ba400911d4dcee9cd"
+            },
+            {
+              "miner": "4865",
+              "name": "por-attest",
+              "usable": true,
+              "why": null,
+              "value": 191451091374000000,
+              "signal": "0xc89bbd04c180dfd7abe3a39384e085266328f275f5e7cbd66decfaa8a443935e"
+            },
+            {
+              "miner": "3757",
+              "name": "Circle Stablecoin Supply",
+              "usable": true,
+              "why": null,
+              "value": null,
+              "signal": "0x6064ba9ca13d1099af4874bda12e33977d16535b679121f1029767e56c73b300"
             }
           ]
         },
@@ -650,20 +673,20 @@
           "escalation": null,
           "answers": [
             {
-              "miner": "6236",
-              "name": "Nightshift Crypto Price (Yahoo + Coinbase + Binance.US)",
+              "miner": "2867",
+              "name": "Bitstamp Spot Price",
               "usable": true,
               "why": null,
-              "value": 0.999325,
-              "signal": "0x383250ddd8d85163e9b10ee9f5b359eb306e954384b15ac3519795440bb15795"
+              "value": 0.99942,
+              "signal": "0x95684abe57a060e1bd8c5c1bb364bfe6ea4d2b3e938d1f59688245ac32218bd3"
             },
             {
-              "miner": "2864",
-              "name": "Coinbase Spot Price",
+              "miner": "6347",
+              "name": "LiveCert — Sourced Answers for Agents",
               "usable": true,
               "why": null,
-              "value": 0.99931,
-              "signal": "0x432708bc98403ab210c65949a2098894ac35b0accbf02adc437f3cebe1f00aec"
+              "value": 0.99942,
+              "signal": "0x6fa2bfae3ee2d70f658e08d40d5fab2c5af1105a860bd13bf251ddc74d83edb9"
             }
           ]
         }
@@ -672,45 +695,44 @@
     {
       "symbol": "PYUSD",
       "contract": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
-      "supplyChain": 1503689001.899319,
+      "supplyChain": 1504171718.938016,
       "allChains": {
-        "supply": 2469758209.1946087,
+        "supply": 2486789692.0735545,
         "chains": 22,
         "source": "https://stablecoins.llama.fi/stablecoin/120"
       },
       "oracle": {
         "feed": "0x8f1dF6D7F2db73eECE86a18b4381F4707b918FB1",
-        "price": 1.00010084,
-        "updatedAt": "2026-12-10T20:19:35.000Z"
+        "price": 0.999978,
+        "updatedAt": "2026-12-11T20:19:35.000Z"
       },
       "allChain": [
-        2174623962.234066,
-        1503689001.899319,
-        1503689001.899319
+        2188846578.113092,
+        1504171718.938016
       ],
       "allChainIsEthereum": false,
       "byChain": [
         {
           "miner": "6194",
-          "signal": "0x0b7493a4af99daeb648297ea657407caec2da7353e3bee6329a5e58ec6a80710",
+          "signal": "0x6440359a701b351892e5f979027010138ff63a2c88e682ef169f166f6eb20d69",
           "chains": {
-            "ethereum": 1503689001.899319,
-            "solana": 670934960.334747
+            "ethereum": 1504171718.938016,
+            "solana": 684674859.175076
           },
           "ethereum": "matches chain",
-          "sum": 2174623962.234066,
+          "sum": 2188846578.113092,
           "judged": {
             "rows": [
               {
                 "chain": "ethereum",
-                "theirs": 1503689001.899319,
-                "takar": 1503689001.899319,
+                "theirs": 1504171718.938016,
+                "takar": 1504171718.938016,
                 "state": "matches chain"
               },
               {
                 "chain": "solana",
-                "theirs": 670934960.334747,
-                "takar": 670934960.334747,
+                "theirs": 684674859.175076,
+                "takar": 684674859.175076,
                 "state": "matches chain"
               }
             ],
@@ -734,31 +756,32 @@
         "price": {
           "level": "high",
           "agreeing": 3,
-          "of": 3,
+          "of": 4,
           "sources": [
             "Chainlink",
-            "miner 6236",
-            "miner 2864"
+            "miner 6347",
+            "miner 6236"
           ]
         }
       },
       "reserves": [
-        1504689191.503955,
-        2754709360,
-        2469758209.194608
+        1505171877.3269,
+        2754709360
       ],
       "agreedReserve": null,
       "reserveOverEthereumSupply": null,
       "reserveOverAllChains": null,
       "risk": {
         "symbol": "PYUSD",
-        "action": "WATCH",
-        "peg": 1.00010084,
+        "action": "REDUCE",
+        "peg": 0.999978,
         "cover": null,
         "coverBase": "all chains",
         "exitUsd": null,
         "reasons": [
-          "the two reserve figures differ by 45.38%; the figures cover 60.9–111.5% of the supply on all chains"
+          "price 0.9500 is outside $1 ± 0.5%",
+          "a paid price and the Chainlink feed differ by 500 bps",
+          "the two reserve figures differ by 45.36%; the figures cover 60.5–110.8% of the supply on all chains"
         ]
       },
       "asks": {
@@ -777,16 +800,16 @@
               "name": "Truvian Exact On-Chain Truth Engine",
               "usable": true,
               "why": null,
-              "value": 1503689001.899319,
-              "signal": "0xb6c8be09bd16c8bcecfefbe6ccee574e005790777b79e1f44444bc159a0ab2da"
+              "value": 1504171718.938016,
+              "signal": "0x96208e67fa3edb125f2b8de3115c094f40c36c169c0500a091e71e2e8c051362"
             },
             {
               "miner": "6121",
               "name": "TxLens",
               "usable": true,
               "why": null,
-              "value": 1503689001.899319,
-              "signal": "0x7af7dfed58e030baa1690827ebf260e44ba233bb5edc45183a49deaf5e7418d7"
+              "value": 1504171718.938016,
+              "signal": "0x1fa579117718f0664dea95c30794943ce8d3fc406f4bc0c6ce3b4c14465dec51"
             }
           ]
         },
@@ -797,14 +820,10 @@
           },
           "verdict": "disagree",
           "why": null,
-          "costUsd": 0.04,
+          "costUsd": 0.05,
           "escalation": {
-            "miner": {
-              "id": "6355",
-              "name": "Plumbline Chain — verified on-chain truth"
-            },
-            "signal": "0xd4fd17915db5a955a1c0c4c03b7d9134ab217e7aec682f570b7583541bd06bd0",
-            "sides_with": "second"
+            "sides_with": null,
+            "why": "budget reached"
           },
           "answers": [
             {
@@ -812,32 +831,40 @@
               "name": "Truvian Exact On-Chain Truth Engine",
               "usable": true,
               "why": null,
-              "value": 2174623962.234066,
-              "signal": "0x0b7493a4af99daeb648297ea657407caec2da7353e3bee6329a5e58ec6a80710"
+              "value": 2188846578.113092,
+              "signal": "0x6440359a701b351892e5f979027010138ff63a2c88e682ef169f166f6eb20d69"
             },
             {
               "miner": "6121",
               "name": "TxLens",
               "usable": true,
               "why": null,
-              "value": 1503689001.899319,
-              "signal": "0x185600b938d3749237651464f399ffab9e2a65e68feead806c83358d61615702"
+              "value": 1504171718.938016,
+              "signal": "0xffdf1d47a77eec4a3930cf2c7cc633b494f5cfedc0558f653722a1b23656d99c"
             },
             {
-              "miner": "4865",
-              "name": "por-attest",
+              "miner": "6347",
+              "name": "LiveCert — Sourced Answers for Agents",
               "usable": false,
               "why": "no usable answer in the intent's shape",
               "value": null,
-              "signal": "0x6cb8f27e088670911f857315cfce68ac2eaa639939928cf66f63ff55bb8648e5"
+              "signal": "0x3bcbe973060801407908e632c5fcf07f93a27dbbd3a2fa2722ba1ab78eb6c791"
             },
             {
-              "miner": "6355",
-              "name": "Plumbline Chain — verified on-chain truth",
-              "usable": true,
-              "why": null,
-              "value": 1503689001.899319,
-              "signal": "0xd4fd17915db5a955a1c0c4c03b7d9134ab217e7aec682f570b7583541bd06bd0"
+              "miner": "5937",
+              "name": "VerifyWire Token Total Supply",
+              "usable": false,
+              "why": "no usable answer in the intent's shape",
+              "value": null,
+              "signal": "0x9e74c4d0c9700ce56eb3c28598dbf6c41d472932ccea1effc9cf6677d82ad2d5"
+            },
+            {
+              "miner": "6301",
+              "name": "Paydate Treasury Intelligence",
+              "usable": false,
+              "why": "no usable answer in the intent's shape",
+              "value": null,
+              "signal": "0xc5aface8c9448225845a2b5955c36e8168457ac59323bb5af832d3ad940e47d6"
             }
           ]
         },
@@ -848,47 +875,31 @@
           },
           "verdict": "disagree",
           "why": null,
-          "costUsd": 0.07,
+          "costUsd": 0.04,
           "escalation": {
             "miner": {
-              "id": "6204",
-              "name": "ChainSight — Universal Intelligence & Data Oracle"
+              "id": "3757",
+              "name": "Circle Stablecoin Supply"
             },
-            "signal": "0x918207842795064a091d2edbc3602beb2abf6ecaf3f17c05349f453b7c1c3a34",
+            "signal": "0xe12c4029069913a6d1e2101bc0ae943c8c1abadcf6c2c3dacb60dda915141cea",
             "sides_with": "neither"
           },
           "answers": [
-            {
-              "miner": "6121",
-              "name": "TxLens",
-              "usable": false,
-              "why": "no filled field in common with the other answer",
-              "value": null,
-              "signal": "0x29f7cd8cc7fdcdc9b9d9f123a0eeeb8ce49b4faf283886f5bbe29a54550e0fa0"
-            },
-            {
-              "miner": "6255",
-              "name": "PREFLIGHT Infrastructure Signals",
-              "usable": false,
-              "why": "no filled field in common with the other answer",
-              "value": null,
-              "signal": "0xc7d9cb4bfbc3aa0264bbff078cef9577dbdcf32f5e2afa6b72da3c3a5eee7168"
-            },
-            {
-              "miner": "6220",
-              "name": "VeriReceipt Deterministic Oracle",
-              "usable": true,
-              "why": null,
-              "value": 1504689191503955,
-              "signal": "0x5c3a024ed2916153b997142fa38bc5e22bd99ed9ed2468a9f60c04d37bd96abd"
-            },
             {
               "miner": "6314",
               "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
               "usable": false,
               "why": "no filled field in common with the other answer",
               "value": null,
-              "signal": "0x5290185a46933ee4924e50367f7089020a3d5e8d7bdfd022685452fba7602ab5"
+              "signal": "0xdf9bcf9e7ac557d71874259c5ee7cb3a73fe39a5ee4a88e764db7aa5263386af"
+            },
+            {
+              "miner": "6220",
+              "name": "VeriReceipt Deterministic Oracle",
+              "usable": true,
+              "why": null,
+              "value": 1505171877326900,
+              "signal": "0x67b90f9372f310aea8703e5dc91b6ccd97ca6c8851860a1bc34a4f0e66c5c8e6"
             },
             {
               "miner": "4865",
@@ -896,23 +907,15 @@
               "usable": true,
               "why": null,
               "value": 2754709360000000,
-              "signal": "0x22188c62ed112910fee1dda7d8f25608006a4bfb5111ba1677e9ab3ff82e7b5f"
+              "signal": "0xb2b5fb59133bf3bf80a2c75ac5a1f5b59ee1040b3ef7ba588040266c3182291c"
             },
             {
-              "miner": "3759",
-              "name": "DefiLlama Chains TVL",
-              "usable": false,
-              "why": "no usable answer in the intent's shape",
-              "value": null,
-              "signal": "0xa8630867993ad1c2c090f7db253dcaaeb4bf36bb3a47e12c420690da4aaa8eac"
-            },
-            {
-              "miner": "6204",
-              "name": "ChainSight — Universal Intelligence & Data Oracle",
+              "miner": "3757",
+              "name": "Circle Stablecoin Supply",
               "usable": true,
               "why": null,
-              "value": 2469758209194608,
-              "signal": "0x918207842795064a091d2edbc3602beb2abf6ecaf3f17c05349f453b7c1c3a34"
+              "value": null,
+              "signal": "0xe12c4029069913a6d1e2101bc0ae943c8c1abadcf6c2c3dacb60dda915141cea"
             }
           ]
         },
@@ -921,26 +924,41 @@
           "params": {
             "symbol": "PYUSD"
           },
-          "verdict": "agree",
+          "verdict": "disagree",
           "why": null,
-          "costUsd": 0.02,
-          "escalation": null,
+          "costUsd": 0.03,
+          "escalation": {
+            "miner": {
+              "id": "6236",
+              "name": "Nightshift Crypto Price (Yahoo + Coinbase + Binance.US)"
+            },
+            "signal": "0xe70e92b6d4524ba17909c1a421121e9b4e1cc2ca97fcb893f956e4aeec66bfb4",
+            "sides_with": "second"
+          },
           "answers": [
+            {
+              "miner": "2867",
+              "name": "Bitstamp Spot Price",
+              "usable": true,
+              "why": null,
+              "value": 0.95,
+              "signal": "0x0311eb72a928b79bbc455fdb069a6ccbad9d5e264b1631815dd9e7cd466b9472"
+            },
+            {
+              "miner": "6347",
+              "name": "LiveCert — Sourced Answers for Agents",
+              "usable": true,
+              "why": null,
+              "value": 1,
+              "signal": "0xd6ad6ee0297e03c34838140993eea21c4c77b1a39204a91db8af0f77ba92aa51"
+            },
             {
               "miner": "6236",
               "name": "Nightshift Crypto Price (Yahoo + Coinbase + Binance.US)",
               "usable": true,
               "why": null,
               "value": 1,
-              "signal": "0xd9dab1be67a32242c1f578055c9f920cf377afcf2b10e13771114a581735274d"
-            },
-            {
-              "miner": "2864",
-              "name": "Coinbase Spot Price",
-              "usable": true,
-              "why": null,
-              "value": 1,
-              "signal": "0xc0ab900670ccdb0d6c5080a486541b656e79e2c6e231ae413d725dcdc93d757b"
+              "signal": "0xe70e92b6d4524ba17909c1a421121e9b4e1cc2ca97fcb893f956e4aeec66bfb4"
             }
           ]
         }
