@@ -1,10 +1,10 @@
 {
-  "run": "2026-12-13T22:24:11.409Z",
+  "run": "2026-12-14T10:03:07.389Z",
   "how": "Record: Takar's open EAS verdicts (paid answers checked against the chain or a settled source). Scorer: the network's latest epoch score for the same miner and intent (anjoman explorer). 'Scorer high, record low' = scored >= 0.5 while under half its paid answers held up; 'scorer low, record high' = scored < 0.1 while at least 80% held up. Fewer than 3 paid answers: not judged.",
   "summary": {
     "pairs": 27,
     "scored": 26,
-    "disagree": 6
+    "disagree": 4
   },
   "disagree": [
     {
@@ -12,36 +12,18 @@
       "minerId": "5227",
       "slug": "zk-routeflex",
       "record": {
-        "right": 19,
+        "right": 20,
         "wrong": 0,
         "unusable": 0,
-        "answered": 19,
+        "answered": 20,
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.0036,
+        "epoch": 185,
+        "score": 0.0027,
         "rank": 9
       },
       "verdict": "scorer low, record high"
-    },
-    {
-      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
-      "minerId": "6121",
-      "slug": "txlens",
-      "record": {
-        "right": 0,
-        "wrong": 0,
-        "unusable": 7,
-        "answered": 7,
-        "heldUp": 0
-      },
-      "scorer": {
-        "epoch": 181,
-        "score": 0.9797,
-        "rank": 1
-      },
-      "verdict": "scorer high, record low"
     },
     {
       "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
@@ -55,29 +37,11 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 1,
-        "rank": 6
+        "epoch": 185,
+        "score": 0.9999,
+        "rank": 4
       },
       "verdict": "scorer high, record low"
-    },
-    {
-      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
-      "minerId": "6121",
-      "slug": "txlens",
-      "record": {
-        "right": 48,
-        "wrong": 0,
-        "unusable": 0,
-        "answered": 48,
-        "heldUp": 1
-      },
-      "scorer": {
-        "epoch": 181,
-        "score": 0.0274,
-        "rank": 8
-      },
-      "verdict": "scorer low, record high"
     },
     {
       "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
@@ -91,9 +55,9 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.0326,
-        "rank": 7
+        "epoch": 185,
+        "score": 0.0484,
+        "rank": 9
       },
       "verdict": "scorer low, record high"
     },
@@ -102,11 +66,11 @@
       "minerId": "6194",
       "slug": "truvian-onchain-truth",
       "record": {
-        "right": 33,
+        "right": 36,
         "wrong": 0,
         "unusable": 3,
-        "answered": 36,
-        "heldUp": 0.917
+        "answered": 39,
+        "heldUp": 0.923
       },
       "scorer": {
         "epoch": 111,
@@ -143,9 +107,9 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.9705,
-        "rank": 7
+        "epoch": 185,
+        "score": 0.7023,
+        "rank": 4
       },
       "verdict": "too few answers"
     },
@@ -161,9 +125,9 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.9912,
-        "rank": 2
+        "epoch": 185,
+        "score": 0.0014,
+        "rank": 28
       },
       "verdict": "too few answers"
     },
@@ -172,15 +136,15 @@
       "minerId": "5227",
       "slug": "zk-routeflex",
       "record": {
-        "right": 19,
+        "right": 20,
         "wrong": 0,
         "unusable": 0,
-        "answered": 19,
+        "answered": 20,
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.0036,
+        "epoch": 185,
+        "score": 0.0027,
         "rank": 9
       },
       "verdict": "scorer low, record high"
@@ -192,14 +156,14 @@
       "record": {
         "right": 10,
         "wrong": 0,
-        "unusable": 6,
-        "answered": 16,
-        "heldUp": 0.625
+        "unusable": 7,
+        "answered": 17,
+        "heldUp": 0.588
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.0057,
-        "rank": 6
+        "epoch": 185,
+        "score": 0.7799,
+        "rank": 1
       },
       "verdict": "consistent"
     },
@@ -215,9 +179,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.0085,
-        "rank": 4
+        "epoch": 185,
+        "score": 0.0042,
+        "rank": 5
       },
       "verdict": "consistent"
     },
@@ -233,9 +197,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.0047,
-        "rank": 7
+        "epoch": 185,
+        "score": 0.004,
+        "rank": 6
       },
       "verdict": "consistent"
     },
@@ -246,14 +210,14 @@
       "record": {
         "right": 0,
         "wrong": 0,
-        "unusable": 7,
-        "answered": 7,
+        "unusable": 8,
+        "answered": 8,
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.1638,
-        "rank": 2
+        "epoch": 185,
+        "score": 0.0092,
+        "rank": 3
       },
       "verdict": "consistent"
     },
@@ -264,14 +228,14 @@
       "record": {
         "right": 0,
         "wrong": 0,
-        "unusable": 7,
-        "answered": 7,
+        "unusable": 8,
+        "answered": 8,
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.0159,
-        "rank": 3
+        "epoch": 185,
+        "score": 0.0059,
+        "rank": 4
       },
       "verdict": "consistent"
     },
@@ -282,32 +246,32 @@
       "record": {
         "right": 0,
         "wrong": 0,
-        "unusable": 7,
-        "answered": 7,
+        "unusable": 8,
+        "answered": 8,
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.9797,
-        "rank": 1
+        "epoch": 185,
+        "score": 0.02,
+        "rank": 2
       },
-      "verdict": "scorer high, record low"
+      "verdict": "consistent"
     },
     {
       "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
       "minerId": "6255",
       "slug": "a1-preflight",
       "record": {
-        "right": 20,
+        "right": 21,
         "wrong": 0,
         "unusable": 0,
-        "answered": 20,
+        "answered": 21,
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.3788,
-        "rank": 7
+        "epoch": 185,
+        "score": 0.3752,
+        "rank": 4
       },
       "verdict": "consistent"
     },
@@ -316,16 +280,16 @@
       "minerId": "6194",
       "slug": "truvian-onchain-truth",
       "record": {
-        "right": 15,
+        "right": 16,
         "wrong": 0,
         "unusable": 0,
-        "answered": 15,
+        "answered": 16,
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 180,
-        "score": 0.7151,
-        "rank": 7
+        "epoch": 183,
+        "score": 0.7166,
+        "rank": 6
       },
       "verdict": "consistent"
     },
@@ -341,9 +305,9 @@
         "heldUp": 0.667
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.1553,
-        "rank": 13
+        "epoch": 185,
+        "score": 0.5442,
+        "rank": 3
       },
       "verdict": "consistent"
     },
@@ -359,9 +323,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.3211,
-        "rank": 11
+        "epoch": 185,
+        "score": 0.2176,
+        "rank": 9
       },
       "verdict": "consistent"
     },
@@ -377,9 +341,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.0216,
-        "rank": 19
+        "epoch": 183,
+        "score": 0.0107,
+        "rank": 21
       },
       "verdict": "too few answers"
     },
@@ -395,9 +359,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.4292,
-        "rank": 5
+        "epoch": 185,
+        "score": 0.1483,
+        "rank": 11
       },
       "verdict": "too few answers"
     },
@@ -413,8 +377,8 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.7195,
+        "epoch": 185,
+        "score": 0.6832,
         "rank": 1
       },
       "verdict": "too few answers"
@@ -431,9 +395,9 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 181,
+        "epoch": 185,
         "score": 0.9999,
-        "rank": 12
+        "rank": 5
       },
       "verdict": "consistent"
     },
@@ -449,9 +413,9 @@
         "heldUp": 0.884
       },
       "scorer": {
-        "epoch": 181,
+        "epoch": 185,
         "score": 1,
-        "rank": 9
+        "rank": 2
       },
       "verdict": "consistent"
     },
@@ -467,9 +431,9 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 181,
+        "epoch": 185,
         "score": 1,
-        "rank": 8
+        "rank": 1
       },
       "verdict": "consistent"
     },
@@ -485,9 +449,9 @@
         "heldUp": 0.714
       },
       "scorer": {
-        "epoch": 181,
-        "score": 1,
-        "rank": 1
+        "epoch": 185,
+        "score": 0,
+        "rank": 18
       },
       "verdict": "consistent"
     },
@@ -503,9 +467,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 1,
-        "rank": 6
+        "epoch": 185,
+        "score": 0.9999,
+        "rank": 4
       },
       "verdict": "scorer high, record low"
     },
@@ -521,9 +485,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.9998,
-        "rank": 15
+        "epoch": 185,
+        "score": 0.9999,
+        "rank": 6
       },
       "verdict": "too few answers"
     },
@@ -532,18 +496,18 @@
       "minerId": "6121",
       "slug": "txlens",
       "record": {
-        "right": 48,
+        "right": 51,
         "wrong": 0,
         "unusable": 0,
-        "answered": 48,
+        "answered": 51,
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.0274,
-        "rank": 8
+        "epoch": 185,
+        "score": 0.5201,
+        "rank": 6
       },
-      "verdict": "scorer low, record high"
+      "verdict": "consistent"
     },
     {
       "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
@@ -557,9 +521,9 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.0326,
-        "rank": 7
+        "epoch": 185,
+        "score": 0.0484,
+        "rank": 9
       },
       "verdict": "scorer low, record high"
     },
@@ -568,11 +532,11 @@
       "minerId": "6194",
       "slug": "truvian-onchain-truth",
       "record": {
-        "right": 33,
+        "right": 36,
         "wrong": 0,
         "unusable": 3,
-        "answered": 36,
-        "heldUp": 0.917
+        "answered": 39,
+        "heldUp": 0.923
       },
       "scorer": {
         "epoch": 111,
@@ -593,9 +557,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 181,
-        "score": 0.0211,
-        "rank": 5
+        "epoch": 185,
+        "score": 0.7041,
+        "rank": 1
       },
       "verdict": "too few answers"
     }
