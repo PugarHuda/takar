@@ -1,11 +1,11 @@
 {
   "title": "With and without Takar: every paid answer the chain desks bought, checked against the chain",
-  "run": "2026-12-15T07:46:03.589Z",
+  "run": "2026-12-15T14:32:57.331Z",
   "rule": "Judged only where Takar reads the truth itself: validator effective balance (beacon chain), stablecoin supply (token contract, 2%), 1 ETH -> USDC (Takar's Uniswap v3 quote, 1%), pool depth (the pool's balances, 2%). Unusable answers (wrong shape, error) count as wrong for an app that takes one answer; answers skipped because they came from the same operator, asks refused because our own escrow ran dry, and asks that bought nothing (a price above our cap, or no miner found) are left out.",
   "summary": {
-    "paidAnswersJudged": 489,
+    "paidAnswersJudged": 493,
     "wrongIfTakenAlone": 97,
-    "wrongShare": 0.198,
+    "wrongShare": 0.197,
     "wrongUsedByTakar": 0,
     "why": "Takar acts only on two independent answers that agree, and every figure it shows is checked against its own chain read; a disagreement is reported, never averaged"
   },
@@ -5024,7 +5024,47 @@
       "signal": "0x32e8f2676aaec2b05a00448cdc5c6e936f73555ceeb89b20b0394ebffb95d1a3",
       "ok": true,
       "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6194",
+      "signal": "0x177043b92c47223ff976f8f4b89d96ce461c20941ecde4c81c9b4d14f0f533fd",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDC supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6121",
+      "signal": "0x9706c60f99ee4c9bcf4333559215cd59d8eb616babadb5575546a02a886891fb",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6194",
+      "signal": "0xe4414d7811d89f79a15d6097eda0b02bdfb443cb463d3e94b24fc5651876cbfc",
+      "ok": true,
+      "why": null
+    },
+    {
+      "desk": "stablecoins",
+      "what": "USDT supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "truth": "the token contract's totalSupply on Ethereum",
+      "miner": "6121",
+      "signal": "0xc4ec51f98f35ad8773aca5a3be3a707e9f042ecfb63c10e452ff70c32a31ab45",
+      "ok": true,
+      "why": null
     }
   ],
-  "skipped": 171
+  "skipped": 187
 }

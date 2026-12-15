@@ -1,12 +1,30 @@
 {
-  "run": "2026-12-15T07:46:45.728Z",
+  "run": "2026-12-15T14:33:34.921Z",
   "how": "Record: Takar's open EAS verdicts (paid answers checked against the chain or a settled source). Scorer: the network's latest epoch score for the same miner and intent (anjoman explorer). 'Scorer high, record low' = scored >= 0.5 while under half its paid answers held up; 'scorer low, record high' = scored < 0.1 while at least 80% held up. Fewer than 3 paid answers: not judged.",
   "summary": {
     "pairs": 27,
     "scored": 26,
-    "disagree": 5
+    "disagree": 3
   },
   "disagree": [
+    {
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "minerId": "5227",
+      "slug": "zk-routeflex",
+      "record": {
+        "right": 21,
+        "wrong": 0,
+        "unusable": 0,
+        "answered": 21,
+        "heldUp": 1
+      },
+      "scorer": {
+        "epoch": 194,
+        "score": 0.0039,
+        "rank": 5
+      },
+      "verdict": "scorer low, record high"
+    },
     {
       "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
       "minerId": "6121",
@@ -19,47 +37,11 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 192,
+        "epoch": 194,
         "score": 1,
-        "rank": 1
+        "rank": 2
       },
       "verdict": "scorer high, record low"
-    },
-    {
-      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
-      "minerId": "6255",
-      "slug": "a1-preflight",
-      "record": {
-        "right": 22,
-        "wrong": 0,
-        "unusable": 0,
-        "answered": 22,
-        "heldUp": 1
-      },
-      "scorer": {
-        "epoch": 192,
-        "score": 0.0391,
-        "rank": 16
-      },
-      "verdict": "scorer low, record high"
-    },
-    {
-      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
-      "minerId": "6194",
-      "slug": "truvian-onchain-truth",
-      "record": {
-        "right": 17,
-        "wrong": 0,
-        "unusable": 0,
-        "answered": 17,
-        "heldUp": 1
-      },
-      "scorer": {
-        "epoch": 192,
-        "score": 0.059,
-        "rank": 12
-      },
-      "verdict": "scorer low, record high"
     },
     {
       "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
@@ -76,24 +58,6 @@
         "epoch": 111,
         "score": 0,
         "rank": 15
-      },
-      "verdict": "scorer low, record high"
-    },
-    {
-      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
-      "minerId": "5227",
-      "slug": "zk-routeflex",
-      "record": {
-        "right": 21,
-        "wrong": 0,
-        "unusable": 0,
-        "answered": 21,
-        "heldUp": 1
-      },
-      "scorer": {
-        "epoch": 192,
-        "score": 0.0024,
-        "rank": 9
       },
       "verdict": "scorer low, record high"
     }
@@ -125,9 +89,9 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.995,
-        "rank": 6
+        "epoch": 195,
+        "score": 0.9952,
+        "rank": 4
       },
       "verdict": "too few answers"
     },
@@ -143,119 +107,137 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.9948,
-        "rank": 7
+        "epoch": 195,
+        "score": 0.9962,
+        "rank": 2
       },
       "verdict": "too few answers"
     },
     {
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "minerId": "6220",
-      "slug": "verireceipt",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "minerId": "5227",
+      "slug": "zk-routeflex",
       "record": {
-        "right": 83,
+        "right": 21,
         "wrong": 0,
         "unusable": 0,
-        "answered": 83,
+        "answered": 21,
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.9999,
+        "epoch": 194,
+        "score": 0.0039,
+        "rank": 5
+      },
+      "verdict": "scorer low, record high"
+    },
+    {
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "minerId": "6255",
+      "slug": "a1-preflight",
+      "record": {
+        "right": 10,
+        "wrong": 0,
+        "unusable": 8,
+        "answered": 18,
+        "heldUp": 0.556
+      },
+      "scorer": {
+        "epoch": 194,
+        "score": 0.2117,
+        "rank": 1
+      },
+      "verdict": "consistent"
+    },
+    {
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "minerId": "3791",
+      "slug": "route-lifi-tools",
+      "record": {
+        "right": 0,
+        "wrong": 0,
+        "unusable": 10,
+        "answered": 10,
+        "heldUp": 0
+      },
+      "scorer": {
+        "epoch": 194,
+        "score": 0.004,
         "rank": 4
       },
       "verdict": "consistent"
     },
     {
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "minerId": "6255",
-      "slug": "a1-preflight",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "minerId": "3797",
+      "slug": "route-paraswap-tokens",
       "record": {
-        "right": 79,
-        "wrong": 10,
-        "unusable": 0,
-        "answered": 89,
-        "heldUp": 0.888
+        "right": 0,
+        "wrong": 0,
+        "unusable": 9,
+        "answered": 9,
+        "heldUp": 0
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.9999,
-        "rank": 5
+        "epoch": 194,
+        "score": 0.0035,
+        "rank": 6
       },
       "verdict": "consistent"
     },
     {
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "minerId": "6330",
-      "slug": "0-zk-beacon-validator",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "minerId": "3784",
+      "slug": "route-dexscreener-search",
       "record": {
-        "right": 5,
+        "right": 0,
         "wrong": 0,
-        "unusable": 0,
-        "answered": 5,
-        "heldUp": 1
+        "unusable": 9,
+        "answered": 9,
+        "heldUp": 0
       },
       "scorer": {
-        "epoch": 192,
-        "score": 1,
+        "epoch": 194,
+        "score": 0.0085,
         "rank": 3
       },
       "verdict": "consistent"
     },
     {
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "minerId": "6204",
-      "slug": "chainsight-oracle",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+      "minerId": "3788",
+      "slug": "route-lifi-chains",
       "record": {
-        "right": 15,
-        "wrong": 6,
-        "unusable": 0,
-        "answered": 21,
-        "heldUp": 0.714
+        "right": 0,
+        "wrong": 0,
+        "unusable": 9,
+        "answered": 9,
+        "heldUp": 0
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.054,
-        "rank": 14
+        "epoch": 193,
+        "score": 0.0055,
+        "rank": 4
       },
       "verdict": "consistent"
     },
     {
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
       "minerId": "6121",
       "slug": "txlens",
       "record": {
         "right": 0,
-        "wrong": 7,
-        "unusable": 1,
-        "answered": 8,
+        "wrong": 0,
+        "unusable": 9,
+        "answered": 9,
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 192,
-        "score": 1,
-        "rank": 1
+        "epoch": 194,
+        "score": 0.1407,
+        "rank": 2
       },
-      "verdict": "scorer high, record low"
-    },
-    {
-      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
-      "minerId": "6270",
-      "slug": "nightshift-validator",
-      "record": {
-        "right": 0,
-        "wrong": 2,
-        "unusable": 0,
-        "answered": 2,
-        "heldUp": 0
-      },
-      "scorer": {
-        "epoch": 192,
-        "score": 0.9999,
-        "rank": 7
-      },
-      "verdict": "too few answers"
+      "verdict": "consistent"
     },
     {
       "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
@@ -269,11 +251,11 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.0391,
-        "rank": 16
+        "epoch": 195,
+        "score": 0.6963,
+        "rank": 5
       },
-      "verdict": "scorer low, record high"
+      "verdict": "consistent"
     },
     {
       "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
@@ -287,11 +269,11 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.059,
-        "rank": 12
+        "epoch": 195,
+        "score": 0.7495,
+        "rank": 1
       },
-      "verdict": "scorer low, record high"
+      "verdict": "consistent"
     },
     {
       "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
@@ -305,9 +287,9 @@
         "heldUp": 0.667
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.0567,
-        "rank": 13
+        "epoch": 195,
+        "score": 0.0253,
+        "rank": 16
       },
       "verdict": "consistent"
     },
@@ -323,9 +305,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.0068,
-        "rank": 23
+        "epoch": 195,
+        "score": 0.0439,
+        "rank": 15
       },
       "verdict": "consistent"
     },
@@ -341,9 +323,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.014,
-        "rank": 18
+        "epoch": 194,
+        "score": 0.7475,
+        "rank": 4
       },
       "verdict": "too few answers"
     },
@@ -359,9 +341,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.5855,
-        "rank": 3
+        "epoch": 195,
+        "score": 0.2984,
+        "rank": 9
       },
       "verdict": "too few answers"
     },
@@ -377,9 +359,117 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.7137,
+        "epoch": 195,
+        "score": 0.7105,
+        "rank": 3
+      },
+      "verdict": "too few answers"
+    },
+    {
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "minerId": "6220",
+      "slug": "verireceipt",
+      "record": {
+        "right": 86,
+        "wrong": 0,
+        "unusable": 0,
+        "answered": 86,
+        "heldUp": 1
+      },
+      "scorer": {
+        "epoch": 194,
+        "score": 1,
+        "rank": 5
+      },
+      "verdict": "consistent"
+    },
+    {
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "minerId": "6255",
+      "slug": "a1-preflight",
+      "record": {
+        "right": 82,
+        "wrong": 10,
+        "unusable": 0,
+        "answered": 92,
+        "heldUp": 0.891
+      },
+      "scorer": {
+        "epoch": 194,
+        "score": 1,
+        "rank": 8
+      },
+      "verdict": "consistent"
+    },
+    {
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "minerId": "6330",
+      "slug": "0-zk-beacon-validator",
+      "record": {
+        "right": 5,
+        "wrong": 0,
+        "unusable": 0,
+        "answered": 5,
+        "heldUp": 1
+      },
+      "scorer": {
+        "epoch": 194,
+        "score": 1,
         "rank": 1
+      },
+      "verdict": "consistent"
+    },
+    {
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "minerId": "6204",
+      "slug": "chainsight-oracle",
+      "record": {
+        "right": 15,
+        "wrong": 6,
+        "unusable": 0,
+        "answered": 21,
+        "heldUp": 0.714
+      },
+      "scorer": {
+        "epoch": 194,
+        "score": 0.0166,
+        "rank": 18
+      },
+      "verdict": "consistent"
+    },
+    {
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "minerId": "6121",
+      "slug": "txlens",
+      "record": {
+        "right": 0,
+        "wrong": 7,
+        "unusable": 1,
+        "answered": 8,
+        "heldUp": 0
+      },
+      "scorer": {
+        "epoch": 194,
+        "score": 1,
+        "rank": 2
+      },
+      "verdict": "scorer high, record low"
+    },
+    {
+      "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+      "minerId": "6270",
+      "slug": "nightshift-validator",
+      "record": {
+        "right": 0,
+        "wrong": 2,
+        "unusable": 0,
+        "answered": 2,
+        "heldUp": 0
+      },
+      "scorer": {
+        "epoch": 194,
+        "score": 1,
+        "rank": 3
       },
       "verdict": "too few answers"
     },
@@ -395,9 +485,9 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.7686,
-        "rank": 7
+        "epoch": 195,
+        "score": 0.9456,
+        "rank": 6
       },
       "verdict": "consistent"
     },
@@ -413,9 +503,9 @@
         "heldUp": 1
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.2203,
-        "rank": 13
+        "epoch": 195,
+        "score": 0.7818,
+        "rank": 7
       },
       "verdict": "consistent"
     },
@@ -438,132 +528,6 @@
       "verdict": "scorer low, record high"
     },
     {
-      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
-      "minerId": "5227",
-      "slug": "zk-routeflex",
-      "record": {
-        "right": 21,
-        "wrong": 0,
-        "unusable": 0,
-        "answered": 21,
-        "heldUp": 1
-      },
-      "scorer": {
-        "epoch": 192,
-        "score": 0.0024,
-        "rank": 9
-      },
-      "verdict": "scorer low, record high"
-    },
-    {
-      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
-      "minerId": "6255",
-      "slug": "a1-preflight",
-      "record": {
-        "right": 10,
-        "wrong": 0,
-        "unusable": 8,
-        "answered": 18,
-        "heldUp": 0.556
-      },
-      "scorer": {
-        "epoch": 192,
-        "score": 0.9945,
-        "rank": 1
-      },
-      "verdict": "consistent"
-    },
-    {
-      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
-      "minerId": "3791",
-      "slug": "route-lifi-tools",
-      "record": {
-        "right": 0,
-        "wrong": 0,
-        "unusable": 10,
-        "answered": 10,
-        "heldUp": 0
-      },
-      "scorer": {
-        "epoch": 192,
-        "score": 0.0052,
-        "rank": 5
-      },
-      "verdict": "consistent"
-    },
-    {
-      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
-      "minerId": "3797",
-      "slug": "route-paraswap-tokens",
-      "record": {
-        "right": 0,
-        "wrong": 0,
-        "unusable": 9,
-        "answered": 9,
-        "heldUp": 0
-      },
-      "scorer": {
-        "epoch": 192,
-        "score": 0.0042,
-        "rank": 6
-      },
-      "verdict": "consistent"
-    },
-    {
-      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
-      "minerId": "3784",
-      "slug": "route-dexscreener-search",
-      "record": {
-        "right": 0,
-        "wrong": 0,
-        "unusable": 9,
-        "answered": 9,
-        "heldUp": 0
-      },
-      "scorer": {
-        "epoch": 192,
-        "score": 0.0146,
-        "rank": 3
-      },
-      "verdict": "consistent"
-    },
-    {
-      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
-      "minerId": "3788",
-      "slug": "route-lifi-chains",
-      "record": {
-        "right": 0,
-        "wrong": 0,
-        "unusable": 9,
-        "answered": 9,
-        "heldUp": 0
-      },
-      "scorer": {
-        "epoch": 192,
-        "score": 0.0079,
-        "rank": 4
-      },
-      "verdict": "consistent"
-    },
-    {
-      "intent": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
-      "minerId": "6121",
-      "slug": "txlens",
-      "record": {
-        "right": 0,
-        "wrong": 0,
-        "unusable": 9,
-        "answered": 9,
-        "heldUp": 0
-      },
-      "scorer": {
-        "epoch": 192,
-        "score": 0.0503,
-        "rank": 2
-      },
-      "verdict": "consistent"
-    },
-    {
       "intent": "SATELLITE_IMAGERY_ANALYSIS_GENERAL",
       "minerId": "6204",
       "slug": "chainsight-oracle",
@@ -575,9 +539,9 @@
         "heldUp": 0
       },
       "scorer": {
-        "epoch": 192,
-        "score": 0.0175,
-        "rank": 2
+        "epoch": 194,
+        "score": 0.0039,
+        "rank": 11
       },
       "verdict": "too few answers"
     }
