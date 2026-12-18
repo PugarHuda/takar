@@ -1,22 +1,22 @@
 {
   "title": "Cross-chain settlement: route cost, pool depth, and every Sepolia <-> Solana settlement reconciled",
-  "run": "2026-12-18T13:28:51.533Z",
+  "run": "2026-12-18T22:30:45.918Z",
   "method": "Route: Takar quotes 1 ETH -> USDC on Uniswap v3 itself and ranks the route miners' answers against it. Depth: Takar reads the pool's balances and compares the depth miners' figures. Settlements: for every Takar Trade Assurance case mirrored on Solana devnet, Takar reads the split from the Sepolia contract's Settled event and the token movements from the Solana transactions, and calls each complete, incomplete or inconsistent.",
   "summary": {
     "bestRoute": "Uniswap v3 0.05% pool (read by Takar)",
     "routes": [
-      "Uniswap v3 0.05% pool (read by Takar): 1426.78 USDC",
-      "Uniswap v3 0.3% pool (read by Takar): 1422.07 USDC (33.03 bps behind)"
+      "Uniswap v3 0.05% pool (read by Takar): 1514.14 USDC",
+      "Uniswap v3 0.3% pool (read by Takar): 1513.00 USDC (7.51 bps behind)"
     ],
     "unusableRouteAnswers": [
       "5227: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
       "6255: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-      "6121: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-      "3788: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
       "3784: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-      "3797: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
+      "3788: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+      "6121: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+      "5001: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
     ],
-    "poolDepthChainUsd": 53802405,
+    "poolDepthChainUsd": 56561256,
     "poolDepthMiners": [],
     "legs": {
       "complete": 5,
@@ -30,45 +30,45 @@
   "routes": [
     {
       "by": "Uniswap v3 0.05% pool (read by Takar)",
-      "amountOut": 1426779068,
+      "amountOut": 1514135602,
       "source": "chain",
       "behindBps": 0
     },
     {
       "by": "Uniswap v3 0.3% pool (read by Takar)",
-      "amountOut": 1422065993,
+      "amountOut": 1512998363,
       "source": "chain",
-      "behindBps": 33.03
+      "behindBps": 7.51
     }
   ],
   "curve": [
     {
       "size": 1,
       "pool": "Uniswap v3 0.05%",
-      "out": 1426.779068,
-      "perUnit": 1426.779068,
+      "out": 1514.135602,
+      "perUnit": 1514.135602,
       "slippageBps": 0
     },
     {
       "size": 10,
       "pool": "Uniswap v3 0.05%",
-      "out": 14263.981908,
-      "perUnit": 1426.3981908,
+      "out": 15137.304241,
+      "perUnit": 1513.7304241,
       "slippageBps": 2.7
     },
     {
       "size": 100,
-      "pool": "Uniswap v3 0.05%",
-      "out": 142259.790635,
-      "perUnit": 1422.5979063500001,
-      "slippageBps": 29.3
+      "pool": "Uniswap v3 0.3%",
+      "out": 151196.766321,
+      "perUnit": 1511.96766321,
+      "slippageBps": 14.3
     },
     {
       "size": 1000,
       "pool": "Uniswap v3 0.3%",
-      "out": 1413198.080688,
-      "perUnit": 1413.198080688,
-      "slippageBps": 95.2
+      "out": 1502529.756677,
+      "perUnit": 1502.529756677,
+      "slippageBps": 76.6
     }
   ],
   "route": {
@@ -98,8 +98,8 @@
         "signal": null
       },
       {
-        "miner": "6121",
-        "name": "txlens",
+        "miner": "3784",
+        "name": "route-dexscreener-search",
         "usable": false,
         "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
         "value": null,
@@ -114,16 +114,16 @@
         "signal": null
       },
       {
-        "miner": "3784",
-        "name": "route-dexscreener-search",
+        "miner": "6121",
+        "name": "txlens",
         "usable": false,
         "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
         "value": null,
         "signal": null
       },
       {
-        "miner": "3797",
-        "name": "route-paraswap-tokens",
+        "miner": "5001",
+        "name": "zk-routeplus",
         "usable": false,
         "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
         "value": null,
@@ -133,7 +133,7 @@
   },
   "depth": {
     "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
-    "chainUsd": 53802405.227654204,
+    "chainUsd": 56561255.673320584,
     "ask": {
       "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
       "params": {
@@ -178,8 +178,8 @@
           "signal": null
         },
         {
-          "miner": "6301",
-          "name": "paydate-solana-pool-depth",
+          "miner": "5686",
+          "name": "liq-dex-boost",
           "usable": false,
           "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
           "value": null,
@@ -365,8 +365,8 @@
         "signal": null
       },
       {
-        "miner": "4699",
-        "name": "xchain-beacon-publicnode",
+        "miner": "4501",
+        "name": "xchain-axelar-transfers",
         "usable": false,
         "why": "ask CROSS_CHAIN_STATE_VERIFY_GENERAL -> 503: no_compatible_miner",
         "value": null,
