@@ -1,6 +1,6 @@
 {
   "title": "Stablecoin treasury: reserves, peg, exit liquidity and actions",
-  "run": "2026-12-20T12:54:55.969Z",
+  "run": "2026-12-20T21:57:40.478Z",
   "method": "For each coin Takar reads its Ethereum supply from the token contract, its price from the Chainlink USD feed on Ethereum, and the exit depth of the USDC/USDT 0.01% Uniswap pool; the supply on all chains comes from DefiLlama, which sums each chain's own token contract. It then buys supply, attested reserve and price from two Telegraph miners on different operators. A paid figure that contradicts the chain is reported, not used. Reserves back every chain, so cover is the agreed reserve over the all-chain supply. Reserve figures are put in whole units before they are compared (miners answer in whole and in micro-units). REDUCE: reserve below the all-chain supply, or the Chainlink or a paid price outside $1 ± 0.5%. WATCH: a check could not be confirmed by two independent sources. HOLD: all confirmed.",
   "scenario": "Illustrative treasury (the positions are a scenario; every market figure is live).",
   "positions": [
@@ -35,8 +35,8 @@
     },
     "chainlink": {
       "USDC": 0.99987,
-      "USDT": 0.99929757,
-      "PYUSD": 1.00004452
+      "USDT": 0.99913768,
+      "PYUSD": 0.99993483
     },
     "allChainAnsweredWithEthereumFigure": {
       "USDC": false,
@@ -112,9 +112,9 @@
     {
       "symbol": "USDC",
       "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-      "supplyChain": 46829024648.54756,
+      "supplyChain": 46744328651.36305,
       "allChains": {
-        "supply": 69305110819.8626,
+        "supply": 69295861221.74826,
         "chains": 165,
         "source": "https://stablecoins.llama.fi/stablecoin/2"
       },
@@ -154,7 +154,7 @@
         "peg": 0.99987,
         "cover": null,
         "coverBase": "all chains",
-        "exitUsd": 23525156.074971,
+        "exitUsd": 22356733.449906,
         "reasons": [
           "fewer than two independent prices",
           "only 0 usable reserve figures (miner none)"
@@ -196,16 +196,16 @@
               "signal": null
             },
             {
-              "miner": "6314",
-              "name": "praman-compliance-miner",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "6255",
-              "name": "a1-preflight",
+              "miner": "6441",
+              "name": "sadio-stablecoin-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -248,16 +248,16 @@
               "signal": null
             },
             {
-              "miner": "6314",
-              "name": "praman-compliance-miner",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "6255",
-              "name": "a1-preflight",
+              "miner": "6441",
+              "name": "sadio-stablecoin-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -284,32 +284,8 @@
               "signal": null
             },
             {
-              "miner": "4865",
-              "name": "por-attest",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
               "miner": "6314",
               "name": "praman-compliance-miner",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6220",
-              "name": "verireceipt",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "5936",
-              "name": "verifywire-asset-reserve",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -324,8 +300,32 @@
               "signal": null
             },
             {
-              "miner": "6029",
-              "name": "zk-reserve-por",
+              "miner": "4865",
+              "name": "por-attest",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "5936",
+              "name": "verifywire-asset-reserve",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "3763",
+              "name": "res-llama-sc",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "3759",
+              "name": "res-llama-chains",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -344,16 +344,8 @@
           "escalation": null,
           "answers": [
             {
-              "miner": "6229",
-              "name": "sentinel-risk-oracle",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6236",
-              "name": "nightshift-crypto",
+              "miner": "6192",
+              "name": "upswing-solsignal-liquidity",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -376,6 +368,14 @@
               "signal": null
             },
             {
+              "miner": "4888",
+              "name": "cp-coinlore",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
               "miner": "6601",
               "name": "bc-s2p2-crypto-binanceus",
               "usable": false,
@@ -392,14 +392,14 @@
       "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
       "supplyChain": 80281209491.78755,
       "allChains": {
-        "supply": 170009222378.51273,
+        "supply": 170012625216.99265,
         "chains": 131,
         "source": "https://stablecoins.llama.fi/stablecoin/1"
       },
       "oracle": {
         "feed": "0x3E7d1eAB13ad0104d2750B8863b489D65364e32D",
-        "price": 0.99929757,
-        "updatedAt": "2026-12-19T15:06:59.000Z"
+        "price": 0.99913768,
+        "updatedAt": "2026-12-20T15:07:11.000Z"
       },
       "allChain": [],
       "allChainIsEthereum": false,
@@ -429,10 +429,10 @@
       "risk": {
         "symbol": "USDT",
         "action": "WATCH",
-        "peg": 0.99929757,
+        "peg": 0.99913768,
         "cover": null,
         "coverBase": "all chains",
-        "exitUsd": 9647147.180794,
+        "exitUsd": 10823640.673912,
         "reasons": [
           "fewer than two independent prices",
           "only 0 usable reserve figures (miner none)"
@@ -474,16 +474,16 @@
               "signal": null
             },
             {
-              "miner": "6314",
-              "name": "praman-compliance-miner",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "6255",
-              "name": "a1-preflight",
+              "miner": "6441",
+              "name": "sadio-stablecoin-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -526,16 +526,16 @@
               "signal": null
             },
             {
-              "miner": "6314",
-              "name": "praman-compliance-miner",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "6255",
-              "name": "a1-preflight",
+              "miner": "6441",
+              "name": "sadio-stablecoin-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -562,32 +562,8 @@
               "signal": null
             },
             {
-              "miner": "4865",
-              "name": "por-attest",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
               "miner": "6314",
               "name": "praman-compliance-miner",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6220",
-              "name": "verireceipt",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "5936",
-              "name": "verifywire-asset-reserve",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -602,8 +578,32 @@
               "signal": null
             },
             {
-              "miner": "6029",
-              "name": "zk-reserve-por",
+              "miner": "4865",
+              "name": "por-attest",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "5936",
+              "name": "verifywire-asset-reserve",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "3763",
+              "name": "res-llama-sc",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "3759",
+              "name": "res-llama-chains",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -622,16 +622,8 @@
           "escalation": null,
           "answers": [
             {
-              "miner": "6229",
-              "name": "sentinel-risk-oracle",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6236",
-              "name": "nightshift-crypto",
+              "miner": "6192",
+              "name": "upswing-solsignal-liquidity",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -654,6 +646,14 @@
               "signal": null
             },
             {
+              "miner": "4888",
+              "name": "cp-coinlore",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
               "miner": "6601",
               "name": "bc-s2p2-crypto-binanceus",
               "usable": false,
@@ -668,16 +668,16 @@
     {
       "symbol": "PYUSD",
       "contract": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
-      "supplyChain": 1573855740.588199,
+      "supplyChain": 1573846454.087781,
       "allChains": {
-        "supply": 2517452811.052672,
+        "supply": 2515357354.6840315,
         "chains": 22,
         "source": "https://stablecoins.llama.fi/stablecoin/120"
       },
       "oracle": {
         "feed": "0x8f1dF6D7F2db73eECE86a18b4381F4707b918FB1",
-        "price": 1.00004452,
-        "updatedAt": "2026-12-19T20:23:23.000Z"
+        "price": 0.99993483,
+        "updatedAt": "2026-12-20T20:23:35.000Z"
       },
       "allChain": [],
       "allChainIsEthereum": false,
@@ -707,7 +707,7 @@
       "risk": {
         "symbol": "PYUSD",
         "action": "WATCH",
-        "peg": 1.00004452,
+        "peg": 0.99993483,
         "cover": null,
         "coverBase": "all chains",
         "exitUsd": null,
@@ -752,16 +752,16 @@
               "signal": null
             },
             {
-              "miner": "6314",
-              "name": "praman-compliance-miner",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "6255",
-              "name": "a1-preflight",
+              "miner": "6441",
+              "name": "sadio-stablecoin-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -804,16 +804,16 @@
               "signal": null
             },
             {
-              "miner": "6314",
-              "name": "praman-compliance-miner",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "6255",
-              "name": "a1-preflight",
+              "miner": "6441",
+              "name": "sadio-stablecoin-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -840,32 +840,8 @@
               "signal": null
             },
             {
-              "miner": "4865",
-              "name": "por-attest",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
               "miner": "6314",
               "name": "praman-compliance-miner",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6220",
-              "name": "verireceipt",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "5936",
-              "name": "verifywire-asset-reserve",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -880,8 +856,32 @@
               "signal": null
             },
             {
-              "miner": "6029",
-              "name": "zk-reserve-por",
+              "miner": "4865",
+              "name": "por-attest",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "5936",
+              "name": "verifywire-asset-reserve",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "3763",
+              "name": "res-llama-sc",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "3759",
+              "name": "res-llama-chains",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -900,16 +900,8 @@
           "escalation": null,
           "answers": [
             {
-              "miner": "6229",
-              "name": "sentinel-risk-oracle",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6236",
-              "name": "nightshift-crypto",
+              "miner": "6192",
+              "name": "upswing-solsignal-liquidity",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -926,6 +918,14 @@
             {
               "miner": "6121",
               "name": "txlens",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "4888",
+              "name": "cp-coinlore",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,

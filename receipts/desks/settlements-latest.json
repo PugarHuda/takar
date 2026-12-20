@@ -1,22 +1,22 @@
 {
   "title": "Cross-chain settlement: route cost, pool depth, and every Sepolia <-> Solana settlement reconciled",
-  "run": "2026-12-20T13:00:26.059Z",
+  "run": "2026-12-20T21:59:15.217Z",
   "method": "Route: Takar quotes 1 ETH -> USDC on Uniswap v3 itself and ranks the route miners' answers against it. Depth: Takar reads the pool's balances and compares the depth miners' figures. Settlements: for every Takar Trade Assurance case mirrored on Solana devnet, Takar reads the split from the Sepolia contract's Settled event and the token movements from the Solana transactions, and calls each complete, incomplete or inconsistent.",
   "summary": {
     "bestRoute": "Uniswap v3 0.05% pool (read by Takar)",
     "routes": [
-      "Uniswap v3 0.05% pool (read by Takar): 1553.89 USDC",
-      "Uniswap v3 0.3% pool (read by Takar): 1548.34 USDC (35.71 bps behind)"
+      "Uniswap v3 0.05% pool (read by Takar): 1536.01 USDC",
+      "Uniswap v3 0.3% pool (read by Takar): 1529.14 USDC (44.72 bps behind)"
     ],
     "unusableRouteAnswers": [
       "5227: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
       "6255: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
       "6121: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
       "3784: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-      "3797: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+      "3788: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
       "3791: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
     ],
-    "poolDepthChainUsd": 58158551,
+    "poolDepthChainUsd": 57202166,
     "poolDepthMiners": [],
     "legs": {
       "complete": 5,
@@ -30,45 +30,45 @@
   "routes": [
     {
       "by": "Uniswap v3 0.05% pool (read by Takar)",
-      "amountOut": 1553885575,
+      "amountOut": 1536013319,
       "source": "chain",
       "behindBps": 0
     },
     {
       "by": "Uniswap v3 0.3% pool (read by Takar)",
-      "amountOut": 1548336252,
+      "amountOut": 1529143682,
       "source": "chain",
-      "behindBps": 35.71
+      "behindBps": 44.72
     }
   ],
   "curve": [
     {
       "size": 1,
       "pool": "Uniswap v3 0.05%",
-      "out": 1553.885575,
-      "perUnit": 1553.885575,
+      "out": 1536.013319,
+      "perUnit": 1536.013319,
       "slippageBps": 0
     },
     {
       "size": 10,
       "pool": "Uniswap v3 0.05%",
-      "out": 15535.034107,
-      "perUnit": 1553.5034107,
-      "slippageBps": 2.5
+      "out": 15351.467542,
+      "perUnit": 1535.1467542,
+      "slippageBps": 5.6
     },
     {
       "size": 100,
-      "pool": "Uniswap v3 0.05%",
-      "out": 154960.300668,
-      "perUnit": 1549.6030066800001,
-      "slippageBps": 27.6
+      "pool": "Uniswap v3 0.3%",
+      "out": 152805.541231,
+      "perUnit": 1528.05541231,
+      "slippageBps": 51.8
     },
     {
       "size": 1000,
       "pool": "Uniswap v3 0.3%",
-      "out": 1538168.267063,
-      "perUnit": 1538.168267063,
-      "slippageBps": 101.1
+      "out": 1517911.585106,
+      "perUnit": 1517.911585106,
+      "slippageBps": 117.8
     }
   ],
   "route": {
@@ -114,8 +114,8 @@
         "signal": null
       },
       {
-        "miner": "3797",
-        "name": "route-paraswap-tokens",
+        "miner": "3788",
+        "name": "route-lifi-chains",
         "usable": false,
         "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
         "value": null,
@@ -133,7 +133,7 @@
   },
   "depth": {
     "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
-    "chainUsd": 58158551.49550265,
+    "chainUsd": 57202166.11228119,
     "ask": {
       "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
       "params": {
@@ -178,8 +178,8 @@
           "signal": null
         },
         {
-          "miner": "5686",
-          "name": "liq-dex-boost",
+          "miner": "6301",
+          "name": "paydate-solana-pool-depth",
           "usable": false,
           "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
           "value": null,
@@ -349,14 +349,6 @@
     "escalation": null,
     "answers": [
       {
-        "miner": "6121",
-        "name": "txlens",
-        "usable": false,
-        "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-        "value": null,
-        "signal": null
-      },
-      {
         "miner": "6255",
         "name": "a1-preflight",
         "usable": false,
@@ -365,16 +357,24 @@
         "signal": null
       },
       {
-        "miner": "6220",
-        "name": "verireceipt",
+        "miner": "6121",
+        "name": "txlens",
         "usable": false,
         "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
         "value": null,
         "signal": null
       },
       {
-        "miner": "6314",
-        "name": "praman-compliance-miner",
+        "miner": "4338",
+        "name": "xchain-lifi-chains",
+        "usable": false,
+        "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+        "value": null,
+        "signal": null
+      },
+      {
+        "miner": "6220",
+        "name": "verireceipt",
         "usable": false,
         "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
         "value": null,
