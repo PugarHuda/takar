@@ -57,7 +57,7 @@ name: ${q(m.name)}
 description: ${fold(`${m.what} ${COMMON}`, "  ")}
 base_url: ${BASE}
 rate_limit_per_sec: 5
-cache_ttl_sec: ${m.q === "tx" || m.q === "metric" ? 3600 : 30}
+cache_ttl_sec: ${m.q === "metric" ? 3600 : 30}
 circuit_threshold: 5
 circuit_cooldown_seconds: 60
 docs:

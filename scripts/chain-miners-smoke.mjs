@@ -19,6 +19,7 @@ const CASES = [
   ["balance", { address: "vitalik.eth", chain: "ethereum", token: "" }, (o) => o.token_symbol === "ETH" && o.balance >= 0 && o.address.startsWith("0xd8dA")],
   ["balance", { address: "0x47ac0Fb4F2D84898e4D9E7b4DaB3C24507a6D503", chain: "ethereum", token: "USDC" }, (o) => o.token_symbol === "USDC" && o.balance >= 0],
   ["balance", { address: "nope", chain: "ethereum" }, 400],
+  ["balance", { address: "vitalik.eth", chain: "ethereum", token: "USDC 0x000000000000000000000000000000000000dEaD" }, 422], // a "USDC" that is not USDC
   ["metric", { address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", block: "23000000", chain: "ethereum", metric: "balance" }, (o) => o.balance_gwei > 0],
   ["metric", { address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", block: "23000000", chain: "ethereum", metric: "tx count" }, (o) => o.tx_count > 0],
   ["validator", { validator_index: 1228 }, (o) => o.effective_balance > 0 && o.state_root],
@@ -29,6 +30,7 @@ const CASES = [
   ["supply", { token: "USDT on Ethereum (0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48)" }, 422], // that address is USDC
   ["depth", { pool: "WETH/USDC 0.05%", chain: "ethereum" }, (o) => o.liquidity_usd > 1e6 && o.fee_tier === 500],
   ["depth", { pool: "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640", chain: "ethereum" }, (o) => o.liquidity_usd > 1e6],
+  ["depth", { pool: "0xCBCdF9626bC03E24f779434178A73a0B4bad62eD", chain: "ethereum" }, (o) => o.pool_verified === true], // WBTC/WETH 0.3%
   ["depth", { pool: "WETH/USDC", chain: "base" }, (o) => o.chain === "base" && o.liquidity_usd > 0],
 ];
 

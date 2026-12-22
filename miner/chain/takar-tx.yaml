@@ -13,7 +13,7 @@ description: >-
   established is an error (HTTP 400/422/503), never a guess.
 base_url: https://takar-telegraph.vercel.app
 rate_limit_per_sec: 5
-cache_ttl_sec: 3600
+cache_ttl_sec: 30
 circuit_threshold: 5
 circuit_cooldown_seconds: 60
 docs:
