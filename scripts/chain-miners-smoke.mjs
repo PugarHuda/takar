@@ -12,7 +12,7 @@ const CASES = [
   ["gas", { chain: "ethereum" }, (o) => o.gas_price_gwei > 0 && o.transfer_fee_usd > 0 && o.as_of],
   ["gas", { chain: "Base" }, (o) => o.chain === "base" && o.gas_price_gwei > 0],
   ["gas", { chain: "polygon" }, (o) => o.native === "POL"],
-  ["tx", { tx_hash: "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060", chain: "ethereum" }, (o) => o.status === "unknown" && o.block_number === 46147], // first ETH transfer: pre-Byzantium, all gas used
+  ["tx", { tx_hash: "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060", chain: "ethereum" }, (o) => ["unknown", "success"].includes(o.status) && o.block_number === 46147], // first ETH transfer: pre-Byzantium; "unknown" unless the node computes a status
   ["tx", { tx_hash: recent, chain: "ethereum" }, (o) => ["success", "failed"].includes(o.status) && o.confirmations > 0],
   ["tx", { tx_hash: "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060" }, (o) => o.chain === "ethereum"],
   ["tx", { tx_hash: "0x1234" }, 400],
