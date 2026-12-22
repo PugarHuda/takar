@@ -1,0 +1,67 @@
+version: "1"
+kind: miner
+slug: takar-archive
+protocol: generic
+name: "Takar Archive Metric (chain read)"
+description: >-
+  An address's native balance (in gwei) and transaction count (nonce) at a
+  stated past block on Ethereum, Arbitrum, Polygon or Base, read from an archive
+  node. Read from the chain itself at one block (or the finalized beacon state),
+  never from a model or a third-party API; every answer names the block and the
+  node it was read from. A value that cannot be established is an error (HTTP
+  400/422/503), never a guess.
+base_url: https://takar-telegraph.vercel.app
+rate_limit_per_sec: 5
+cache_ttl_sec: 3600
+circuit_threshold: 5
+circuit_cooldown_seconds: 60
+docs:
+  repository: https://github.com/PugarHuda/takar
+errors:
+  message_path: error
+endpoints:
+  - path: /metric
+    external_path: /api/chain/metric
+    method: POST
+    description: >-
+      An address's native balance (in gwei) and transaction count (nonce) at a
+      stated past block on Ethereum, Arbitrum, Polygon or Base, read from an archive
+      node.
+    intents: [ONCHAIN_METRIC_VERIFY_GENERAL]
+    params:
+      body:
+        required:
+          - name: address
+            type: string
+            intents: ["*"]
+            description: "0x address."
+          - name: block
+            type: string
+            intents: ["*"]
+            description: "Block number, for example 23000000."
+          - name: chain
+            type: string
+            intents: ["*"]
+            description: "Network: ethereum, arbitrum, polygon or base."
+        optional:
+          - name: metric
+            type: string
+            intents: ["*"]
+            description: "balance, tx_count, or empty for both."
+intent_mapping:
+  ONCHAIN_METRIC_VERIFY_GENERAL:
+    endpoint: /metric
+    input:
+      address: { from: address }
+      block: { from: block }
+      chain: { from: chain }
+      metric: { from: metric }
+    output:
+      balance_gwei: { path: balance_gwei }
+      address: { path: address }
+      block: { path: block }
+      chain: { path: chain }
+      tx_count: { path: tx_count }
+semantics:
+  supported_intents:
+    - ONCHAIN_METRIC_VERIFY_GENERAL

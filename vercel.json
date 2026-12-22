@@ -20,8 +20,14 @@
     },
     "api/network.js": {
       "maxDuration": 60
+    },
+    "api/chain.js": {
+      "maxDuration": 30
     }
   },
+  "rewrites": [
+    { "source": "/api/chain/:q", "destination": "/api/chain?q=:q" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

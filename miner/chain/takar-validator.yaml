@@ -1,0 +1,48 @@
+version: "1"
+kind: miner
+slug: takar-validator
+protocol: generic
+name: "Takar Validator (beacon read)"
+description: >-
+  An Ethereum validator's effective balance (gwei), balance, status and slashing
+  flag from the finalized beacon state, read by state root. Consolidated
+  (EIP-7251) validators above 32 ETH are reported at their real balance. Read
+  from the chain itself at one block (or the finalized beacon state), never from
+  a model or a third-party API; every answer names the block and the node it was
+  read from. A value that cannot be established is an error (HTTP 400/422/503),
+  never a guess.
+base_url: https://takar-telegraph.vercel.app
+rate_limit_per_sec: 5
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 60
+docs:
+  repository: https://github.com/PugarHuda/takar
+errors:
+  message_path: error
+endpoints:
+  - path: /validator
+    external_path: /api/chain/validator
+    method: POST
+    description: >-
+      An Ethereum validator's effective balance (gwei), balance, status and slashing
+      flag from the finalized beacon state, read by state root. Consolidated
+      (EIP-7251) validators above 32 ETH are reported at their real balance.
+    intents: [VALIDATOR_PERFORMANCE_VERIFY_GENERAL]
+    params:
+      body:
+        required:
+          - name: validator_index
+            type: integer
+            intents: ["*"]
+            description: "Beacon chain validator index, for example 1228."
+intent_mapping:
+  VALIDATOR_PERFORMANCE_VERIFY_GENERAL:
+    endpoint: /validator
+    input:
+      validator_index: { from: validator_index }
+    output:
+      effective_balance: { path: effective_balance }
+semantics:
+  supported_intents:
+    - VALIDATOR_PERFORMANCE_VERIFY_GENERAL
