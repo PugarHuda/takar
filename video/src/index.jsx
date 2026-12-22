@@ -4,6 +4,7 @@ import scenes from "../src-scenes.json";
 import tradeScenes from "../src-trade-scenes.json";
 import deskScenes from "../src-desk-scenes.json";
 import goldScenes from "../src-gold-scenes.json";
+import chainScenes from "../src-chain-scenes.json";
 
 const FPS = 30;
 const PAD = 0.8; // seconds of air after each voice line
@@ -93,5 +94,6 @@ registerRoot(() => (
     <Composition id="Trade" component={Takar} defaultProps={{ scenes: tradeScenes }} durationInFrames={total(tradeScenes)} fps={FPS} width={1920} height={1080} />
     <Composition id="Desks" component={Takar} defaultProps={{ scenes: deskScenes }} durationInFrames={total(deskScenes)} fps={FPS} width={1920} height={1080} />
     <Composition id="Gold" component={Takar} defaultProps={{ scenes: goldScenes }} durationInFrames={total(goldScenes)} fps={FPS} width={1920} height={1080} />
+    <Composition id="Chain" component={Takar} defaultProps={{ scenes: chainScenes }} durationInFrames={total(chainScenes)} fps={FPS} width={1920} height={1080} />
   </>
 ));

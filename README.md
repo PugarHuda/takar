@@ -22,6 +22,17 @@ Built for Telegraph Hackathon Season II, which pays cash prizes. One repo covers
 
 Reviewers: start at [JUDGE.md](JUDGE.md), which opens with what each app does **with and without** a second opinion.
 
+### Season II Part 2 (17 Dec 2026 – 1 Jan 2027)
+
+| Part | Track | Where |
+|---|---|---|
+| Seven chain-read miners (ids 7005–7011): gas, tx lookup, wallet balance, archive state, validator, token supply, pool depth. Native balances and recent account state are **Merkle-proven** (`eth_getProof` from one node, walked in the miner against the state root from another); an invalid proof refuses the answer | Miners, Mission 14 Web3 & DeFi | [`lib/chainminers.mjs`](lib/chainminers.mjs), `api/chain.js`, [`miner/chain/`](miner/chain), live page [chain.html](https://takar-telegraph.vercel.app/chain.html) |
+| Evaluation material from immutable chain facts (past transactions, account state at past blocks) with realistic wrong answers in the same wording as the right ones | Evaluation Pool, ONCHAIN_TX_LOOKUP / ONCHAIN_METRIC_VERIFY | [`scripts/onchain-material.mjs`](scripts/onchain-material.mjs), [`evaluator/data/onchain/`](evaluator/data/onchain) |
+| ONCHAIN_TX_LOOKUP evaluator adapter (lora-v2 on the MiniCheck foundation) | Evaluator Adapters | [`ADAPTER-HANDOFF.md`](ADAPTER-HANDOFF.md), [`evaluator/space/`](evaluator/space) |
+| Telegraph MCP evidence: official server driven over stdio, every JSON-RPC call kept | all tracks | [`scripts/mcp-evidence.mjs`](scripts/mcp-evidence.mjs), [`receipts/mcp/`](receipts/mcp) |
+
+Progress and commands: [PART2.md](PART2.md).
+
 [![test](https://github.com/PugarHuda/takar/actions/workflows/test.yml/badge.svg)](https://github.com/PugarHuda/takar/actions/workflows/test.yml)
 
 > **Network:** Ethereum Sepolia testnet with test USDC. The fleet in `fleet.json` is **simulated**: the units, tasks and limits are illustrative. Every Telegraph purchase, settlement and airport-station reading in this repository is real.

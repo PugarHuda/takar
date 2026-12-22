@@ -13,20 +13,23 @@ const TX = "https://eth-sepolia.blockscout.com/tx/0x78876aca83f2827a587d7dadafe1
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const PAD = 0.8; // must match index.jsx
 
-if (process.argv[2] === "desks") {
-  // One clip per section of desks.html, panned from its heading to its end over the scene's length.
-  const all = JSON.parse(readFileSync("src-desk-scenes.json", "utf8"));
+if (process.argv[2] === "desks" || process.argv[2] === "chain") {
+  // One clip per section of desks.html (or chain.html, whose sections ask the live miners on load),
+  // panned from its heading to its end over the scene's length.
+  const set = process.argv[2] === "chain" ? "chain" : "desk";
+  const page = set === "chain" ? "https://takar-telegraph.vercel.app/chain.html?run" : "https://takar-telegraph.vercel.app/desks.html";
+  const all = JSON.parse(readFileSync(`src-${set}-scenes.json`, "utf8"));
   const scenes = all.filter((s) => s.clip);
   const b = await chromium.launch({ executablePath: CHROME, headless: true });
   mkdirSync("rec", { recursive: true });
   for (const s of scenes) {
-    const id = s.clip.replace(/^desk-|\.webm$/g, "");
+    const id = s.clip.replace(/^(desk|chain)-|\.webm$/g, "");
     const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: "rec", size: { width: 1280, height: 720 } } });
     const t0 = Date.now();
     const p = await ctx.newPage();
     const ms = (s.voSec + PAD + 1.5) * 1000;
-    await p.goto("https://takar-telegraph.vercel.app/desks.html", { waitUntil: "networkidle" });
-    await p.waitForTimeout(2000);
+    await p.goto(page, { waitUntil: "networkidle" });
+    await p.waitForTimeout(set === "chain" ? 9000 : 2000); // chain.html: let every live answer arrive
     const [top, bottom] = await p.$eval("#" + id, (e) => { const r = e.getBoundingClientRect(); return [r.top + scrollY - 20, r.bottom + scrollY - innerHeight]; });
     await p.evaluate((y) => scrollTo(0, y), top);
     s.from = +((Date.now() - t0) / 1000).toFixed(2); // the clip starts here: loading the page is not part of the scene
@@ -42,7 +45,7 @@ if (process.argv[2] === "desks") {
     console.log(s.clip, (ms / 1000).toFixed(1), "s");
   }
   await b.close();
-  writeFileSync("src-desk-scenes.json", JSON.stringify(all, null, 2) + "\n");
+  writeFileSync(`src-${set}-scenes.json`, JSON.stringify(all, null, 2) + "\n");
 }
 
 if (process.argv[2] === "vo") {

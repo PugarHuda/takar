@@ -110,9 +110,11 @@ diubah supaya kalimat `chosen` lebih jauh dari `truth`.
 Lihat dulu flag yang tersedia: `python -m float_runtime.train_adapter --help`. Untuk 6 GB, mulai dengan:
 ```bash
 python -m float_runtime.train_adapter --intent ONCHAIN_TX_LOOKUP --data pairs.jsonl --out runs/ONCHAIN_TX_LOOKUP \
-  --batch-size 2 --grad-accum 8 --max-length 384 --grad-checkpointing --epochs 3 --lora-rank 8 --seed 42
+  --batch-size 2 --grad-accum 8 --max-length 384 --epochs 3 --lora-rank 8 --seed 42
 ```
-(Nama flag persisnya ikuti `--help`. Input kita pendek: prompt ±250 karakter, truth ±300, jawaban ±250,
+**Penting:** nilai `--max-length` saat train HARUS sama dengan `--max-tokens` saat export (langkah 5), karena node
+memotong input sesuai angka di package. Kalau train 384, export 384; kalau train 512, export 512.
+(Flag di atas sudah dicek dengan `--help` kit commit 702b82c; gradient checkpointing aktif default. Input kita pendek: prompt ±250 karakter, truth ±300, jawaban ±250,
 jadi 384 token cukup. Trainer melaporkan berapa input yang terpotong; idealnya 0.)
 
 - CUDA out of memory → `--batch-size 1 --grad-accum 16`, atau `--max-length 320`.
@@ -126,7 +128,7 @@ atas `length_baseline`. **Simpan file result itu**, karena isinya dipakai sebaga
 
 ```bash
 python tools/minicheck/export_adapter.py --peft runs/ONCHAIN_TX_LOOKUP/adapter \
-  --manifest foundation/foundation.json --class judgment --intent ONCHAIN_TX_LOOKUP --max-tokens 512 \
+  --manifest foundation/foundation.json --class judgment --intent ONCHAIN_TX_LOOKUP --max-tokens 384 \
   --out runs/ONCHAIN_TX_LOOKUP/ONCHAIN_TX_LOOKUP.safetensors
 
 ./adapterbuild lora --intent ONCHAIN_TX_LOOKUP --package runs/ONCHAIN_TX_LOOKUP/ONCHAIN_TX_LOOKUP.safetensors \

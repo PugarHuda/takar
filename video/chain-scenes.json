@@ -1,0 +1,105 @@
+[
+  {
+    "id": "c01",
+    "kind": "title",
+    "title": "Takar on chain",
+    "subtitle": "Telegraph miners that read the chain itself, and prove what they read",
+    "vo": "This is Takar's work for Telegraph Season Two, Part Two. Seven miners that answer on-chain questions from the chain itself, evaluation material built from facts that can never change, and an evaluator adapter trained on the mistakes we watched real miners make."
+  },
+  {
+    "id": "c02",
+    "kind": "card",
+    "title": "Seven chain-read miners",
+    "bullets": [
+      "Gas, transactions, balances, archive state",
+      "Validators, token supply, pool depth",
+      "Every answer names its block and its node",
+      "Can't be established? An error, never a guess",
+      "Registered on Sepolia as miners 7005 to 7011"
+    ],
+    "vo": "The seven miners cover gas prices, transaction lookups, wallet balances, historical account state, validator performance, token supply and liquidity depth. Every answer names the block and the node it was read from. When a value cannot be established, the miner returns an error instead of a guess. They are registered on the Sepolia diamond as miners seven thousand and five to seven thousand and eleven."
+  },
+  {
+    "id": "c03",
+    "kind": "clip",
+    "clip": "chain-tx.webm",
+    "caption": "Transaction lookup · token logs kept apart",
+    "vo": "Here is the transaction lookup, live. Status, sender, recipient, block and value come from the transaction and its receipt. Token transfer logs are listed separately, with a flag for contracts we recognise, because a log's parties are not the transaction's sender and recipient."
+  },
+  {
+    "id": "c04",
+    "kind": "clip",
+    "clip": "chain-balance.webm",
+    "caption": "Wallet balance · Merkle-proven",
+    "vo": "Native balances are proven. The miner fetches an account proof from one node, takes the block's state root from a different node, and walks the Merkle proof itself. If the proof does not hash up to that root, or proves a different balance, the miner refuses to answer."
+  },
+  {
+    "id": "c05",
+    "kind": "clip",
+    "clip": "chain-metric.webm",
+    "caption": "Historical state · archive nodes",
+    "vo": "Historical questions, a balance and nonce at a past block, are read from archive nodes. Public nodes do not serve proofs that far back, so the answer says plainly that it was read, not proven."
+  },
+  {
+    "id": "c06",
+    "kind": "clip",
+    "clip": "chain-depth.webm",
+    "caption": "Pool depth · factory-checked, priced by address",
+    "vo": "Liquidity depth prices a pool's own token balances with Chainlink feeds, matched by contract address rather than by symbol, and only for pools the Uniswap factory confirms. A token that merely calls itself USDC is not priced as USDC."
+  },
+  {
+    "id": "c07",
+    "kind": "card",
+    "title": "What Telegraph MCP showed us",
+    "bullets": [
+      "Official Telegraph MCP, paid asks on Sepolia",
+      "A tx lookup reported token-log parties as from and to",
+      "The real sender was 0x2ae6…, the recipient 0xDef1…",
+      "Every call kept as a JSON-RPC transcript"
+    ],
+    "vo": "We used the official Telegraph MCP server to ask the network real questions, paid from escrow. One transaction lookup the network picked reported a token log's parties as the transaction's sender and recipient. That mistake shaped the rest of the work. Every call is kept as a timestamped transcript in the repository."
+  },
+  {
+    "id": "c08",
+    "kind": "card",
+    "title": "Evaluation pool material",
+    "bullets": [
+      "Real, immutable facts: past transactions and past state",
+      "Six-plus question styles, three answer styles",
+      "Wrong answers miners really give",
+      "Wei for ETH, swapped parties, log parties, wrong block",
+      "Pool and training data split by transaction"
+    ],
+    "vo": "For the evaluation pool we built preference pairs from facts that can never change: historical transactions and account state at past blocks. Each pair has a reference answer, a correct answer in other words, and a wrong answer of a kind miners actually give, such as wei reported as ether, swapped parties, log parties as counterparties, or the wrong block. Pool rows and training rows never share a transaction."
+  },
+  {
+    "id": "c09",
+    "kind": "card",
+    "title": "An adapter for transaction lookups",
+    "bullets": [
+      "LoRA on the shared MiniCheck foundation",
+      "Trained on the same input the node scores",
+      "Word overlap alone picks right only 58% of the time",
+      "Competes where no adapter is live yet"
+    ],
+    "vo": "The evaluator adapter is a LoRA delta on the shared MiniCheck foundation, trained on exactly the input the node scores. A word-overlap shortcut picks the right answer only fifty eight percent of the time on this data, so the adapter has to read the facts. It targets transaction lookups, where no adapter is live yet."
+  },
+  {
+    "id": "c10",
+    "kind": "card",
+    "title": "And the contracts",
+    "bullets": [
+      "Audited the deployed facets at the release commit",
+      "Foundry proof of concept, no live transactions",
+      "One issue reported privately through GitHub"
+    ],
+    "vo": "We also audited the deployed contracts at the release commit, wrote a Foundry proof of concept without touching the live diamond, and reported one issue privately through GitHub's advisory process."
+  },
+  {
+    "id": "c11",
+    "kind": "title",
+    "title": "Read it. Prove it.",
+    "subtitle": "takar-telegraph.vercel.app/chain.html · github.com/PugarHuda/takar",
+    "vo": "Takar on chain. Read from the chain, proven where it can be, and refused where it cannot. Try every miner live on the chain page, and read the code on GitHub."
+  }
+]
