@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2317222B'/%3E%3Crect x='2' y='10' width='12' height='3' fill='%23C9962B'/%3E%3Crect x='7' y='3' width='2' height='7' fill='%23EEF1EF'/%3E%3C/svg%3E">
+<title>Takar chain miners</title>
+<meta name="description" content="Seven Telegraph miners that read the chain itself: gas, transactions, balances, archive state, validators, token supply and pool depth. Balances are proven with Merkle proofs against a state root from a second node.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Takar">
+<meta property="og:title" content="Takar chain miners">
+<meta property="og:description" content="Seven Telegraph miners that read the chain itself. Balances proven with Merkle proofs against a second node's state root.">
+<meta property="og:url" content="https://takar-telegraph.vercel.app/chain.html">
+<meta property="og:image" content="https://takar-telegraph.vercel.app/media/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=optional" rel="stylesheet">
+<style>
+:root { --paper:#EEF1EF; --sheet:#F8FAF9; --ink:#17222B; --muted:#55656F; --rule:#8FA6B5; --rule-soft:#D3DDE2; --accent:#9A6A00; --bad:#B33A2E; --ok:#2E7D4F; --link:#1F5C8A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#121A1F; --sheet:#1B252B; --ink:#E3EAEE; --muted:#9AABB5; --rule:#4F6573; --rule-soft:#2C3A42; --accent:#E0B341; --bad:#E3705F; --ok:#6CC28F; --link:#7FB6E0; } }
+:root[data-theme="dark"] { --paper:#121A1F; --sheet:#1B252B; --ink:#E3EAEE; --muted:#9AABB5; --rule:#4F6573; --rule-soft:#2C3A42; --accent:#E0B341; --bad:#E3705F; --ok:#6CC28F; --link:#7FB6E0; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 1rem/1.55 "Atkinson Hyperlegible", system-ui, sans-serif; }
+a { color:var(--link); text-underline-offset:2px; overflow-wrap:anywhere; }
+.wrap { max-width:1040px; margin:0 auto; padding:0 16px 48px; }
+h1, h2 { font-family:"Barlow Semi Condensed", system-ui, sans-serif; line-height:1.2; }
+h1 { font-size:2.2rem; margin:28px 0 6px; }
+h2 { font-size:1.35rem; margin:18px 0 4px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+h2 small { font:400 .85rem ui-monospace, Consolas, monospace; color:var(--muted); }
+.lede, .note { color:var(--muted); max-width:76ch; }
+section { background:var(--sheet); border:1px solid var(--rule-soft); border-radius:8px; padding:4px 20px 16px; margin-top:16px; }
+form { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+input { flex:1 1 360px; min-width:0; font:400 .9rem ui-monospace, Consolas, monospace; padding:8px 10px; border:1px solid var(--rule); border-radius:6px; background:var(--paper); color:var(--ink); }
+button { font:inherit; font-weight:700; padding:8px 14px; border:1px solid var(--rule); border-radius:6px; background:var(--ink); color:var(--paper); cursor:pointer; }
+.answer { display:grid; grid-template-columns:max-content 1fr; gap:2px 14px; font-size:.92rem; margin:8px 0 0; }
+.answer dt { color:var(--muted); } .answer dd { margin:0; font-family:ui-monospace, Consolas, monospace; overflow-wrap:anywhere; }
+.badge { display:inline-block; font-size:.8rem; font-weight:700; padding:1px 8px; border-radius:999px; border:1px solid currentColor; }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--accent); }
+details { margin-top:6px; font-size:.85rem; } pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.8rem; max-height:320px; overflow:auto; }
+.sitebar { max-width:1040px; margin:0 auto; padding:14px 16px 0; display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+.sitebar nav { display:flex; gap:12px; flex-wrap:wrap; }
+.sitebar a { text-decoration:none; } .sitebar a[aria-current] { font-weight:700; color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="sitebar"><nav aria-label="Main"><a href="./">Takar</a><a href="chain.html" aria-current="page">Chain miners</a><a href="trade.html">Trade Assurance</a><a href="desks.html">Chain desks</a><a href="verify.html">Verify it yourself</a><a href="videos.html">Videos</a><a href="status.html">Status</a><a href="https://github.com/PugarHuda/takar">GitHub</a></nav></div>
+<main class="wrap">
+<h1>Chain miners</h1>
+<p class="lede">Seven Telegraph miners that answer from the chain itself, never from a model or a third-party API. Every answer names the block and the node it was read from; a value that cannot be established is an error, not a guess. Native balances and historical account state are also <strong>proven</strong>: an <code>eth_getProof</code> Merkle proof from one node is checked in the miner against the block's state root from a different node.</p>
+<p class="note">Each box below calls the live miner endpoint (the same URL the Telegraph node calls). Edit the request and press Ask.</p>
+<div id="miners"></div>
+<p class="note">Source: <a href="https://github.com/PugarHuda/takar/blob/main/lib/chainminers.mjs">lib/chainminers.mjs</a>. Registrations on the Sepolia Diamond: <a href="https://github.com/PugarHuda/takar/blob/main/miner/chain/registrations.json">miner/chain/registrations.json</a>.</p>
+</main>
+<script>
+const M = [
+  ["gas", 7008, "GAS_PRICE_GENERAL", "Gas price and the USD cost of a transfer, from the chain's node and Chainlink.", { chain: "base" }],
+  ["tx", 7010, "ONCHAIN_TX_LOOKUP_GENERAL", "Status, sender, recipient, block and value of a transaction. Token Transfer logs are listed apart, so their parties are never mistaken for the transaction's own.", { tx_hash: "0xa63f36f8d2e33943d2e42e1ad92c22b4db72138ab2a8ad702f23a434543f9634", chain: "ethereum" }],
+  ["balance", 7006, "WALLET_BALANCE_CHECK_GENERAL", "Native or ERC-20 balance. Native balances carry a Merkle proof against a second node's state root.", { address: "vitalik.eth", chain: "ethereum" }],
+  ["metric", 7005, "ONCHAIN_METRIC_VERIFY_GENERAL", "Balance (gwei) and nonce at a past block, from archive nodes, proven where a node serves historical proofs.", { address: "0x8C9eAE93c243cEB551Fc0F51d0eC0AB0Fd151c06", block: "18481254", chain: "ethereum" }],
+  ["validator", 7011, "VALIDATOR_PERFORMANCE_VERIFY_GENERAL", "Validator effective balance, status and slashing from the finalized beacon state.", { validator_index: 1228 }],
+  ["supply", 7009, "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL", "Total supply from totalSupply(), or summed across every chain the issuer deploys on.", { token: "PYUSD total supply across all chains" }],
+  ["depth", 7007, "LIQUIDITY_DEPTH_VERIFY_GENERAL", "USD depth of a pool from its own balances priced by Chainlink; pools must be confirmed by the Uniswap v3 factory.", { pool: "WETH/USDC", chain: "base" }],
+];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const KEY = { gas: ["gas_price_gwei", "transfer_fee_usd", "chain", "block"], tx: ["status", "status_basis", "from", "to", "block_number", "value_eth", "token_transfers_total"], balance: ["address", "balance", "token_symbol", "block"], metric: ["balance_gwei", "tx_count", "block"], validator: ["effective_balance_eth", "status", "slashed"], supply: ["total_supply", "token_symbol"], depth: ["liquidity_usd", "pool", "fee_tier", "pool_verified"] };
+document.getElementById("miners").innerHTML = M.map(([q, id, intent, what, ex]) => `
+<section id="${q}"><h2>${esc(intent)} <small>miner ${id} · POST /api/chain/${q}</small></h2>
+<p class="note">${esc(what)}</p>
+<form data-q="${q}"><input aria-label="Request body for ${q}" value='${esc(JSON.stringify(ex))}'><button>Ask</button></form>
+<div class="out" aria-live="polite"></div></section>`).join("");
+const ask = async (f) => {
+  const q = f.dataset.q, out = f.nextElementSibling;
+  out.innerHTML = `<p class="note">Reading the chain…</p>`;
+  try {
+    const body = JSON.parse(f.querySelector("input").value);
+    const t0 = performance.now();
+    const r = await fetch(`/api/chain/${q}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json();
+    const ms = Math.round(performance.now() - t0);
+    if (!r.ok) { out.innerHTML = `<p><span class="badge bad">refused · HTTP ${r.status}</span> ${esc(j.error ?? "")}</p>`; return; }
+    const proof = "proof_verified" in j ? (j.proof_verified ? `<span class="badge ok">Merkle-proven</span>` : `<span class="badge warn">read, not proven</span>`) : "";
+    const rows = (KEY[q] ?? []).filter((k) => j[k] !== undefined).map((k) => `<dt>${esc(k)}</dt><dd>${esc(typeof j[k] === "object" ? JSON.stringify(j[k]) : j[k])}</dd>`).join("");
+    out.innerHTML = `<p>${proof} <span class="note">${ms} ms</span></p><dl class="answer">${rows}<dt>source</dt><dd>${esc(j.source ?? "")}</dd>${j.proof_note ? `<dt>proof</dt><dd>${esc(j.proof_note)}</dd>` : ""}</dl><details><summary>Full answer</summary><pre>${esc(JSON.stringify(j, null, 2))}</pre></details>`;
+  } catch (e) { out.innerHTML = `<p class="bad">${esc(e.message)}</p>`; }
+};
+document.addEventListener("submit", (e) => { if (e.target.dataset.q) { e.preventDefault(); ask(e.target); } });
+if (new URLSearchParams(location.search).has("run")) document.querySelectorAll("form[data-q]").forEach(ask);
+</script>
+<script src="a11y.js" defer></script>
+</body>
+</html>
