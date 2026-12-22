@@ -99,7 +99,9 @@ EOF
 python -m float_runtime.train_adapter --intent ONCHAIN_TX_LOOKUP --data pairs.jsonl --check-data
 ```
 
-`--check-data` harus **PASS**. Perhatikan peringatan "closest to the reference already solves the data".
+`--check-data` harus **PASS**. Data berisi 523 pairs. Cek di laptop (22 Des): aturan "pilih yang token-nya paling mirip
+reference" hanya benar **58%** di set ini (from/to tertukar 29/87, blok salah 30/75, status terbalik 37/76), jadi
+peringatan copy-reference kemungkinan tidak muncul. Hanya "wrong_chain" (74/74) yang bisa ditebak dari kemiripan kata. Perhatikan peringatan "closest to the reference already solves the data".
 Kalau muncul, itu tanda adapter bisa belajar menyalin reference. Laporkan ke Claude, nanti generator
 diubah supaya kalimat `chosen` lebih jauh dari `truth`.
 
