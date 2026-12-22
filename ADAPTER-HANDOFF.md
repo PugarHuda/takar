@@ -64,6 +64,7 @@ echo 'export PATH=/usr/local/go/bin:$PATH' >> ~/.bashrc && source ~/.bashrc
 cd ~
 git clone https://github.com/telegraphprotocol/telegraph-wasm-baseline.git
 cd telegraph-wasm-baseline
+git checkout 702b82c89e62d7811e9764179a8ab7d2333a083a   # sama dengan yang dipakai Space
 python3 -m venv .venv && . .venv/bin/activate
 # PyTorch CUDA dulu, supaya requirements tidak menarik versi CPU:
 pip install --upgrade pip
