@@ -58,11 +58,20 @@ const TX_PROMPTS = [
   (f) => `Check this hash on ${NAME[f.chain]}: ${f.tx_hash}. Was it mined, did it revert, and what were its sender, recipient and native-coin value?`,
   (f) => `For reconciliation, confirm transaction ${f.tx_hash} on ${NAME[f.chain]}: outcome, originating address, destination address, block, and value in whole ${UNIT[f.chain]} (not wei).`,
   (f) => `Explain the status of ${NAME[f.chain]} tx ${f.tx_hash}. I need the block number, both counterparties and the transferred amount.`,
+  (f) => `hey, quick one: is ${f.tx_hash} on ${NAME[f.chain]} done? who's the sender and who received it? and was any ${UNIT[f.chain]} attached?`,
+  (f) => `Return JSON with keys status, from, to, block_number, value for the ${NAME[f.chain]} transaction ${f.tx_hash}.`,
+  (f) => `My wallet shows ${f.tx_hash} as "sent" on ${NAME[f.chain]}. Confirm from the chain itself whether it actually executed, in which block, and between which two addresses.`,
+  (f) => `Compliance check. Chain: ${NAME[f.chain]}. Hash: ${f.tx_hash}. State the receipt outcome, the externally visible sender and recipient of the transaction (not token transfer parties), its block and native value.`,
+  (f) => `Before I credit a customer I need facts on ${f.tx_hash} (${NAME[f.chain]}): did it revert, what block, from which address to which address, and how much native coin moved?`,
+  (f) => `Summarise transaction ${f.tx_hash} on ${NAME[f.chain]} for a block explorer card: outcome, block, from, to, value.`,
 ];
 
+const tt = (f) => (f.token_transfers ?? []).find((x) => x.from.toLowerCase() !== f.from?.toLowerCase() || x.to.toLowerCase() !== f.to?.toLowerCase());
 function txTruth(f) {
+  const lp = tt(f);
+  const logs = f.token_transfers?.length ? ` Its receipt also has ${f.token_transfers.length}${f.token_transfers.length === 8 ? "+" : ""} token Transfer log(s); those parties are not the transaction's sender or recipient${lp ? ` (e.g. ${lp.from} to ${lp.to} on token ${lp.token})` : ""}.` : "";
   const st = f.status === "unknown" ? `status cannot be determined from the receipt (${f.status_basis})` : `status ${f.status}${f.status_basis.startsWith("pre-Byzantium") ? ` (${f.status_basis})` : ""}`;
-  return `Transaction ${f.tx_hash} on ${NAME[f.chain]}: ${st}; included in block ${f.block_number}; from ${f.from}; to ${f.to ?? "none, it created contract"}; value ${fmt(f.value_eth)} ${UNIT[f.chain]}${f.value_eth === 0 ? " (no native value; any token movement is in the logs)" : ""}.`;
+  return `Transaction ${f.tx_hash} on ${NAME[f.chain]}: ${st}; included in block ${f.block_number}; from ${f.from}; to ${f.to ?? "none, it created contract"}; value ${fmt(f.value_eth)} ${UNIT[f.chain]}${f.value_eth === 0 ? " (no native value; any token movement is in the logs)" : ""}.${logs}`;
 }
 function txChosen(f) {
   const st = f.status === "unknown" ? "Its outcome is not recorded in the receipt (pre-Byzantium, all gas used), so it cannot be called a success or a failure" : `It ${f.status === "success" ? "succeeded" : "failed (reverted)"}`;
@@ -74,6 +83,8 @@ function txChosen(f) {
 }
 // Wrong answers of the kinds miners give. Each returns null when it would not differ from the truth.
 const TX_WRONG = [
+  // Seen live through Telegraph MCP on 22 Dec: an answer reported a token log's parties as the tx's from/to.
+  (f) => { const lp = tt(f); return lp ? { kind: "log_party_as_counterparty", text: txChosen({ ...f, from: lp.from, to: lp.to }) } : null; },
   (f) => f.value_eth > 0 ? { kind: "value_in_wei", text: txChosen({ ...f }).replace(`${fmt(f.value_eth)} ${UNIT[f.chain]}`, `${BigInt(Math.round(f.value_eth * 1e18)).toString()} ${UNIT[f.chain]}`) } : null,
   (f) => f.to && f.to !== f.from ? { kind: "from_to_swapped", text: txChosen({ ...f, from: f.to, to: f.from }) } : null,
   (f) => ({ kind: "wrong_block", text: txChosen({ ...f, block_number: f.block_number + pick([1, -1, 10, 100, 1000]) }) }),
