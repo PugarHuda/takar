@@ -38,10 +38,16 @@
     "intents": [
       "GAS_PRICE_GENERAL"
     ],
-    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/509a1292b0d9c002aea9e22ed31025f9bd65f41e/miner/chain/takar-gas.yaml",
-    "yaml_sha256": "0x5ee7a7714742cc50b844b8471bcfd94cf58bd82bb238a22ea93164d74320c6dd",
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/40ed1f2574f2b145935cdb52722e33e4c9c2da93/miner/chain/takar-gas.yaml",
+    "yaml_sha256": "0xbedd702935fdc5cf24400fa3eaf0c7f894cd979f7d9eaacd9956367175e4d4d1",
     "tx": "0x9583075f40f1c97b91af604b732c3d6e0126ef271398b7fb764313325ddd1dea",
-    "at": "2026-12-22T13:49:52.416Z"
+    "at": "2026-12-22T13:49:52.416Z",
+    "updated": [
+      {
+        "tx": "0x933f6b9afad345006746e48741af0d44c7548a471c1027d0232fae068c60ffc2",
+        "at": "2026-12-22T14:12:14.039Z"
+      }
+    ]
   },
   {
     "slug": "takar-supply",
