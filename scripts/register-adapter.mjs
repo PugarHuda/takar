@@ -1,6 +1,7 @@
 // Register the Takar Outcome evaluator adapter on the V2 Diamond (Ethereum Sepolia).
 //
-//   node --env-file=.env scripts/register-adapter.mjs --url <package URL> --runnable <executor URL> [--dry]
+//   node --env-file=.env scripts/register-adapter.mjs --url <package URL> --runnable <executor URL> [--prefix ONCHAIN_TX_LOOKUP --package evaluator/ONCHAIN_TX_LOOKUP.safetensors] [--dry]
+//   (defaults: the Part 1 EVENT_OUTCOME_RESOLUTION adapter)
 //
 // The package URL must serve the exact bytes of evaluator/EVENT_OUTCOME_RESOLUTION.safetensors
 // (pin it to a commit); its keccak256 is the registered hash. The node first sends
@@ -15,10 +16,9 @@ import { ethers } from "ethers";
 
 const DIAMOND = "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b";
 const BOND_TOKEN = "0xcc194e1a843B658526D0D5C431f670028582Ae17"; // test USDC, public mint
-const PREFIX = "EVENT_OUTCOME_RESOLUTION";
-const PKG = "evaluator/EVENT_OUTCOME_RESOLUTION.safetensors";
-
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
+const PREFIX = arg("--prefix") ?? "EVENT_OUTCOME_RESOLUTION";
+const PKG = arg("--package") ?? `evaluator/${PREFIX}.safetensors`;
 const url = arg("--url"), runnable = arg("--runnable");
 if (!url || !runnable) throw new Error("usage: --url <package URL> --runnable <executor URL> [--dry]");
 
@@ -34,7 +34,7 @@ const local = readFileSync(PKG);
 const hosted = Buffer.from(await (await fetch(url)).arrayBuffer());
 const hash = ethers.keccak256(local);
 if (ethers.keccak256(hosted) !== hash) throw new Error(`hosted package differs from ${PKG}`);
-const probe = await fetch(runnable, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ batch: [{ tokens: [50281, 50282] }] }) });
+const probe = await fetch(runnable, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ batch: [{ tokens: [1, 100, 200, 2] }] }) });
 if (probe.status !== 200) throw new Error(`runnable URL answered ${probe.status}: ${(await probe.text()).slice(0, 200)}`);
 console.log(`package ${url}\nkeccak  ${hash}\nrunner  ${runnable}\nfrom    ${wallet.address}`);
 

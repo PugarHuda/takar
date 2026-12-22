@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "takar-archive",
+    "registration_id": 7005,
+    "intents": [
+      "ONCHAIN_METRIC_VERIFY_GENERAL"
+    ],
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/509a1292b0d9c002aea9e22ed31025f9bd65f41e/miner/chain/takar-archive.yaml",
+    "yaml_sha256": "0x909eefd8fea7ead4dba44e421b055705ca71fb19af58168bae610d411a86aba4",
+    "tx": "0xd071ec880caa7da844bdb2671f1f0879b801cb768a28cde37158fe799f118c3b",
+    "at": "2026-12-22T13:49:02.733Z"
+  },
+  {
+    "slug": "takar-balance",
+    "registration_id": 7006,
+    "intents": [
+      "WALLET_BALANCE_CHECK_GENERAL"
+    ],
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/509a1292b0d9c002aea9e22ed31025f9bd65f41e/miner/chain/takar-balance.yaml",
+    "yaml_sha256": "0x747c126b0445fc926fc2025c99bfacba9c7dc2f11b589f2fb308a49300695bc3",
+    "tx": "0x8957a440a0c1e55bc771ff2def964d431e39102016c1e001258f98d4895bf86f",
+    "at": "2026-12-22T13:49:14.873Z"
+  },
+  {
+    "slug": "takar-depth",
+    "registration_id": 7007,
+    "intents": [
+      "LIQUIDITY_DEPTH_VERIFY_GENERAL"
+    ],
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/509a1292b0d9c002aea9e22ed31025f9bd65f41e/miner/chain/takar-depth.yaml",
+    "yaml_sha256": "0x7db0996b1504c6183294f58edb9679db3c625b1ce181216c160435fc30f7eb0b",
+    "tx": "0xc44f6787df519178e843a718759d5dc6041dadfaf267df7bf67d780ee72189a6",
+    "at": "2026-12-22T13:49:39.911Z"
+  },
+  {
+    "slug": "takar-gas",
+    "registration_id": 7008,
+    "intents": [
+      "GAS_PRICE_GENERAL"
+    ],
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/509a1292b0d9c002aea9e22ed31025f9bd65f41e/miner/chain/takar-gas.yaml",
+    "yaml_sha256": "0x5ee7a7714742cc50b844b8471bcfd94cf58bd82bb238a22ea93164d74320c6dd",
+    "tx": "0x9583075f40f1c97b91af604b732c3d6e0126ef271398b7fb764313325ddd1dea",
+    "at": "2026-12-22T13:49:52.416Z"
+  },
+  {
+    "slug": "takar-supply",
+    "registration_id": 7009,
+    "intents": [
+      "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL"
+    ],
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/509a1292b0d9c002aea9e22ed31025f9bd65f41e/miner/chain/takar-supply.yaml",
+    "yaml_sha256": "0xb6f2a17730a218301311cffe9c609bfa37ea3543e3df1100af36f67887c0a332",
+    "tx": "0xfc5450e2dfeb73ca6ef0255f813f56b2af941c730e0782114ae0eb8a816a568b",
+    "at": "2026-12-22T13:50:04.458Z"
+  },
+  {
+    "slug": "takar-tx",
+    "registration_id": 7010,
+    "intents": [
+      "ONCHAIN_TX_LOOKUP_GENERAL"
+    ],
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/509a1292b0d9c002aea9e22ed31025f9bd65f41e/miner/chain/takar-tx.yaml",
+    "yaml_sha256": "0x9b3b81d57058dff9c09ef8fad878f66f5b26e781c73fc617970d8ac1ae82be22",
+    "tx": "0x39b1a676ef2b547362891dce812c2feb52f33150ce85c3d410975a190fb2306e",
+    "at": "2026-12-22T13:50:16.406Z"
+  },
+  {
+    "slug": "takar-validator",
+    "registration_id": 7011,
+    "intents": [
+      "VALIDATOR_PERFORMANCE_VERIFY_GENERAL"
+    ],
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/509a1292b0d9c002aea9e22ed31025f9bd65f41e/miner/chain/takar-validator.yaml",
+    "yaml_sha256": "0x15dd4234a5ba44090400039cc881fdb2af6cc691be4e1dbb3e2aebe2a5e45155",
+    "tx": "0x07a2a6e26e754531003af2b914e87ca952d929fb302be66d2a749eb38bf17fff",
+    "at": "2026-12-22T13:50:28.498Z"
+  }
+]

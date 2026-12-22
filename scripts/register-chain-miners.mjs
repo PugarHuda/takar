@@ -28,6 +28,7 @@ const diamond = new ethers.Contract(DIAMOND, [
   "function isCanonicalIntent(string) view returns (bool)",
   "function minerBondOf(address) view returns (uint256,uint256,uint256)",
   "function quoteMinerBond(uint256) view returns (uint256,uint256)",
+  "event MinerRegistered(uint256 indexed registrationId, address indexed miner, string yamlUrl, bytes32 yamlHash, address feeAddress, uint256 minPriceUsdc, string[] supportedIntents)",
 ], wallet);
 const usdc = new ethers.Contract(USDC, ["function approve(address,uint256) returns (bool)", "function allowance(address,address) view returns (uint256)"], wallet);
 
@@ -72,7 +73,13 @@ for (const f of files) {
   const tx = await diamond.registerMiner(...args);
   const rc = await tx.wait();
   if (rc.status !== 1) throw new Error(`${slug}: registerMiner reverted ${tx.hash}`);
-  done.push({ slug, registration_id: Number(id), intents, yaml_url: url, yaml_sha256: hash, tx: tx.hash, at: new Date().toISOString() });
+  // The id is taken from this transaction's own event (the simulated id can move if someone registers in between),
+  // and the event must name our wallet and the YAML hash we committed.
+  const ev = rc.logs.filter((l) => l.address.toLowerCase() === DIAMOND.toLowerCase()).map((l) => { try { return diamond.interface.parseLog(l); } catch { return null; } }).find((e) => e?.name === "MinerRegistered");
+  if (!ev || ev.args.miner.toLowerCase() !== wallet.address.toLowerCase() || ev.args.yamlHash !== hash) throw new Error(`${slug}: no matching MinerRegistered event in ${tx.hash}`);
+  const realId = Number(ev.args.registrationId);
+  if (realId !== Number(id)) console.log(`  note: simulated id ${id}, registered as ${realId}`);
+  done.push({ slug, registration_id: realId, intents, yaml_url: url, yaml_sha256: hash, tx: tx.hash, at: new Date().toISOString() });
   writeFileSync(OUT, JSON.stringify(done, null, 2) + "\n");
-  console.log(`  registered  https://sepolia.etherscan.io/tx/${tx.hash}`);
+  console.log(`  registered id ${realId}  https://sepolia.etherscan.io/tx/${tx.hash}`);
 }
