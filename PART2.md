@@ -19,10 +19,18 @@
 - ONCHAIN_TX_LOOKUP has no live adapter (others do), so it competes against the foundation alone.
 - Steps: ADAPTER-HANDOFF.md. Executor Space: evaluator/space/. Register: scripts/register-adapter.mjs --prefix ONCHAIN_TX_LOOKUP.
 
+## Telegraph MCP evidence (required on every track; 2+ UTC dates)
+- scripts/mcp-evidence.mjs drives the official server (v2.4.4, wallet mode, escrow) over stdio; transcripts in receipts/mcp/<date>.jsonl.
+- Day 1, 22 Dec UTC: telegraph_account, 3 paid asks (ONCHAIN_TX_LOOKUP, GAS_PRICE base, ONCHAIN_METRIC_VERIFY), $0.01 each.
+  Finding: the tx-lookup answer picked (ChainWire 5404) reported the token-log parties as from/to instead of
+  the tx sender/recipient (0x2ae6…→0xdef1…), the error class the ONCHAIN_TX_LOOKUP adapter is trained to reject.
+- Day 2: repeat on another UTC date (23 Dec or later), incl. telegraph_ask_miner to takar-tx once 7010 is indexed.
+
+## Security
+- Reported privately 22 Dec (details kept out of this public repo until maintainers reply; local copy in ../audit-private).
+
 ## Submissions
 - scripts/hackathon-submit.mjs (signed API; `list` works, account 0x39D2 has 0 Part 2 entries yet).
 
 ## Still to do
-- Telegraph MCP install + real mission requests on 2+ UTC dates (required, all tracks)
-- Security: audit telegraph-contracts contracts/evm/** @a1c5af2 (agent running), report privately via GitHub advisory
 - Post /progress in Mission 14 discussion (bounties #202), video 2-5 min, submit every entry
