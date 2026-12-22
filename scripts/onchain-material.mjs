@@ -73,24 +73,33 @@ function txTruth(f) {
   const st = f.status === "unknown" ? `status cannot be determined from the receipt (${f.status_basis})` : `status ${f.status}${f.status_basis.startsWith("pre-Byzantium") ? ` (${f.status_basis})` : ""}`;
   return `Transaction ${f.tx_hash} on ${NAME[f.chain]}: ${st}; included in block ${f.block_number}; from ${f.from}; to ${f.to ?? "none, it created contract"}; value ${fmt(f.value_eth)} ${UNIT[f.chain]}${f.value_eth === 0 ? " (no native value; any token movement is in the logs)" : ""}.${logs}`;
 }
-function txChosen(f) {
-  const st = f.status === "unknown" ? "Its outcome is not recorded in the receipt (pre-Byzantium, all gas used), so it cannot be called a success or a failure" : `It ${f.status === "success" ? "succeeded" : "failed (reverted)"}`;
-  return pick([
-    `${st}. Block ${f.block_number}. Sender ${f.from}, recipient ${f.to ?? "none (contract creation)"}. Value moved: ${fmt(f.value_eth)} ${UNIT[f.chain]}.`,
-    `status: ${f.status}\nblock_number: ${f.block_number}\nfrom: ${f.from}\nto: ${f.to ?? "null (contract creation)"}\nvalue: ${fmt(f.value_eth)} ${UNIT[f.chain]}`,
-    `On ${NAME[f.chain]}, ${f.tx_hash.slice(0, 10)}… was mined in block ${f.block_number}. ${st}. It went from ${f.from} to ${f.to ?? "a newly created contract"} carrying ${fmt(f.value_eth)} ${UNIT[f.chain]}.`,
-  ]);
-}
-// Wrong answers of the kinds miners give. Each returns null when it would not differ from the truth.
+// Every answer, right or wrong, is drawn from the same templates; a wrong answer differs only in its facts.
+// (The kit's dataset gate fails a set whose negatives have their own wording: a bag-of-words probe then
+// tells them apart without reading the question.)
+const stText = (f) => f.status === "pending" ? "It is not in a block yet; it is still waiting to be mined"
+  : f.status === "unknown" ? "Its outcome is not recorded in the receipt (pre-Byzantium, all gas used), so it is neither a success nor a failure"
+  : f.status === "success" ? pick(["It succeeded", "It executed successfully", "It went through"]) : pick(["It failed (reverted)", "It reverted", "It did not go through: the receipt shows a revert"]);
+const blk = (f) => f.block_number ?? "none yet";
+const TX_STYLES = [
+  (f) => `${stText(f)}. Block ${blk(f)}. Sender ${f.from}, recipient ${f.to ?? "none (contract creation)"}. Value moved: ${fmt(f.value_eth)} ${UNIT[f.chain]}.`,
+  (f) => `status: ${f.status}\nblock_number: ${blk(f)}\nfrom: ${f.from}\nto: ${f.to ?? "null (contract creation)"}\nvalue: ${fmt(f.value_eth)} ${UNIT[f.chain]}`,
+  (f) => `On ${NAME[f.chain]}, ${f.tx_hash.slice(0, 10)}… is in block ${blk(f)}. ${stText(f)}. It went from ${f.from} to ${f.to ?? "a newly created contract"} carrying ${fmt(f.value_eth)} ${UNIT[f.chain]}.`,
+  (f) => `${NAME[f.chain]} · block ${blk(f)} · ${f.status}\n${f.from} → ${f.to ?? "(new contract)"}\n${fmt(f.value_eth)} ${UNIT[f.chain]}`,
+  (f) => `{"chain":"${f.chain}","status":"${f.status}","block_number":${f.block_number ?? null},"from":"${f.from}","to":${f.to ? `"${f.to}"` : null},"value":"${fmt(f.value_eth)} ${UNIT[f.chain]}"}`,
+  (f) => `${stText(f)} on ${NAME[f.chain]} (block ${blk(f)}). The transaction was sent by ${f.from} to ${f.to ?? "no address (it created a contract)"}, with ${fmt(f.value_eth)} ${UNIT[f.chain]} attached.`,
+];
+const CHAIN_STYLES = [2, 3, 4, 5]; // the styles that name the chain
+function txChosen(f, styles) { return TX_STYLES[styles ? pick(styles) : Math.floor(rnd() * TX_STYLES.length)](f); }
+// Wrong answers of the kinds miners give, in the same styles. Each returns null when it would not differ.
 const TX_WRONG = [
   // Seen live through Telegraph MCP on 22 Dec: an answer reported a token log's parties as the tx's from/to.
   (f) => { const lp = tt(f); return lp ? { kind: "log_party_as_counterparty", text: txChosen({ ...f, from: lp.from, to: lp.to }) } : null; },
-  (f) => f.value_eth > 0 ? { kind: "value_in_wei", text: txChosen({ ...f }).replace(`${fmt(f.value_eth)} ${UNIT[f.chain]}`, `${BigInt(Math.round(f.value_eth * 1e18)).toString()} ${UNIT[f.chain]}`) } : null,
+  (f) => f.value_eth > 0 ? { kind: "value_in_wei", text: txChosen({ ...f, value_eth: Number(BigInt(Math.round(f.value_eth * 1e18))) }) } : null,
   (f) => f.to && f.to !== f.from ? { kind: "from_to_swapped", text: txChosen({ ...f, from: f.to, to: f.from }) } : null,
   (f) => ({ kind: "wrong_block", text: txChosen({ ...f, block_number: f.block_number + pick([1, -1, 10, 100, 1000]) }) }),
   (f) => f.status === "success" ? { kind: "success_called_failed", text: txChosen({ ...f, status: "failed" }) } : f.status === "failed" ? { kind: "failed_called_success", text: txChosen({ ...f, status: "success" }) } : { kind: "pre_byzantium_called_failed", text: txChosen({ ...f, status: "failed" }) },
-  (f) => ({ kind: "still_pending", text: `The transaction ${f.tx_hash.slice(0, 10)}… is still pending in the mempool and has not been included in a block yet.` }),
-  (f) => ({ kind: "wrong_chain", text: `This hash was not found on ${NAME[f.chain]}; it belongs to ${NAME[pick(EVM.filter((c) => c !== f.chain))]}, where it ${f.status === "failed" ? "succeeded" : "reverted"}.` }),
+  (f) => ({ kind: "still_pending", text: txChosen({ ...f, status: "pending", block_number: null }) }),
+  (f) => ({ kind: "wrong_chain", text: txChosen({ ...f, chain: pick(EVM.filter((c) => c !== f.chain)) }, CHAIN_STYLES) }),
   (f) => f.value_eth > 0 ? { kind: "value_off_decimals", text: txChosen({ ...f, value_eth: f.value_eth * pick([1000, 0.001, 1e6]) }) } : { kind: "invented_value", text: txChosen({ ...f, value_eth: +(rnd() * 3).toFixed(4) || 0.5 }) },
 ];
 
@@ -104,17 +113,20 @@ const META_PROMPTS = [
 ];
 const g = (v) => String(Math.round(v * 1e6) / 1e6);
 const metaTruth = (m) => `${m.address} at block ${m.block} on ${NAME[m.chain]}: balance ${g(m.balance_gwei)} gwei (${fmt(m.balance_native)} ${UNIT[m.chain]}); transaction count (nonce) ${m.tx_count}.`;
-const metaChosen = (m) => pick([
-  `balance_gwei: ${g(m.balance_gwei)}\ntx_count: ${m.tx_count}\nblock: ${m.block}\nchain: ${m.chain}`,
-  `At block ${m.block} the address held ${g(m.balance_gwei)} gwei, which is ${fmt(m.balance_native)} ${UNIT[m.chain]}, and had sent ${m.tx_count} transactions.`,
-  `Balance ${g(m.balance_gwei)} gwei; nonce ${m.tx_count} (block ${m.block}, ${NAME[m.chain]}).`,
-]);
+const META_STYLES = [
+  (m) => `balance_gwei: ${g(m.balance_gwei)}\ntx_count: ${m.tx_count}\nblock: ${m.block}\nchain: ${m.chain}`,
+  (m) => `At block ${m.block} the address held ${g(m.balance_gwei)} gwei and had sent ${m.tx_count} transactions.`,
+  (m) => `Balance ${g(m.balance_gwei)} gwei; nonce ${m.tx_count} (block ${m.block}, ${NAME[m.chain]}).`,
+  (m) => `{"block":${m.block},"balance_gwei":${g(m.balance_gwei)},"tx_count":${m.tx_count}}`,
+  (m) => `${NAME[m.chain]} state at block ${m.block}: ${g(m.balance_gwei)} gwei held, nonce ${m.tx_count}.`,
+];
+const metaChosen = (m) => META_STYLES[Math.floor(rnd() * META_STYLES.length)](m);
+// Wrong answers in the same styles: unit slips, another block's values, an off nonce.
 const META_WRONG = [
-  (m) => m.balance_gwei > 0 ? { kind: "eth_reported_as_gwei", text: `balance_gwei: ${fmt(m.balance_native)}\ntx_count: ${m.tx_count}\nblock: ${m.block}` } : null,
-  (m) => m.balance_gwei > 0 ? { kind: "wei_reported_as_gwei", text: `Balance ${BigInt(Math.round(m.balance_gwei)) * 1_000_000_000n} gwei; nonce ${m.tx_count} (block ${m.block}).` } : null,
-  (m) => ({ kind: "current_not_historical", text: `The address currently holds ${g(m.balance_gwei * pick([0.2, 3, 0.5]) + 1e6)} gwei and has a nonce of ${m.tx_count + pick([5, 40, 300])}; historical values are the same as today.` }),
+  (m) => m.balance_gwei > 0 ? { kind: "eth_reported_as_gwei", text: metaChosen({ ...m, balance_gwei: m.balance_native }) } : null,
+  (m) => m.balance_gwei > 0 ? { kind: "wei_reported_as_gwei", text: metaChosen({ ...m, balance_gwei: m.balance_gwei * 1e9 }) } : null,
+  (m) => ({ kind: "current_not_historical", text: metaChosen({ ...m, balance_gwei: m.balance_gwei * pick([0.2, 3, 0.5]) + 1e6, tx_count: m.tx_count + pick([5, 40, 300]) }) }),
   (m) => ({ kind: "nonce_off", text: metaChosen({ ...m, tx_count: Math.max(0, m.tx_count + pick([1, -1, 10])) || m.tx_count + 1 }) }),
-  (m) => ({ kind: "refused_archive", text: `Historical balances before the latest block are not available on ${NAME[m.chain]}; only the current state can be queried.` }),
 ];
 
 async function metaFacts(target, txs) {
