@@ -36,6 +36,22 @@ endpoints:
             type: string
             intents: ["*"]
             description: "Network: ethereum, base, arbitrum, optimism, polygon or bnb (chain names and ids such as 'Arbitrum One' or 8453 are accepted)."
+input_schema:
+  type: object
+  required: [chain]
+  properties:
+    chain:
+      type: string
+      description: "Network: ethereum, base, arbitrum, optimism, polygon or bnb (chain names and ids such as 'Arbitrum One' or 8453 are accepted)."
+output_schema:
+  type: object
+  properties:
+    chain: { type: "string" }
+    gas_price_gwei: { type: "number" }
+    transfer_fee_usd: { type: "number" }
+    as_of: { type: "string" }
+    source: { type: string, description: "The node the value was read from and the block." }
+    error: { type: string, description: "Present instead of an answer when the value cannot be established." }
 intent_mapping:
   GAS_PRICE_GENERAL:
     endpoint: /gas

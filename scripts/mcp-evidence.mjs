@@ -4,7 +4,7 @@
 //   node --env-file=.env scripts/mcp-evidence.mjs tools                       # list tools
 //   node --env-file=.env scripts/mcp-evidence.mjs call <tool> '<json args>'   # one call
 //
-// Wallet mode: TELEGRAPH_PRIVATE_KEY is taken from AGENT_PRIVATE_KEY for the child process only; it is
+// Wallet mode (testnet wallet 0x39D2): TELEGRAPH_PRIVATE_KEY is taken from AGENT_PRIVATE_KEY for the child process only; it is
 // never written to the transcript. Transcripts go to receipts/mcp/<UTC date>.jsonl (appended).
 import { spawn } from "node:child_process";
 import { appendFileSync, mkdirSync } from "node:fs";
@@ -12,11 +12,22 @@ import { appendFileSync, mkdirSync } from "node:fs";
 const [cmd, tool, rawArgs] = process.argv.slice(2);
 const day = new Date().toISOString().slice(0, 10);
 mkdirSync("receipts/mcp", { recursive: true });
-const log = (dir, msg) => appendFileSync(`receipts/mcp/${day}.jsonl`, JSON.stringify({ at: new Date().toISOString(), dir, msg }) + "\n");
+const KEY = process.env.TELEGRAPH_PRIVATE_KEY ?? process.env.AGENT_PRIVATE_KEY;
+const SECRETS = [KEY, KEY?.replace(/^0x/, "")].filter((v) => v && v.length > 16);
+// Transcripts are committed as evidence: redact, and refuse to write if a secret would still be in them.
+const log = (dir, msg) => {
+  let line = JSON.stringify({ at: new Date().toISOString(), dir, msg });
+  for (const v of SECRETS) line = line.split(v).join("[redacted]");
+  if (SECRETS.some((v) => line.toLowerCase().includes(v.toLowerCase()))) throw new Error("secret in transcript, not written");
+  appendFileSync(`receipts/mcp/${day}.jsonl`, line + "\n");
+};
+const PINNED = "@telegraphprotocol/telegraph-protocol-mcp@2.4.4"; // bump deliberately after reading the release
 
-const child = spawn("npx", ["-y", "@telegraphprotocol/telegraph-protocol-mcp@latest"], {
+// Only what npx needs plus the wallet key (a testnet-only wallet); the rest of .env stays out of the child.
+const pass = ["PATH", "Path", "PATHEXT", "SystemRoot", "ComSpec", "TEMP", "TMP", "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "TELEGRAPH_NODE"];
+const child = spawn("npx", ["-y", PINNED], {
   shell: process.platform === "win32",
-  env: { ...process.env, TELEGRAPH_PRIVATE_KEY: process.env.TELEGRAPH_PRIVATE_KEY ?? process.env.AGENT_PRIVATE_KEY },
+  env: { ...Object.fromEntries(pass.filter((k) => process.env[k]).map((k) => [k, process.env[k]])), TELEGRAPH_PRIVATE_KEY: KEY },
   stdio: ["pipe", "pipe", "inherit"],
 });
 let buf = "", next = 1;

@@ -48,6 +48,32 @@ endpoints:
             type: string
             intents: ["*"]
             description: "balance, tx_count, or empty for both."
+input_schema:
+  type: object
+  required: [address, block, chain]
+  properties:
+    address:
+      type: string
+      description: "0x address."
+    block:
+      type: string
+      description: "Block number, for example 23000000."
+    chain:
+      type: string
+      description: "Network: ethereum, arbitrum, polygon or base."
+    metric:
+      type: string
+      description: "balance, tx_count, or empty for both."
+output_schema:
+  type: object
+  properties:
+    balance_gwei: { type: "number" }
+    address: { type: "string" }
+    block: { type: "integer" }
+    chain: { type: "string" }
+    tx_count: { type: "integer" }
+    source: { type: string, description: "The node the value was read from and the block." }
+    error: { type: string, description: "Present instead of an answer when the value cannot be established." }
 intent_mapping:
   ONCHAIN_METRIC_VERIFY_GENERAL:
     endpoint: /metric

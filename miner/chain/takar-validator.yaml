@@ -36,6 +36,19 @@ endpoints:
             type: integer
             intents: ["*"]
             description: "Beacon chain validator index, for example 1228."
+input_schema:
+  type: object
+  required: [validator_index]
+  properties:
+    validator_index:
+      type: integer
+      description: "Beacon chain validator index, for example 1228."
+output_schema:
+  type: object
+  properties:
+    effective_balance: { type: "number" }
+    source: { type: string, description: "The node the value was read from and the block." }
+    error: { type: string, description: "Present instead of an answer when the value cannot be established." }
 intent_mapping:
   VALIDATOR_PERFORMANCE_VERIFY_GENERAL:
     endpoint: /validator

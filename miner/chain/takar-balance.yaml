@@ -45,6 +45,29 @@ endpoints:
             type: string
             intents: ["*"]
             description: "Token symbol (USDC, USDT, WETH, ...) or contract address. Empty or the native symbol for the native coin."
+input_schema:
+  type: object
+  required: [address, chain]
+  properties:
+    address:
+      type: string
+      description: "0x address or ENS name (for example vitalik.eth)."
+    chain:
+      type: string
+      description: "Network: ethereum, base, arbitrum, optimism, polygon or bnb."
+    token:
+      type: string
+      description: "Token symbol (USDC, USDT, WETH, ...) or contract address. Empty or the native symbol for the native coin."
+output_schema:
+  type: object
+  properties:
+    address: { type: "string" }
+    chain: { type: "string" }
+    balance: { type: "number" }
+    token_symbol: { type: "string" }
+    as_of: { type: "string" }
+    source: { type: string, description: "The node the value was read from and the block." }
+    error: { type: string, description: "Present instead of an answer when the value cannot be established." }
 intent_mapping:
   WALLET_BALANCE_CHECK_GENERAL:
     endpoint: /balance

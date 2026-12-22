@@ -47,6 +47,28 @@ const q = (s) => JSON.stringify(s); // YAML accepts JSON strings
 const fold = (s, ind) => `>-\n${s.match(/.{1,78}(\s|$)/g).map((l) => ind + l.trim()).join("\n")}`;
 const params = (group, ps, ind) => Object.keys(ps ?? {}).length ? `${ind}${group}:\n` + Object.entries(ps).map(([n, [t, d]]) => `${ind}  - name: ${n}\n${ind}    type: ${t}\n${ind}    intents: ["*"]\n${ind}    description: ${q(d)}`).join("\n") + "\n" : "";
 
+// Answer field types as the API returns them (checked against production 22 Dec). `to` is null for a
+// contract creation.
+const OUT_TYPE = { chain: "string", as_of: "string", tx_hash: "string", status: "string", from: "string", to: ["string", "null"], address: "string", token_symbol: "string", block_number: "integer", block: "integer", tx_count: "integer" };
+const outType = (f) => OUT_TYPE[f] ?? "number";
+// The node now requires input_schema and output_schema at the top level (rejection of 7005-7011:
+// "(root): input_schema is required ... output_schema is required"), although the docs still call them optional.
+const schemas = (m) => {
+  const props = (ps) => Object.entries(ps ?? {}).map(([n, [t, d]]) => `    ${n}:\n      type: ${t}\n      description: ${q(d)}`);
+  return `input_schema:
+  type: object
+  required: [${Object.keys(m.required).join(", ")}]
+  properties:
+${[...props(m.required), ...props(m.optional)].join("\n")}
+output_schema:
+  type: object
+  properties:
+${Object.keys(m.output).map((f) => `    ${f}: { type: ${JSON.stringify(outType(f))} }`).join("\n")}
+    source: { type: string, description: "The node the value was read from and the block." }
+    error: { type: string, description: "Present instead of an answer when the value cannot be established." }
+`;
+};
+
 export function yaml(m) {
   const all = { ...m.required, ...m.optional };
   return `version: "1"
@@ -72,7 +94,7 @@ endpoints:
     intents: [${m.intent}]
     params:
       body:
-${params("required", m.required, "        ")}${params("optional", m.optional, "        ")}intent_mapping:
+${params("required", m.required, "        ")}${params("optional", m.optional, "        ")}${schemas(m)}intent_mapping:
   ${m.intent}:
     endpoint: /${m.q}
     input:

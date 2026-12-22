@@ -42,6 +42,27 @@ endpoints:
             type: string
             intents: ["*"]
             description: "Network the transaction is on: ethereum, base, arbitrum, optimism, polygon or bnb. Omit to search all six."
+input_schema:
+  type: object
+  required: [tx_hash]
+  properties:
+    tx_hash:
+      type: string
+      description: "The 0x-prefixed 32-byte transaction hash."
+    chain:
+      type: string
+      description: "Network the transaction is on: ethereum, base, arbitrum, optimism, polygon or bnb. Omit to search all six."
+output_schema:
+  type: object
+  properties:
+    tx_hash: { type: "string" }
+    status: { type: "string" }
+    from: { type: "string" }
+    to: { type: ["string","null"] }
+    block_number: { type: "integer" }
+    value_eth: { type: "number" }
+    source: { type: string, description: "The node the value was read from and the block." }
+    error: { type: string, description: "Present instead of an answer when the value cannot be established." }
 intent_mapping:
   ONCHAIN_TX_LOOKUP_GENERAL:
     endpoint: /tx

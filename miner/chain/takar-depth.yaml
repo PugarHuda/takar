@@ -42,6 +42,22 @@ endpoints:
             type: string
             intents: ["*"]
             description: "Network: ethereum, base, arbitrum, optimism, polygon or bnb. Default ethereum."
+input_schema:
+  type: object
+  required: [pool]
+  properties:
+    pool:
+      type: string
+      description: "Pool contract address, or a pair such as 'WETH/USDC' or 'WETH/USDC 0.05%'."
+    chain:
+      type: string
+      description: "Network: ethereum, base, arbitrum, optimism, polygon or bnb. Default ethereum."
+output_schema:
+  type: object
+  properties:
+    liquidity_usd: { type: "number" }
+    source: { type: string, description: "The node the value was read from and the block." }
+    error: { type: string, description: "Present instead of an answer when the value cannot be established." }
 intent_mapping:
   LIQUIDITY_DEPTH_VERIFY_GENERAL:
     endpoint: /depth

@@ -1,6 +1,9 @@
 // Register the Takar chain miners (miner/chain/*.yaml) on the V2 Diamond, one registration each.
 //
 //   node --env-file=.env scripts/register-chain-miners.mjs --commit <sha> [--dry] [--only takar-gas,...]
+//   node --env-file=.env scripts/register-chain-miners.mjs --commit <sha> --update [--dry]
+//     --update: point the miners already in registrations.json at the YAMLs of <sha> with updateMiner()
+//     (same registration id; the bond is unchanged while the intent count is). Used after the node rejects a YAML.
 //
 // Each YAML is served from raw.githubusercontent.com pinned to <sha>, so its bytes cannot change
 // and the SHA-256 committed on chain stays true; the hosted bytes must equal `git show <sha>:path`.
@@ -20,11 +23,13 @@ const commit = arg("--commit");
 if (!/^[0-9a-f]{40}$/.test(commit ?? "")) throw new Error("--commit <full 40-char sha> is required");
 const only = arg("--only")?.split(",");
 const dry = process.argv.includes("--dry");
+const update = process.argv.includes("--update");
 
 const provider = new ethers.JsonRpcProvider(process.env.RPC ?? "https://ethereum-sepolia-rpc.publicnode.com", 11155111);
 const wallet = new ethers.Wallet(process.env.AGENT_PRIVATE_KEY, provider);
 const diamond = new ethers.Contract(DIAMOND, [
   "function registerMiner(string,bytes32,address,uint256,string[]) returns (uint256)",
+  "function updateMiner(uint256,string,bytes32,address,uint256,string[]) returns (uint256)",
   "function isCanonicalIntent(string) view returns (bool)",
   "function minerBondOf(address) view returns (uint256,uint256,uint256)",
   "function quoteMinerBond(uint256) view returns (uint256,uint256)",
@@ -38,7 +43,7 @@ console.log(`from ${wallet.address}  commit ${commit}  ${dry ? "(dry run)" : ""}
 
 // The simulation reads the allowance on chain, so even a dry run needs it: approve, once, what the
 // whole batch's bond is short of (one intent per file), plus a margin for rounding.
-{
+if (!update) {
   const [n, coveredUsd] = await diamond.minerBondOf(wallet.address);
   const [needUsd] = await diamond.quoteMinerBond(n + BigInt(files.length));
   const short = needUsd > coveredUsd ? needUsd - coveredUsd + 100_000n : 0n;
@@ -51,7 +56,8 @@ console.log(`from ${wallet.address}  commit ${commit}  ${dry ? "(dry run)" : ""}
 
 for (const f of files) {
   const slug = f.replace(/\.yaml$/, "");
-  if (done.some((d) => d.slug === slug && d.registration_id)) { console.log(`skip ${slug}: already registered as ${done.find((d) => d.slug === slug).registration_id}`); continue; }
+  const prev = done.find((d) => d.slug === slug && d.registration_id);
+  if (prev && !update) { console.log(`skip ${slug}: already registered as ${done.find((d) => d.slug === slug).registration_id}`); continue; }
   const path = `miner/chain/${f}`;
   const committed = execFileSync("git", ["show", `${commit}:${path}`]);
   const url = `https://raw.githubusercontent.com/PugarHuda/takar/${commit}/${path}`;
@@ -63,6 +69,21 @@ for (const f of files) {
   const intents = [...committed.toString("utf8").matchAll(/^ {4}intents: \[([A-Z0-9_, ]+)\]/gm)].flatMap((m) => m[1].split(",").map((s) => s.trim()));
   for (const i of intents) if (!(await diamond.isCanonicalIntent(i))) throw new Error(`${slug}: ${i} is not canonical`);
 
+  if (update) {
+    if (!prev) { console.log(`skip ${slug}: not registered yet (run without --update)`); continue; }
+    if (prev.yaml_sha256 === hash) { console.log(`skip ${slug}: ${prev.registration_id} already on this YAML`); continue; }
+    const uargs = [prev.registration_id, url, hash, wallet.address, MIN_PRICE, intents];
+    await diamond.updateMiner.staticCall(...uargs).catch((e) => { throw new Error(`${slug}: update dry run reverted: ${e.shortMessage ?? e.message}`); });
+    console.log(`${slug.padEnd(16)} update ${prev.registration_id} -> ${commit.slice(0, 7)}${dry ? " (simulated)" : ""}`);
+    if (dry) continue;
+    const tx = await diamond.updateMiner(...uargs);
+    const rc = await tx.wait();
+    if (rc.status !== 1) throw new Error(`${slug}: updateMiner reverted ${tx.hash}`);
+    Object.assign(prev, { yaml_url: url, yaml_sha256: hash, updated: [...(prev.updated ?? []), { tx: tx.hash, at: new Date().toISOString() }] });
+    writeFileSync(OUT, JSON.stringify(done, null, 2) + "\n");
+    console.log(`  updated  https://sepolia.etherscan.io/tx/${tx.hash}`);
+    continue;
+  }
   const [n, coveredUsd] = await diamond.minerBondOf(wallet.address);
   const [needUsd] = await diamond.quoteMinerBond(n + BigInt(intents.length));
   const short = needUsd > coveredUsd ? needUsd - coveredUsd : 0n;
