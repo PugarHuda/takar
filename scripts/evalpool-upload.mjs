@@ -2,8 +2,9 @@
 //
 //   node --env-file=.env scripts/evalpool-upload.mjs <file.jsonl> [--dry] [--limit N]
 //
-// Every row is also signed on its own (provenance.source_signer/source_signature over 0x + row hash),
-// which makes it "verified" provenance rather than "attested". The row hash follows the node's rule:
+// Every row is also signed on its own (provenance.source_signer/source_signature over 0x + row hash), as the
+// docs describe for "verified" provenance. Observed 22 Dec: the node still classes these rows "attested" (tried
+// string/bytes signing, lowercase signer, v 0/1, another source_kind); the hash itself matches /mine. Rule:
 // Keccak-256 of compact JSON {prompt, chosen, rejected[, truth]}, each text NFC-normalised, whitespace
 // runs collapsed, ends trimmed, and escaped like Go's encoding/json (<, >, & as \u003c, \u003e, \u0026).
 // Fields starting with "_" (local notes) are stripped before upload.

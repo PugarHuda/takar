@@ -11,7 +11,7 @@
 ## Track 3 Eval pool — uploaded 22 Dec, all accepted
 - Generator: scripts/onchain-material.mjs (historical tx outcomes and account state at past blocks, read with
   lib/chainminers.mjs; rotating realistic wrong answers). Pool/train split by tx-hash parity.
-- Upload: scripts/evalpool-upload.mjs (each row personal_signed over 0x+row_hash → verified provenance).
+- Upload: scripts/evalpool-upload.mjs (each row personal_signed over 0x+row_hash; node classes them attested).
 - ONCHAIN_TX_LOOKUP_GENERAL 126/126 accepted, ONCHAIN_METRIC_VERIFY_GENERAL 96/96 accepted
   (material check pending on most). Status: /api/evalpool/status?intent_id=…
 
