@@ -14,7 +14,6 @@
       "Gas, transactions, balances, archive state",
       "Validators, token supply, pool depth",
       "Every answer names its block and its node",
-      "Can't be established? An error, never a guess",
       "Registered on Sepolia as miners 7005 to 7011"
     ],
     "vo": "The seven miners cover gas prices, transaction lookups, wallet balances, historical account state, validator performance, token supply and liquidity depth. Every answer names the block and the node it was read from. When a value cannot be established, the miner returns an error instead of a guess. They are registered on the Sepolia diamond as miners seven thousand and five to seven thousand and eleven."
@@ -65,12 +64,11 @@
     "title": "Evaluation pool material",
     "bullets": [
       "Real, immutable facts: past transactions and past state",
-      "Six-plus question styles, three answer styles",
-      "Wrong answers miners really give",
-      "Wei for ETH, swapped parties, log parties, wrong block",
-      "Pool and training data split by transaction"
+      "Wrong answers miners really give: wei for ETH, swapped or log parties, wrong block",
+      "Right and wrong answers share one set of templates",
+      "Pool and training data never share a fact"
     ],
-    "vo": "For the evaluation pool we built preference pairs from facts that can never change: historical transactions and account state at past blocks. Each pair has a reference answer, a correct answer in other words, and a wrong answer of a kind miners actually give, such as wei reported as ether, swapped parties, log parties as counterparties, or the wrong block. Pool rows and training rows never share a transaction."
+    "vo": "For the evaluation pool we built preference pairs from facts that can never change: historical transactions and account state at past blocks. Each pair has a reference answer, a correct answer in other words, and a wrong answer of a kind miners actually give, such as wei reported as ether, swapped parties, log parties as counterparties, or the wrong block. Right and wrong answers are written from the same templates, so only the facts tell them apart, and pool rows and training rows never share a fact."
   },
   {
     "id": "c09",
@@ -79,10 +77,10 @@
     "bullets": [
       "LoRA on the shared MiniCheck foundation",
       "Trained on the same input the node scores",
-      "Word overlap alone picks right only 58% of the time",
+      "Passes the kit dataset gate: no style gives wrong answers away",
       "Competes where no adapter is live yet"
     ],
-    "vo": "The evaluator adapter is a LoRA delta on the shared MiniCheck foundation, trained on exactly the input the node scores. A word-overlap shortcut picks the right answer only fifty eight percent of the time on this data, so the adapter has to read the facts. It targets transaction lookups, where no adapter is live yet."
+    "vo": "The evaluator adapter is a LoRA delta on the shared MiniCheck foundation, trained on exactly the input the node scores. The training data passes the Telegraph kit's own dataset gate: no surface style gives the wrong answers away, so the adapter has to read the facts. It targets transaction lookups, where no adapter is live yet."
   },
   {
     "id": "c10",

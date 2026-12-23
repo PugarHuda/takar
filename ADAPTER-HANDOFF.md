@@ -99,11 +99,11 @@ EOF
 python -m float_runtime.train_adapter --intent ONCHAIN_TX_LOOKUP --data pairs.jsonl --check-data
 ```
 
-`--check-data` harus **PASS**. Data berisi 523 pairs. Cek di laptop (22 Des): aturan "pilih yang token-nya paling mirip
-reference" hanya benar **58%** di set ini (from/to tertukar 29/87, blok salah 30/75, status terbalik 37/76), jadi
-peringatan copy-reference kemungkinan tidak muncul. Hanya "wrong_chain" (74/74) yang bisa ditebak dari kemiripan kata. Perhatikan peringatan "closest to the reference already solves the data".
-Kalau muncul, itu tanda adapter bisa belajar menyalin reference. Laporkan ke Claude, nanti generator
-diubah supaya kalimat `chosen` lebih jauh dari `truth`.
+`--check-data` harus **PASS**. Sudah dicek di WSL laptop dengan kit yang sama (23 Des, 518 pairs): **PASS**,
+surface probe 62,2% (batas 65%), reference overlap 69,8% (50% = reference tidak membantu), held-out leak 0%.
+Versi data sebelumnya gagal (probe 76,8%) karena jawaban salah punya kalimat khas sendiri; sekarang semua jawaban,
+benar maupun salah, memakai template yang sama dan hanya faktanya yang berbeda. Kalau di PC hasilnya **FAIL**,
+jangan pakai `--skip-dataset-gate`: kirim output-nya ke Claude, generator yang diperbaiki.
 
 ## 4. Train (6 GB VRAM)
 
