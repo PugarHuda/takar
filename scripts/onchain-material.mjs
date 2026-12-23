@@ -24,7 +24,9 @@ const fmt = (v) => (v === 0 ? "0" : v < 1e-6 ? v.toExponential(4) : String(+v.to
 
 // Blocks to sample per chain: a spread of eras, so old receipts, contract creations and L2s all appear.
 async function sampleBlocks(chain, k) {
-  const head = await provider(chain).getBlockNumber();
+  // ponytail: a chain whose node times out is skipped for this run, not retried.
+  const head = await provider(chain).getBlockNumber().catch((e) => { console.error(`${chain}: head unreadable (${e.shortMessage ?? e.message}), skipped`); return null; });
+  if (head == null) return [];
   const lo = chain === "ethereum" ? 46_000 : 1_000;
   return Array.from({ length: k }, () => Math.floor(lo + (head - 1000 - lo) * rnd() ** (chain === "ethereum" ? 0.6 : 1)));
 }
