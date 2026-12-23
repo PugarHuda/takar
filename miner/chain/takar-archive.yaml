@@ -6,10 +6,11 @@ name: "Takar Archive Metric (chain read)"
 description: >-
   An address's native balance (in gwei) and transaction count (nonce) at a
   stated past block on Ethereum, Arbitrum, Polygon or Base, read from an archive
-  node. Read from the chain itself at one block (or the finalized beacon state),
-  never from a model or a third-party API; every answer names the block and the
-  node it was read from. A value that cannot be established is an error (HTTP
-  400/422/503), never a guess.
+  node. Every value is read from the chain itself at one block (or the finalized
+  beacon state), never from a model or a third-party data API (only the contract
+  address of a token symbol we do not list comes from a token list); every
+  answer names the block and the node it was read from. A value that cannot be
+  established is an error (HTTP 400/422/503), never a guess.
 base_url: https://takar-telegraph.vercel.app
 rate_limit_per_sec: 5
 cache_ttl_sec: 3600
@@ -34,7 +35,7 @@ endpoints:
           - name: address
             type: string
             intents: ["*"]
-            description: "0x address."
+            description: "0x address or ENS name (for example vitalik.eth)."
           - name: block
             type: string
             intents: ["*"]
@@ -54,7 +55,7 @@ input_schema:
   properties:
     address:
       type: string
-      description: "0x address."
+      description: "0x address or ENS name (for example vitalik.eth)."
     block:
       type: string
       description: "Block number, for example 23000000."

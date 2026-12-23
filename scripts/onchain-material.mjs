@@ -43,8 +43,9 @@ async function txFacts(target) {
       const hashes = (blk?.transactions ?? []).filter(inSplit);
       if (!hashes.length) continue;
       const h = pick(hashes);
-      const f = await tx({ tx_hash: h, chain }).catch(() => null);
-      if (!f || f.status === "pending") continue;
+      const r = await tx({ tx_hash: h, chain }).catch(() => null);
+      if (!r || r.outcome === "pending" || r.outcome === "not_found") continue;
+      const f = { ...r, status: r.outcome }; // material words a status as success / failed / unknown
       out.push(f); got++;
     }
   }
@@ -146,9 +147,14 @@ async function metaFacts(target, txs) {
 const EXPLORER = { ethereum: "https://etherscan.io", base: "https://basescan.org", arbitrum: "https://arbiscan.io", optimism: "https://optimistic.etherscan.io", polygon: "https://polygonscan.com", bnb: "https://bscscan.com" };
 // Where a reviewer can check the fact by hand; the value itself was read from the chain's node.
 const sourceUrl = (f) => f.tx_hash ? `${EXPLORER[f.chain]}/tx/${f.tx_hash}` : `${EXPLORER[f.chain]}/address/${f.address}`;
+const RARE = new Set(["still_pending", "success_called_failed", "pre_byzantium_called_failed"]);
 let turn = 0; // rotates the wrong-answer kinds evenly across all rows
 const rows = (facts, prompts, truth, chosen, wrongs, intent) => facts.map((f, i) => {
-  const ws = wrongs.map((w) => w(f)).filter(Boolean);
+  // Kinds whose words never occur in a right answer (every sampled tx is mined, nearly all succeed) are a
+  // bag-of-words tell when common, so they are kept but drawn about a third as often as the others.
+  const all = wrongs.map((w) => w(f)).filter(Boolean);
+  const kept = all.filter((w) => !RARE.has(w.kind) || rnd() < 0.3);
+  const ws = kept.length ? kept : all;
   const bad = ws[turn++ % ws.length];
   return { intent_id: intent, label_kind: "preference_pair", prompt: prompts[i % prompts.length](f), truth: truth(f), chosen: chosen(f), rejected: bad.text, provenance: { source_kind: "chain_read", source_url: sourceUrl(f) }, _meta: { negative: bad.kind, chain: f.chain, block: f.block_number ?? f.block, read: f.source } };
 });

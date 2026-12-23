@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const BASE = "https://takar-telegraph.vercel.app";
 const REPO = "https://github.com/PugarHuda/takar";
-const COMMON = "Read from the chain itself at one block (or the finalized beacon state), never from a model or a third-party API; every answer names the block and the node it was read from. A value that cannot be established is an error (HTTP 400/422/503), never a guess.";
+const COMMON = "Every value is read from the chain itself at one block (or the finalized beacon state), never from a model or a third-party data API (only the contract address of a token symbol we do not list comes from a token list); every answer names the block and the node it was read from. A value that cannot be established is an error (HTTP 400/422/503), never a guess.";
 
 // name, slug, intent, q (route), description, required/optional params {name: [type, description]}, output field -> path
 export const SPEC = [
@@ -14,18 +14,18 @@ export const SPEC = [
     required: { chain: ["string", "Network: ethereum, base, arbitrum, optimism, polygon or bnb (chain names and ids such as 'Arbitrum One' or 8453 are accepted)."] },
     output: { chain: "chain", gas_price_gwei: "gas_price_gwei", transfer_fee_usd: "transfer_fee_usd", as_of: "as_of" } },
   { slug: "takar-tx", q: "tx", intent: "ONCHAIN_TX_LOOKUP_GENERAL", name: "Takar Tx Lookup (chain read)",
-    what: "Status, sender, recipient, block, value, gas used and confirmations of one transaction hash, read from the chain's node (archive node for old transactions). Pre-Byzantium receipts, which carry no status, are reported as such instead of as failed.",
+    what: "Status, sender, recipient, block, value, gas used and confirmations of one transaction hash, read from the chain's node (archive node for old transactions). status is confirmed, reverted, pending or not_found (the hash is on none of the chains read); the finer outcome (success, failed, or unknown for pre-Byzantium receipts, which carry no status) is in outcome.",
     required: { tx_hash: ["string", "The 0x-prefixed 32-byte transaction hash."] },
     optional: { chain: ["string", "Network the transaction is on: ethereum, base, arbitrum, optimism, polygon or bnb. Omit to search all six."] },
     output: { tx_hash: "tx_hash", status: "status", from: "from", to: "to", block_number: "block_number", value_eth: "value_eth" } },
   { slug: "takar-balance", q: "balance", intent: "WALLET_BALANCE_CHECK_GENERAL", name: "Takar Wallet Balance (chain read)",
     what: "Current native or ERC-20 balance of one address or ENS name on Ethereum, Base, Arbitrum, Optimism, Polygon or BNB Chain, read with eth_getBalance or balanceOf at the latest block. ENS names are resolved on Ethereum.",
     required: { address: ["string", "0x address or ENS name (for example vitalik.eth)."], chain: ["string", "Network: ethereum, base, arbitrum, optimism, polygon or bnb."] },
-    optional: { token: ["string", "Token symbol (USDC, USDT, WETH, ...) or contract address. Empty or the native symbol for the native coin."] },
+    optional: { token: ["string", "Token symbol (USDC, USDT, WETH, SHIB, ...) or contract address. Empty or the native symbol for the native coin."] },
     output: { address: "address", chain: "chain", balance: "balance", token_symbol: "token_symbol", as_of: "as_of" } },
   { slug: "takar-archive", q: "metric", intent: "ONCHAIN_METRIC_VERIFY_GENERAL", name: "Takar Archive Metric (chain read)",
     what: "An address's native balance (in gwei) and transaction count (nonce) at a stated past block on Ethereum, Arbitrum, Polygon or Base, read from an archive node.",
-    required: { address: ["string", "0x address."], block: ["string", "Block number, for example 23000000."], chain: ["string", "Network: ethereum, arbitrum, polygon or base."] },
+    required: { address: ["string", "0x address or ENS name (for example vitalik.eth)."], block: ["string", "Block number, for example 23000000."], chain: ["string", "Network: ethereum, arbitrum, polygon or base."] },
     optional: { metric: ["string", "balance, tx_count, or empty for both."] },
     output: { balance_gwei: "balance_gwei", address: "address", block: "block", chain: "chain", tx_count: "tx_count" } },
   { slug: "takar-validator", q: "validator", intent: "VALIDATOR_PERFORMANCE_VERIFY_GENERAL", name: "Takar Validator (beacon read)",
@@ -33,7 +33,7 @@ export const SPEC = [
     required: { validator_index: ["integer", "Beacon chain validator index, for example 1228."] },
     output: { effective_balance: "effective_balance" } },
   { slug: "takar-supply", q: "supply", intent: "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL", name: "Takar Token Supply (chain read)",
-    what: "A token's total supply in whole tokens (decimals applied) from its contract's totalSupply() at one block, or summed across every chain the issuer deploys on (USDC, USDT, PYUSD, including Solana). A contract whose symbol is not the token asked for is refused.",
+    what: "A token's total supply in whole tokens (decimals applied) from its contract's totalSupply() at one block, or summed across every chain the issuer deploys on (USDC, USDT, PYUSD, including Solana). A symbol we do not list is looked up in the Uniswap default token list for its chain (the supply is still read from the contract); a contract whose symbol is not the token asked for is refused.",
     required: { token: ["string", "Token symbol or contract, optionally with its chain or 'across all chains', for example 'USDT on Ethereum (0xdAC1...)' or 'PYUSD total supply across all chains'."] },
     output: { total_supply: "total_supply" } },
   { slug: "takar-depth", q: "depth", intent: "LIQUIDITY_DEPTH_VERIFY_GENERAL", name: "Takar Pool Depth (chain read)",

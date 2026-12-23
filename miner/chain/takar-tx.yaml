@@ -6,11 +6,14 @@ name: "Takar Tx Lookup (chain read)"
 description: >-
   Status, sender, recipient, block, value, gas used and confirmations of one
   transaction hash, read from the chain's node (archive node for old
-  transactions). Pre-Byzantium receipts, which carry no status, are reported as
-  such instead of as failed. Read from the chain itself at one block (or the
-  finalized beacon state), never from a model or a third-party API; every answer
-  names the block and the node it was read from. A value that cannot be
-  established is an error (HTTP 400/422/503), never a guess.
+  transactions). status is confirmed, reverted, pending or not_found (the hash
+  is on none of the chains read); the finer outcome (success, failed, or unknown
+  for pre-Byzantium receipts, which carry no status) is in outcome. Every value
+  is read from the chain itself at one block (or the finalized beacon state),
+  never from a model or a third-party data API (only the contract address of a
+  token symbol we do not list comes from a token list); every answer names the
+  block and the node it was read from. A value that cannot be established is an
+  error (HTTP 400/422/503), never a guess.
 base_url: https://takar-telegraph.vercel.app
 rate_limit_per_sec: 5
 cache_ttl_sec: 30
@@ -27,8 +30,9 @@ endpoints:
     description: >-
       Status, sender, recipient, block, value, gas used and confirmations of one
       transaction hash, read from the chain's node (archive node for old
-      transactions). Pre-Byzantium receipts, which carry no status, are reported as
-      such instead of as failed.
+      transactions). status is confirmed, reverted, pending or not_found (the hash
+      is on none of the chains read); the finer outcome (success, failed, or unknown
+      for pre-Byzantium receipts, which carry no status) is in outcome.
     intents: [ONCHAIN_TX_LOOKUP_GENERAL]
     params:
       body:
