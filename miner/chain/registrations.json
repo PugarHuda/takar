@@ -5,14 +5,18 @@
     "intents": [
       "ONCHAIN_METRIC_VERIFY_GENERAL"
     ],
-    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/40ed1f2574f2b145935cdb52722e33e4c9c2da93/miner/chain/takar-archive.yaml",
-    "yaml_sha256": "0xe382b4a032f29810be8cf561c02ae6f8d1ce22c0809717cb2d03d0ae62fddb88",
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/5acd649c4c8baad74adb68661b261a5f35ce6aa5/miner/chain/takar-archive.yaml",
+    "yaml_sha256": "0x11096ad3a8f63499fadac68d82169e7ea36a8067cdecb4612d98b630b8dd531c",
     "tx": "0xd071ec880caa7da844bdb2671f1f0879b801cb768a28cde37158fe799f118c3b",
     "at": "2026-12-22T13:49:02.733Z",
     "updated": [
       {
         "tx": "0x0e79e6d553e46ba0250a7796867cce893670e066bf5ecbfc3a9b1c8f8af64a9c",
         "at": "2026-12-22T14:21:52.081Z"
+      },
+      {
+        "tx": "0x445ccd43502dd0ac4907e58c67fd37bd005549f4be25f82967fe7ec45a938c2a",
+        "at": "2026-12-23T04:18:52.352Z"
       }
     ]
   },
@@ -22,14 +26,18 @@
     "intents": [
       "WALLET_BALANCE_CHECK_GENERAL"
     ],
-    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/40ed1f2574f2b145935cdb52722e33e4c9c2da93/miner/chain/takar-balance.yaml",
-    "yaml_sha256": "0xd43eded557d275fddcc5788afe7d6d5d110e388b7b12ffbc8a7685ff74f84f90",
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/5acd649c4c8baad74adb68661b261a5f35ce6aa5/miner/chain/takar-balance.yaml",
+    "yaml_sha256": "0x5404dbae817ae105c02befbf852e0c2834ae02f00d0fc4abee656685a2101229",
     "tx": "0x8957a440a0c1e55bc771ff2def964d431e39102016c1e001258f98d4895bf86f",
     "at": "2026-12-22T13:49:14.873Z",
     "updated": [
       {
         "tx": "0xc10f32a7efd333809844879be943e58ecc2c00a1539e3c653b771701d946986c",
         "at": "2026-12-22T14:22:03.658Z"
+      },
+      {
+        "tx": "0x25315db64c70183170ff717b0f891309847ae3f8ec45ef540369285e11c72333",
+        "at": "2026-12-23T04:19:16.033Z"
       }
     ]
   },
@@ -73,14 +81,18 @@
     "intents": [
       "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL"
     ],
-    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/40ed1f2574f2b145935cdb52722e33e4c9c2da93/miner/chain/takar-supply.yaml",
-    "yaml_sha256": "0xa8b008f1f73e634b5ce4bf1d27bbdc799062414490a812fff48616fa80333dd4",
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/5acd649c4c8baad74adb68661b261a5f35ce6aa5/miner/chain/takar-supply.yaml",
+    "yaml_sha256": "0x2eb15efb2c4ebc6fc54e377169094c21a445c87b226540a4318d71d3a43e64f0",
     "tx": "0xfc5450e2dfeb73ca6ef0255f813f56b2af941c730e0782114ae0eb8a816a568b",
     "at": "2026-12-22T13:50:04.458Z",
     "updated": [
       {
         "tx": "0x8bfb6fb057e106781ee89017ab7f294283818f73d56294466efa9f1b1f28cba3",
         "at": "2026-12-22T14:22:27.463Z"
+      },
+      {
+        "tx": "0x79b6248ae9279cacaa9ddcd2c8322032511c513e07f25610a9416606282336f4",
+        "at": "2026-12-23T04:19:27.011Z"
       }
     ]
   },
@@ -90,14 +102,18 @@
     "intents": [
       "ONCHAIN_TX_LOOKUP_GENERAL"
     ],
-    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/40ed1f2574f2b145935cdb52722e33e4c9c2da93/miner/chain/takar-tx.yaml",
-    "yaml_sha256": "0x8a595153870f6cad4e26dd0933715893425ba4027562a710db47d291189b45d7",
+    "yaml_url": "https://raw.githubusercontent.com/PugarHuda/takar/5acd649c4c8baad74adb68661b261a5f35ce6aa5/miner/chain/takar-tx.yaml",
+    "yaml_sha256": "0x95b31d31256080a169789e0d8988a87e35044668c70f6566a741298db0684bb9",
     "tx": "0x39b1a676ef2b547362891dce812c2feb52f33150ce85c3d410975a190fb2306e",
     "at": "2026-12-22T13:50:16.406Z",
     "updated": [
       {
         "tx": "0x241a1c178bdb693d37b6bf0171762fcefbd02c38d22d6d51f0f3968ea2b53803",
         "at": "2026-12-22T14:22:39.179Z"
+      },
+      {
+        "tx": "0x20e4dfe9aeaeff30dc3f37a0746ca85b3d9aedbd7bf81c7044f1e6a566d2ea0f",
+        "at": "2026-12-23T04:19:37.984Z"
       }
     ]
   },
