@@ -8,7 +8,7 @@
 // answer of a kind miners really give (rejected): value in wei, sender and recipient swapped, the
 // wrong block, a pre-Byzantium receipt called failed, a balance in ETH where gwei was asked, ...
 // --split keeps the pool rows and the adapter's training rows on disjoint transactions (by hash parity).
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tx, metric, provider, EVM } from "../lib/chainminers.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -84,14 +84,16 @@ const stText = (f) => f.status === "pending" ? "It is not in a block yet; it is 
   : f.status === "success" ? pick(["It succeeded", "It executed successfully", "It went through"]) : pick(["It failed (reverted)", "It reverted", "It did not go through: the receipt shows a revert"]);
 const blk = (f) => f.block_number ?? "none yet";
 const TX_STYLES = [
-  (f) => `${stText(f)}. Block ${blk(f)}. Sender ${f.from}, recipient ${f.to ?? "none (contract creation)"}. Value moved: ${fmt(f.value_eth)} ${UNIT[f.chain]}.`,
-  (f) => `status: ${f.status}\nblock_number: ${blk(f)}\nfrom: ${f.from}\nto: ${f.to ?? "null (contract creation)"}\nvalue: ${fmt(f.value_eth)} ${UNIT[f.chain]}`,
+  (f) => `${stText(f)} on ${NAME[f.chain]}. Block ${blk(f)}. Sender ${f.from}, recipient ${f.to ?? "none (contract creation)"}. Value moved: ${fmt(f.value_eth)} ${UNIT[f.chain]}.`,
+  (f) => `chain: ${f.chain}\nstatus: ${f.status}\nblock_number: ${blk(f)}\nfrom: ${f.from}\nto: ${f.to ?? "null (contract creation)"}\nvalue: ${fmt(f.value_eth)} ${UNIT[f.chain]}`,
   (f) => `On ${NAME[f.chain]}, ${f.tx_hash.slice(0, 10)}… is in block ${blk(f)}. ${stText(f)}. It went from ${f.from} to ${f.to ?? "a newly created contract"} carrying ${fmt(f.value_eth)} ${UNIT[f.chain]}.`,
   (f) => `${NAME[f.chain]} · block ${blk(f)} · ${f.status}\n${f.from} → ${f.to ?? "(new contract)"}\n${fmt(f.value_eth)} ${UNIT[f.chain]}`,
   (f) => `{"chain":"${f.chain}","status":"${f.status}","block_number":${f.block_number ?? null},"from":"${f.from}","to":${f.to ? `"${f.to}"` : null},"value":"${fmt(f.value_eth)} ${UNIT[f.chain]}"}`,
   (f) => `${stText(f)} on ${NAME[f.chain]} (block ${blk(f)}). The transaction was sent by ${f.from} to ${f.to ?? "no address (it created a contract)"}, with ${fmt(f.value_eth)} ${UNIT[f.chain]} attached.`,
 ];
-const CHAIN_STYLES = [2, 3, 4, 5]; // the styles that name the chain
+// Every style names the chain, so a wrong-chain answer can take any of them. Wrong chains are drawn from the
+// chains right answers come from, so a chain name alone never tells the two apart.
+let TX_CHAINS = []; // set from the facts read, below
 function txChosen(f, styles) { return TX_STYLES[styles ? pick(styles) : Math.floor(rnd() * TX_STYLES.length)](f); }
 // Wrong answers of the kinds miners give, in the same styles. Each returns null when it would not differ.
 const TX_WRONG = [
@@ -102,7 +104,7 @@ const TX_WRONG = [
   (f) => ({ kind: "wrong_block", text: txChosen({ ...f, block_number: f.block_number + pick([1, -1, 10, 100, 1000]) }) }),
   (f) => f.status === "success" ? { kind: "success_called_failed", text: txChosen({ ...f, status: "failed" }) } : f.status === "failed" ? { kind: "failed_called_success", text: txChosen({ ...f, status: "success" }) } : { kind: "pre_byzantium_called_failed", text: txChosen({ ...f, status: "failed" }) },
   (f) => ({ kind: "still_pending", text: txChosen({ ...f, status: "pending", block_number: null }) }),
-  (f) => ({ kind: "wrong_chain", text: txChosen({ ...f, chain: pick(EVM.filter((c) => c !== f.chain)) }, CHAIN_STYLES) }),
+  (f) => { const other = TX_CHAINS.filter((c) => c !== f.chain); return other.length ? { kind: "wrong_chain", text: txChosen({ ...f, chain: pick(other) }) } : null; },
   (f) => f.value_eth > 0 ? { kind: "value_off_decimals", text: txChosen({ ...f, value_eth: f.value_eth * pick([1000, 0.001, 1e6]) }) } : { kind: "invented_value", text: txChosen({ ...f, value_eth: +(rnd() * 3).toFixed(4) || 0.5 }) },
 ];
 
@@ -160,9 +162,14 @@ const rows = (facts, prompts, truth, chosen, wrongs, intent) => facts.map((f, i)
 });
 
 mkdirSync(OUT, { recursive: true });
-const txs = await txFacts(N);
+// --cache <file>: chain facts are read once and kept, so the templates can be changed without re-reading the chain.
+const CACHE = arg("--cache");
+const cached = CACHE && existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : null;
+const txs = cached?.txs ?? await txFacts(N);
+TX_CHAINS = [...new Set(txs.map((f) => f.chain))];
 const txRows = rows(txs, TX_PROMPTS, txTruth, txChosen, TX_WRONG, "ONCHAIN_TX_LOOKUP_GENERAL");
-const metas = await metaFacts(Math.round(N * 0.6), txs);
+const metas = cached?.metas ?? await metaFacts(Math.round(N * 0.6), txs);
+if (CACHE && !cached) writeFileSync(CACHE, JSON.stringify({ txs, metas }));
 const metaRows = rows(metas, META_PROMPTS, metaTruth, metaChosen, META_WRONG, "ONCHAIN_METRIC_VERIFY_GENERAL");
 for (const [name, rs] of [["ONCHAIN_TX_LOOKUP_GENERAL", txRows], ["ONCHAIN_METRIC_VERIFY_GENERAL", metaRows]]) {
   writeFileSync(`${OUT}/${name}.${SPLIT}.jsonl`, rs.map((r) => JSON.stringify(r)).join("\n") + "\n");
