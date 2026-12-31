@@ -1,6 +1,6 @@
 {
   "title": "Stablecoin treasury: reserves, peg, exit liquidity and actions",
-  "run": "2026-12-30T19:56:09.538Z",
+  "run": "2026-12-31T07:28:03.070Z",
   "method": "For each coin Takar reads its Ethereum supply from the token contract, its price from the Chainlink USD feed on Ethereum, and the exit depth of the USDC/USDT 0.01% Uniswap pool; the supply on all chains comes from DefiLlama, which sums each chain's own token contract. It then buys supply, attested reserve and price from two Telegraph miners on different operators. A paid figure that contradicts the chain is reported, not used. Reserves back every chain, so cover is the agreed reserve over the all-chain supply. Reserve figures are put in whole units before they are compared (miners answer in whole and in micro-units). REDUCE: reserve below the all-chain supply, or the Chainlink or a paid price outside $1 ± 0.5%. WATCH: a check could not be confirmed by two independent sources. HOLD: all confirmed.",
   "scenario": "Illustrative treasury (the positions are a scenario; every market figure is live).",
   "positions": [
@@ -34,9 +34,9 @@
       "PYUSD": null
     },
     "chainlink": {
-      "USDC": 0.99983,
+      "USDC": 0.99976813,
       "USDT": 0.99898669,
-      "PYUSD": 1.0000376
+      "PYUSD": 0.99992145
     },
     "allChainAnsweredWithEthereumFigure": {
       "USDC": false,
@@ -94,7 +94,7 @@
           "fewer than two independent prices",
           "only 0 usable reserve figures (miner none)"
         ],
-        "exitShare": 0.7125465524257778
+        "exitShare": 0.6485471725757778
       },
       {
         "symbol": "PYUSD",
@@ -112,16 +112,16 @@
     {
       "symbol": "USDC",
       "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-      "supplyChain": 46853570247.658875,
+      "supplyChain": 47090878031.23701,
       "allChains": {
-        "supply": 68938091315.00168,
+        "supply": 68937315498.00775,
         "chains": 165,
         "source": "https://stablecoins.llama.fi/stablecoin/2"
       },
       "oracle": {
         "feed": "0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6",
-        "price": 0.99983,
-        "updatedAt": "2026-12-30T02:16:23.000Z"
+        "price": 0.99976813,
+        "updatedAt": "2026-12-31T01:16:59.000Z"
       },
       "allChain": [],
       "allChainIsEthereum": false,
@@ -151,10 +151,10 @@
       "risk": {
         "symbol": "USDC",
         "action": "WATCH",
-        "peg": 0.99983,
+        "peg": 0.99976813,
         "cover": null,
         "coverBase": "all chains",
-        "exitUsd": 26063519.269192,
+        "exitUsd": 26641620.773365,
         "reasons": [
           "fewer than two independent prices",
           "only 0 usable reserve figures (miner none)"
@@ -180,6 +180,14 @@
               "signal": null
             },
             {
+              "miner": "6121",
+              "name": "txlens",
+              "usable": false,
+              "why": "ask TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL -> 503: could not route this question now, try again later",
+              "value": null,
+              "signal": null
+            },
+            {
               "miner": "6229",
               "name": "sentinel-risk-oracle",
               "usable": false,
@@ -188,24 +196,16 @@
               "signal": null
             },
             {
-              "miner": "7075",
-              "name": "chain-receipt",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
-              "why": "ask TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL -> 503: could not route this question now, try again later",
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "7441",
-              "name": "last-mile-token-supply",
-              "usable": false,
-              "why": "ask TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL -> 503: could not route this question now, try again later",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "7009",
-              "name": "takar-supply",
+              "miner": "7392",
+              "name": "argus-token-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -232,6 +232,14 @@
               "signal": null
             },
             {
+              "miner": "6121",
+              "name": "txlens",
+              "usable": false,
+              "why": "ask TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL -> 503: could not route this question now, try again later",
+              "value": null,
+              "signal": null
+            },
+            {
               "miner": "6229",
               "name": "sentinel-risk-oracle",
               "usable": false,
@@ -240,24 +248,16 @@
               "signal": null
             },
             {
-              "miner": "7075",
-              "name": "chain-receipt",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
-              "why": "ask TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL -> 503: could not route this question now, try again later",
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "7441",
-              "name": "last-mile-token-supply",
-              "usable": false,
-              "why": "ask TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL -> 503: could not route this question now, try again later",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "7009",
-              "name": "takar-supply",
+              "miner": "7392",
+              "name": "argus-token-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -276,6 +276,14 @@
           "escalation": null,
           "answers": [
             {
+              "miner": "7158",
+              "name": "bc-s2p2-omni-data",
+              "usable": false,
+              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
+              "value": null,
+              "signal": null
+            },
+            {
               "miner": "7674",
               "name": "plain-token-reserves",
               "usable": false,
@@ -284,8 +292,24 @@
               "signal": null
             },
             {
-              "miner": "6361",
-              "name": "referenceforge-numeric",
+              "miner": "6121",
+              "name": "txlens",
+              "usable": false,
+              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6921",
+              "name": "asuraproof-por-attestation",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6864",
+              "name": "praman-asset-reserve",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -300,32 +324,8 @@
               "signal": null
             },
             {
-              "miner": "6921",
-              "name": "asuraproof-por-attestation",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6229",
-              "name": "sentinel-risk-oracle",
-              "usable": false,
-              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6029",
-              "name": "zk-reserve-por",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6121",
-              "name": "txlens",
+              "miner": "6255",
+              "name": "a1-preflight",
               "usable": false,
               "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
               "value": null,
@@ -344,26 +344,10 @@
           "escalation": null,
           "answers": [
             {
-              "miner": "6229",
-              "name": "sentinel-risk-oracle",
+              "miner": "7369",
+              "name": "coinetnet-defi-intel",
               "usable": false,
               "why": "ask CRYPTO_PRICE_USD -> 503: could not route this question now, try again later",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6899",
-              "name": "asuraproof-crypto-spot",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6601",
-              "name": "bc-s2p2-crypto-binanceus",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
@@ -376,10 +360,26 @@
               "signal": null
             },
             {
-              "miner": "5406",
-              "name": "finwire-crypto-price",
+              "miner": "6768",
+              "name": "skyclaim-defillama-crypto-v1",
+              "usable": false,
+              "why": "ask CRYPTO_PRICE_USD -> 503: could not route this question now, try again later",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6601",
+              "name": "bc-s2p2-crypto-binanceus",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "7017",
+              "name": "truvian-crypto-price",
+              "usable": false,
+              "why": "ask CRYPTO_PRICE_USD -> 503: could not route this question now, try again later",
               "value": null,
               "signal": null
             }
@@ -392,7 +392,7 @@
       "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
       "supplyChain": 80277818764.39061,
       "allChains": {
-        "supply": 169207612053.2264,
+        "supply": 169287035682.06915,
         "chains": 131,
         "source": "https://stablecoins.llama.fi/stablecoin/1"
       },
@@ -432,7 +432,7 @@
         "peg": 0.99898669,
         "cover": null,
         "coverBase": "all chains",
-        "exitUsd": 6412918.971832,
+        "exitUsd": 5836924.553182,
         "reasons": [
           "fewer than two independent prices",
           "only 0 usable reserve figures (miner none)"
@@ -474,16 +474,16 @@
               "signal": null
             },
             {
-              "miner": "7075",
-              "name": "chain-receipt",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
-              "why": "ask TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL -> 503: could not route this question now, try again later",
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "7149",
-              "name": "gantang-token-supply",
+              "miner": "7392",
+              "name": "argus-token-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -526,16 +526,16 @@
               "signal": null
             },
             {
-              "miner": "7075",
-              "name": "chain-receipt",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
-              "why": "ask TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL -> 503: could not route this question now, try again later",
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "7149",
-              "name": "gantang-token-supply",
+              "miner": "7392",
+              "name": "argus-token-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -554,6 +554,14 @@
           "escalation": null,
           "answers": [
             {
+              "miner": "7158",
+              "name": "bc-s2p2-omni-data",
+              "usable": false,
+              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
+              "value": null,
+              "signal": null
+            },
+            {
               "miner": "7674",
               "name": "plain-token-reserves",
               "usable": false,
@@ -562,8 +570,24 @@
               "signal": null
             },
             {
-              "miner": "6361",
-              "name": "referenceforge-numeric",
+              "miner": "6121",
+              "name": "txlens",
+              "usable": false,
+              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6921",
+              "name": "asuraproof-por-attestation",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6864",
+              "name": "praman-asset-reserve",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -578,32 +602,8 @@
               "signal": null
             },
             {
-              "miner": "6921",
-              "name": "asuraproof-por-attestation",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6229",
-              "name": "sentinel-risk-oracle",
-              "usable": false,
-              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6029",
-              "name": "zk-reserve-por",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6121",
-              "name": "txlens",
+              "miner": "6255",
+              "name": "a1-preflight",
               "usable": false,
               "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
               "value": null,
@@ -622,26 +622,10 @@
           "escalation": null,
           "answers": [
             {
-              "miner": "6229",
-              "name": "sentinel-risk-oracle",
+              "miner": "7369",
+              "name": "coinetnet-defi-intel",
               "usable": false,
               "why": "ask CRYPTO_PRICE_USD -> 503: could not route this question now, try again later",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6899",
-              "name": "asuraproof-crypto-spot",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6601",
-              "name": "bc-s2p2-crypto-binanceus",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
@@ -654,10 +638,26 @@
               "signal": null
             },
             {
-              "miner": "5406",
-              "name": "finwire-crypto-price",
+              "miner": "6768",
+              "name": "skyclaim-defillama-crypto-v1",
+              "usable": false,
+              "why": "ask CRYPTO_PRICE_USD -> 503: could not route this question now, try again later",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6601",
+              "name": "bc-s2p2-crypto-binanceus",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "7017",
+              "name": "truvian-crypto-price",
+              "usable": false,
+              "why": "ask CRYPTO_PRICE_USD -> 503: could not route this question now, try again later",
               "value": null,
               "signal": null
             }
@@ -668,16 +668,16 @@
     {
       "symbol": "PYUSD",
       "contract": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
-      "supplyChain": 1538762872.723495,
+      "supplyChain": 1544290354.151448,
       "allChains": {
-        "supply": 2497200131.2312164,
+        "supply": 2496603033.52793,
         "chains": 22,
         "source": "https://stablecoins.llama.fi/stablecoin/120"
       },
       "oracle": {
         "feed": "0x8f1dF6D7F2db73eECE86a18b4381F4707b918FB1",
-        "price": 1.0000376,
-        "updatedAt": "2026-12-29T20:27:35.000Z"
+        "price": 0.99992145,
+        "updatedAt": "2026-12-30T20:27:59.000Z"
       },
       "allChain": [],
       "allChainIsEthereum": false,
@@ -707,7 +707,7 @@
       "risk": {
         "symbol": "PYUSD",
         "action": "WATCH",
-        "peg": 1.0000376,
+        "peg": 0.99992145,
         "cover": null,
         "coverBase": "all chains",
         "exitUsd": null,
@@ -752,16 +752,16 @@
               "signal": null
             },
             {
-              "miner": "7075",
-              "name": "chain-receipt",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
-              "why": "ask TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL -> 503: could not route this question now, try again later",
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "7149",
-              "name": "gantang-token-supply",
+              "miner": "7392",
+              "name": "argus-token-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -804,16 +804,16 @@
               "signal": null
             },
             {
-              "miner": "7075",
-              "name": "chain-receipt",
+              "miner": "6496",
+              "name": "traptest-verity",
               "usable": false,
-              "why": "ask TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL -> 503: could not route this question now, try again later",
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
             {
-              "miner": "7149",
-              "name": "gantang-token-supply",
+              "miner": "7392",
+              "name": "argus-token-supply",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -832,6 +832,14 @@
           "escalation": null,
           "answers": [
             {
+              "miner": "7158",
+              "name": "bc-s2p2-omni-data",
+              "usable": false,
+              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
+              "value": null,
+              "signal": null
+            },
+            {
               "miner": "7674",
               "name": "plain-token-reserves",
               "usable": false,
@@ -840,8 +848,24 @@
               "signal": null
             },
             {
-              "miner": "6361",
-              "name": "referenceforge-numeric",
+              "miner": "6121",
+              "name": "txlens",
+              "usable": false,
+              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6921",
+              "name": "asuraproof-por-attestation",
+              "usable": false,
+              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6864",
+              "name": "praman-asset-reserve",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
@@ -856,32 +880,8 @@
               "signal": null
             },
             {
-              "miner": "6921",
-              "name": "asuraproof-por-attestation",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6229",
-              "name": "sentinel-risk-oracle",
-              "usable": false,
-              "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6029",
-              "name": "zk-reserve-por",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6121",
-              "name": "txlens",
+              "miner": "6255",
+              "name": "a1-preflight",
               "usable": false,
               "why": "ask ASSET_RESERVE_ATTESTATION_GENERAL -> 503: could not route this question now, try again later",
               "value": null,
@@ -900,26 +900,10 @@
           "escalation": null,
           "answers": [
             {
-              "miner": "6229",
-              "name": "sentinel-risk-oracle",
+              "miner": "7369",
+              "name": "coinetnet-defi-intel",
               "usable": false,
               "why": "ask CRYPTO_PRICE_USD -> 503: could not route this question now, try again later",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6899",
-              "name": "asuraproof-crypto-spot",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-              "value": null,
-              "signal": null
-            },
-            {
-              "miner": "6601",
-              "name": "bc-s2p2-crypto-binanceus",
-              "usable": false,
-              "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
               "value": null,
               "signal": null
             },
@@ -932,10 +916,26 @@
               "signal": null
             },
             {
-              "miner": "5406",
-              "name": "finwire-crypto-price",
+              "miner": "6768",
+              "name": "skyclaim-defillama-crypto-v1",
+              "usable": false,
+              "why": "ask CRYPTO_PRICE_USD -> 503: could not route this question now, try again later",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "6601",
+              "name": "bc-s2p2-crypto-binanceus",
               "usable": false,
               "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+              "value": null,
+              "signal": null
+            },
+            {
+              "miner": "7017",
+              "name": "truvian-crypto-price",
+              "usable": false,
+              "why": "ask CRYPTO_PRICE_USD -> 503: could not route this question now, try again later",
               "value": null,
               "signal": null
             }

@@ -1,22 +1,22 @@
 {
   "title": "Cross-chain settlement: route cost, pool depth, and every Sepolia <-> Solana settlement reconciled",
-  "run": "2026-12-30T19:59:31.753Z",
+  "run": "2026-12-31T07:31:33.999Z",
   "method": "Route: Takar quotes 1 ETH -> USDC on Uniswap v3 itself and ranks the route miners' answers against it. Depth: Takar reads the pool's balances and compares the depth miners' figures. Settlements: for every Takar Trade Assurance case mirrored on Solana devnet, Takar reads the split from the Sepolia contract's Settled event and the token movements from the Solana transactions, and calls each complete, incomplete or inconsistent.",
   "summary": {
     "bestRoute": "Uniswap v3 0.05% pool (read by Takar)",
     "routes": [
-      "Uniswap v3 0.05% pool (read by Takar): 1557.84 USDC",
-      "Uniswap v3 0.3% pool (read by Takar): 1550.64 USDC (46.17 bps behind)"
+      "Uniswap v3 0.05% pool (read by Takar): 1644.84 USDC",
+      "Uniswap v3 0.3% pool (read by Takar): 1636.82 USDC (48.76 bps behind)"
     ],
     "unusableRouteAnswers": [
       "6121: ask OPTIMAL_EXECUTION_ROUTE_GENERAL -> 503: could not route this question now, try again later",
+      "7187: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+      "6229: ask OPTIMAL_EXECUTION_ROUTE_GENERAL -> 503: could not route this question now, try again later",
+      "6920: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
       "7416: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-      "5001: ask OPTIMAL_EXECUTION_ROUTE_GENERAL -> 503: could not route this question now, try again later",
-      "5014: ask OPTIMAL_EXECUTION_ROUTE_GENERAL -> 503: could not route this question now, try again later",
-      "5003: ask OPTIMAL_EXECUTION_ROUTE_GENERAL -> 503: could not route this question now, try again later",
       "6361: payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc"
     ],
-    "poolDepthChainUsd": 58106903,
+    "poolDepthChainUsd": 60812057,
     "poolDepthMiners": [],
     "legs": {
       "complete": 5,
@@ -30,45 +30,45 @@
   "routes": [
     {
       "by": "Uniswap v3 0.05% pool (read by Takar)",
-      "amountOut": 1557835565,
+      "amountOut": 1644841824,
       "source": "chain",
       "behindBps": 0
     },
     {
       "by": "Uniswap v3 0.3% pool (read by Takar)",
-      "amountOut": 1550642964,
+      "amountOut": 1636820947,
       "source": "chain",
-      "behindBps": 46.17
+      "behindBps": 48.76
     }
   ],
   "curve": [
     {
       "size": 1,
       "pool": "Uniswap v3 0.05%",
-      "out": 1557.835565,
-      "perUnit": 1557.835565,
+      "out": 1644.841824,
+      "perUnit": 1644.841824,
       "slippageBps": 0
     },
     {
       "size": 10,
       "pool": "Uniswap v3 0.05%",
-      "out": 15574.564076,
-      "perUnit": 1557.4564076000001,
-      "slippageBps": 2.4
+      "out": 16444.387438,
+      "perUnit": 1644.4387438,
+      "slippageBps": 2.5
     },
     {
       "size": 100,
       "pool": "Uniswap v3 0.05%",
-      "out": 155352.801943,
-      "perUnit": 1553.52801943,
-      "slippageBps": 27.7
+      "out": 164042.825407,
+      "perUnit": 1640.4282540699999,
+      "slippageBps": 26.8
     },
     {
       "size": 1000,
       "pool": "Uniswap v3 0.3%",
-      "out": 1540645.893839,
-      "perUnit": 1540.645893839,
-      "slippageBps": 110.3
+      "out": 1625844.458821,
+      "perUnit": 1625.844458821,
+      "slippageBps": 115.5
     }
   ],
   "route": {
@@ -90,34 +90,34 @@
         "signal": null
       },
       {
-        "miner": "7416",
-        "name": "bc-s2p2-micro-09",
+        "miner": "7187",
+        "name": "livecert",
         "usable": false,
         "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
         "value": null,
         "signal": null
       },
       {
-        "miner": "5001",
-        "name": "zk-routeplus",
+        "miner": "6229",
+        "name": "sentinel-risk-oracle",
         "usable": false,
         "why": "ask OPTIMAL_EXECUTION_ROUTE_GENERAL -> 503: could not route this question now, try again later",
         "value": null,
         "signal": null
       },
       {
-        "miner": "5014",
-        "name": "zk-routegrid",
+        "miner": "6920",
+        "name": "asuraproof-execution-router",
         "usable": false,
-        "why": "ask OPTIMAL_EXECUTION_ROUTE_GENERAL -> 503: could not route this question now, try again later",
+        "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
         "value": null,
         "signal": null
       },
       {
-        "miner": "5003",
-        "name": "zk-routefine",
+        "miner": "7416",
+        "name": "bc-s2p2-micro-09",
         "usable": false,
-        "why": "ask OPTIMAL_EXECUTION_ROUTE_GENERAL -> 503: could not route this question now, try again later",
+        "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
         "value": null,
         "signal": null
       },
@@ -133,7 +133,7 @@
   },
   "depth": {
     "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
-    "chainUsd": 58106902.94814898,
+    "chainUsd": 60812057.14996044,
     "ask": {
       "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
       "params": {
@@ -154,8 +154,24 @@
           "signal": null
         },
         {
-          "miner": "6320",
-          "name": "telegraph-verity-intelligence",
+          "miner": "6301",
+          "name": "paydate-solana-pool-depth",
+          "usable": false,
+          "why": "ask LIQUIDITY_DEPTH_VERIFY_GENERAL -> 503: could not route this question now, try again later",
+          "value": null,
+          "signal": null
+        },
+        {
+          "miner": "6545",
+          "name": "nightshift-liquidity",
+          "usable": false,
+          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+          "value": null,
+          "signal": null
+        },
+        {
+          "miner": "7671",
+          "name": "plain-pool-liquidity",
           "usable": false,
           "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
           "value": null,
@@ -166,22 +182,6 @@
           "name": "sentinel-risk-oracle",
           "usable": false,
           "why": "ask LIQUIDITY_DEPTH_VERIFY_GENERAL -> 503: could not route this question now, try again later",
-          "value": null,
-          "signal": null
-        },
-        {
-          "miner": "6815",
-          "name": "0-dex-liquidity-depth",
-          "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
-          "value": null,
-          "signal": null
-        },
-        {
-          "miner": "5059",
-          "name": "zk-liq-verified",
-          "usable": false,
-          "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
           "value": null,
           "signal": null
         }
@@ -349,18 +349,18 @@
     "escalation": null,
     "answers": [
       {
-        "miner": "7158",
-        "name": "bc-s2p2-omni-data",
+        "miner": "6121",
+        "name": "txlens",
         "usable": false,
         "why": "ask CROSS_CHAIN_STATE_VERIFY_GENERAL -> 503: could not route this question now, try again later",
         "value": null,
         "signal": null
       },
       {
-        "miner": "4430",
-        "name": "verifywire-cross-chain-state",
+        "miner": "7158",
+        "name": "bc-s2p2-omni-data",
         "usable": false,
-        "why": "payment signed and refused: payment required (10000 of escrow to 0x72a70e949362670bf8bcead24efc5b8f950aa08b from 0x99d93Bb1Fe94Eab193386D3Cc",
+        "why": "ask CROSS_CHAIN_STATE_VERIFY_GENERAL -> 503: could not route this question now, try again later",
         "value": null,
         "signal": null
       },
